@@ -1,4 +1,5 @@
 import {
+  ArrowRightLeft,
   Briefcase,
   Bus,
   CircleHelp,
@@ -31,6 +32,7 @@ import {
 
 // Trường `icon` trong topics.json là tên icon; chỉ các tên khai báo ở đây mới hiển thị được.
 const ICONS: Record<string, LucideIcon> = {
+  ArrowRightLeft,
   Briefcase,
   Bus,
   CircleHelp,
