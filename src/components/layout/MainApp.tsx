@@ -7,6 +7,7 @@ import { ArrowUp, BookOpen, ClipboardCheck, Languages, LayoutGrid, Menu, Message
 import { toast } from "sonner";
 import { firebaseAuth } from "@/lib/firebase";
 import { trackUserAction } from "@/lib/tracking";
+import { restoreLastPage, saveLastPage } from "@/lib/last-page";
 import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadTopics } from "@/lib/data";
 import { useAsync } from "@/hooks/use-async";
 import { useScrollY } from "@/hooks/use-scroll-y";
@@ -126,6 +127,8 @@ export default function MainApp() {
 
   // Khôi phục tab / từ khoá / trang từ URL khi tải lại trang (vd: ?q=ban&page=3)
   useEffect(() => {
+    // Vào trang gốc không kèm query: mở lại trang lần trước (lib/last-page.ts)
+    restoreLastPage(user.email);
     const tabParam = new URLSearchParams(window.location.search).get("tab");
     if (tabParam === "topic" || tabParam === "grammar" || tabParam === "speak" || tabParam === "exam" || tabParam === "translate") setTab(tabParam);
     if (tabParam === "grammar") setGrammarId(new URLSearchParams(window.location.search).get("g")?.trim() || null);
@@ -169,11 +172,12 @@ export default function MainApp() {
     if (dictFilter?.kind === "q" && dictDir === "vi-zh") params.set("dir", dictDir);
     if (dictPage > 1) params.set("page", String(dictPage));
     const qs = params.toString();
+    saveLastPage(user.email, qs);
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
       window.history.replaceState(window.history.state, "", url);
     }
-  }, [urlRestored, tab, topicId, grammarId, dictFilter, dictDir, dictPage]);
+  }, [urlRestored, tab, topicId, grammarId, dictFilter, dictDir, dictPage, user.email]);
 
   // --- Hội thoại ---
   const dialogues = useAsync(loadDialogues, []);
