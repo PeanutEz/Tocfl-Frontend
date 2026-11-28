@@ -49,8 +49,8 @@ Yêu cầu Node.js 22 trở lên.
 
 ```bash
 npm install
-cp .env.example .env.local   # rồi điền cấu hình Firebase
-npm run dev                  # http://localhost:3000
+# tạo .env.local với các biến ở mục "Biến môi trường" bên dưới
+npm run dev   # http://localhost:3000
 ```
 
 | Lệnh | Việc làm |
@@ -63,7 +63,7 @@ npm run dev                  # http://localhost:3000
 
 ### Biến môi trường
 
-Lấy giá trị ở Firebase Console → Project settings → Your apps → Web app. Xem mẫu trong [`.env.example`](.env.example).
+Tạo file `.env.local` ở thư mục gốc. Lấy giá trị ở Firebase Console → Project settings → Your apps → Web app.
 
 | Biến | Bắt buộc |
 |---|---|

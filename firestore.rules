@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Firestore Security Rules cho project TOCFL (dùng chung cho site học viên và trang admin).
+// Dán vào Firebase Console → Firestore Database → Rules rồi bấm Publish.
+//
+// Admin được xác định bằng document Admins_TOCFL/{uid}, tạo TAY trong Console
+// (uid lấy ở Authentication → Users). Không ai tự thêm mình vào đây được từ phía client.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function myEmail() {
+      return request.auth.token.email;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/Admins_TOCFL/$(request.auth.uid));
+    }
+
+    // Danh sách admin: chỉ đọc được document của chính mình, không ai ghi từ client.
+    match /Admins_TOCFL/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Tracking cho luận văn: học viên chỉ được THÊM bản ghi của chính mình, không đọc / sửa / xoá.
+    match /StudentActivity_TOCFL/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['studentId', 'actionType', 'details', 'timestamp'])
+        && request.resource.data.studentId == myEmail()
+        && request.resource.data.actionType is string
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 2000
+        && request.resource.data.timestamp == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    // Khoá / thu hồi phiên: học viên chỉ đọc được document của chính mình (get, không list).
+    match /UserControl_TOCFL/{email} {
+      allow get: if signedIn() && myEmail() == email;
+      allow get, list, write: if isAdmin();
+    }
+
+    // Hồ sơ tài khoản tạo từ trang admin: chỉ admin.
+    match /AdminAccounts_TOCFL/{email} {
+      allow read, write: if isAdmin();
+    }
+
+    // Mọi collection khác: chặn hết.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

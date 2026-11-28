@@ -2,7 +2,7 @@ import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 
-// Giá trị lấy từ .env.local (xem .env.example). Next.js chỉ nhúng biến NEXT_PUBLIC_* khi được
+// Giá trị lấy từ .env.local (danh sách biến xem AGENTS.md). Next.js chỉ nhúng biến NEXT_PUBLIC_* khi được
 // gọi đúng tên đầy đủ, nên không thể đọc động qua process.env[key].
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -22,7 +22,7 @@ let app: FirebaseApp | null = null;
 
 function getApp(): FirebaseApp {
   if (!isFirebaseConfigured) {
-    throw new Error("Thiếu cấu hình Firebase. Hãy tạo .env.local theo mẫu .env.example.");
+    throw new Error("Thiếu cấu hình Firebase. Hãy tạo .env.local với các biến NEXT_PUBLIC_FIREBASE_*.");
   }
   if (!app) app = getApps()[0] ?? initializeApp(firebaseConfig);
   return app;

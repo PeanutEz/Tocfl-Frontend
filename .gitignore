@@ -10,7 +10,6 @@ next-env.d.ts
 # Environment variables (keys live here, never commit them)
 .env
 .env.*
-!.env.example
 
 # Local agent skills / tooling
 .agents/
