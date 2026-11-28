@@ -6,6 +6,8 @@ import { TriangleAlert } from "lucide-react";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
 import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 import { trackUserAction } from "@/lib/tracking";
+import { watchUserControl } from "@/lib/user-control";
+import { toast } from "sonner";
 import LoginScreen from "./LoginScreen";
 
 const UserContext = createContext<User | null>(null);
@@ -68,6 +70,15 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  // Admin khoá tài khoản hoặc xoá phiên thì đăng xuất ngay (xem lib/user-control.ts)
+  useEffect(() => {
+    if (!user) return;
+    return watchUserControl(user, (reason) => {
+      if (reason === "disabled") toast.error("Tài khoản đã bị khoá", { description: "Liên hệ giáo viên để được mở lại." });
+      else toast.info("Phiên đăng nhập đã kết thúc", { description: "Vui lòng đăng nhập lại." });
+    });
+  }, [user]);
+
   if (!isFirebaseConfigured) {
     return (
       <div className="mx-auto mt-24 max-w-xl rounded-lg bg-surface p-8 text-base shadow">
@@ -75,8 +86,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
           <TriangleAlert size={22} /> Thiếu cấu hình Firebase
         </div>
         <p>
-          Tạo file <code className="rounded bg-page px-1">.env.local</code> theo mẫu{" "}
-          <code className="rounded bg-page px-1">.env.example</code> rồi khởi động lại server.
+          Tạo file <code className="rounded bg-page px-1">.env.local</code> với các biến{" "}
+          <code className="rounded bg-page px-1">NEXT_PUBLIC_FIREBASE_*</code> rồi khởi động lại server.
         </p>
       </div>
     );
