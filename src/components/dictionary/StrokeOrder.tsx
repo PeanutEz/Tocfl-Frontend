@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { FileDown } from "lucide-react";
 import { toast } from "sonner";
+import { useTheme } from "@/hooks/use-theme";
 import { openPracticeSheet } from "@/lib/practice-sheet";
 
 type Props = { chars: string[]; pinyin: string; hanViet: string };
@@ -20,10 +21,19 @@ function fixClipPaths(el: HTMLElement | null) {
   });
 }
 
+// Màu nét theo giao diện: sáng vẽ đen, tối vẽ trắng; nét mờ (chưa vẽ tới) là bản nhạt của nền
+const STROKE_COLORS = {
+  light: { strokeColor: "#111111", drawingColor: "#111111", outlineColor: "#DDDDDD" },
+  dark: { strokeColor: "#FFFFFF", drawingColor: "#FFFFFF", outlineColor: "#3A424A" },
+} as const;
+
 /** Ô vẽ thứ tự nét cho từng chữ (HanziWriter) kèm nút tải mẫu luyện viết. */
 export default function StrokeOrder({ chars, pinyin, hanViet }: Props) {
   const boxes = useRef<(HTMLDivElement | null)[]>([]);
   const writers = useRef<{ animateCharacter: () => void }[]>([]);
+  // Đổi giao diện thì tạo lại ô vẽ với màu mới. Không dùng updateColor: nó đổi màu dần,
+  // nếu đúng lúc chữ đang vẽ thì animation cắt ngang và vài nét kẹt lại màu cũ (trắng trên nền trắng).
+  const { resolved } = useTheme();
 
   const rowRef = useRef<HTMLDivElement>(null);
 
@@ -64,6 +74,7 @@ export default function StrokeOrder({ chars, pinyin, hanViet }: Props) {
           height: 70,
           padding: 5,
           showOutline: true,
+          ...STROKE_COLORS[resolved],
           showCharacter: false, // chỉ hiện nét mờ cho đến khi được vẽ
           strokeAnimationSpeed: 1.5,
           delayBetweenStrokes: 50,
@@ -83,7 +94,7 @@ export default function StrokeOrder({ chars, pinyin, hanViet }: Props) {
       boxes.current.forEach((el) => el && (el.innerHTML = ""));
       writers.current = [];
     };
-  }, [chars]);
+  }, [chars, resolved]);
 
   if (chars.length === 0) return null;
 
