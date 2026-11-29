@@ -1,19 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Heart, X } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "@/lib/links";
 
 /** Ẩn bong bóng (bấm X hoặc đã mở form) thì sau chừng này nó hiện lại. */
 const REMIND_AFTER_MS = 90_000;
+/** Ngưỡng di chuyển (px) để phân biệt kéo thả với bấm mở link. */
+const DRAG_THRESHOLD_PX = 5;
+const EDGE_MARGIN_PX = 8;
+
+type Pos = { x: number; y: number };
+
+function clampPos(x: number, y: number, w: number, h: number): Pos {
+  const maxX = Math.max(EDGE_MARGIN_PX, window.innerWidth - w - EDGE_MARGIN_PX);
+  const maxY = Math.max(EDGE_MARGIN_PX, window.innerHeight - h - EDGE_MARGIN_PX);
+  return {
+    x: Math.min(Math.max(EDGE_MARGIN_PX, x), maxX),
+    y: Math.min(Math.max(EDGE_MARGIN_PX, y), maxY),
+  };
+}
 
 /**
  * Mèo vàng chibi nổi ở góc phải dưới, phía trên các nút tròn (danh sách từ, lên đầu trang).
- * Bấm vào mèo hoặc bong bóng để mở Google Form đánh giá ở tab mới.
+ * Bấm vào mèo hoặc bong bóng để mở Google Form đánh giá ở tab mới; kéo thả mèo để di chuyển sang vị trí khác.
  * Bong bóng hiện ngay khi vào app; ẩn đi thì 1 phút 30 giây sau hiện lại.
  */
 export default function FeedbackPanda() {
   const [bubble, setBubble] = useState(true);
+  const [pos, setPos] = useState<Pos | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const catRef = useRef<HTMLAnchorElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    originX: number;
+    originY: number;
+    w: number;
+    h: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClickRef = useRef(false);
 
   useEffect(() => {
     if (bubble) return;
@@ -21,12 +50,88 @@ export default function FeedbackPanda() {
     return () => window.clearTimeout(timer);
   }, [bubble]);
 
+  // Giữ mèo nằm trong khung nhìn khi người dùng đổi kích thước cửa sổ
+  useEffect(() => {
+    if (!pos) return;
+    const onResize = () => {
+      const rect = catRef.current?.getBoundingClientRect();
+      const w = rect?.width ?? 68;
+      const h = rect?.height ?? 68;
+      setPos((cur) => (cur ? clampPos(cur.x, cur.y, w, h) : null));
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [pos !== null]);
+
   const hideBubble = () => setBubble(false);
 
+  function onPointerDown(e: React.PointerEvent<HTMLAnchorElement>) {
+    // Chỉ kéo bằng chuột trái hoặc chạm cảm ứng
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startClientX: e.clientX,
+      startClientY: e.clientY,
+      originX: rect.left,
+      originY: rect.top,
+      w: rect.width,
+      h: rect.height,
+      moved: false,
+    };
+    suppressClickRef.current = false;
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function onPointerMove(e: React.PointerEvent<HTMLAnchorElement>) {
+    const state = dragRef.current;
+    if (!state || state.pointerId !== e.pointerId) return;
+    const dx = e.clientX - state.startClientX;
+    const dy = e.clientY - state.startClientY;
+    if (!state.moved) {
+      if (Math.hypot(dx, dy) < DRAG_THRESHOLD_PX) return;
+      state.moved = true;
+      suppressClickRef.current = true;
+      setDragging(true);
+    }
+    setPos(clampPos(state.originX + dx, state.originY + dy, state.w, state.h));
+  }
+
+  function endDrag(e: React.PointerEvent<HTMLAnchorElement>) {
+    const state = dragRef.current;
+    if (!state || state.pointerId !== e.pointerId) return;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    dragRef.current = null;
+    if (state.moved) setDragging(false);
+  }
+
+  function onCatClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    if (suppressClickRef.current) {
+      e.preventDefault();
+      suppressClickRef.current = false;
+    }
+  }
+
+  // Nếu mèo đang ở nửa trái màn hình thì lật bong bóng sang bên phải để không bị khuất
+  const bubbleOnRight = pos !== null && typeof window !== "undefined" && pos.x < window.innerWidth / 2;
+
   return (
-    <div className="fixed bottom-[124px] right-2.5 z-30 flex items-end gap-1 sm:bottom-[148px] sm:right-4 lg:bottom-[84px]">
+    <div
+      style={pos ? { left: pos.x, top: pos.y } : undefined}
+      className={
+        pos
+          ? "fixed z-30"
+          : "fixed bottom-[124px] right-2.5 z-30 sm:bottom-[148px] sm:right-4 lg:bottom-[84px]"
+      }
+    >
       {bubble && (
-        <div className="fade-in relative mb-5 flex items-start rounded-md border border-line bg-surface py-1.5 pl-3 pr-1 text-sm text-ink shadow-[0_6px_18px_rgba(0,0,0,0.15)]">
+        <div
+          className={`fade-in absolute bottom-5 flex items-start rounded-md border border-line bg-surface py-1.5 pl-3 pr-1 text-sm text-ink shadow-[0_6px_18px_rgba(0,0,0,0.15)] ${
+            bubbleOnRight ? "left-full ml-1.5" : "right-full mr-1.5"
+          }`}
+        >
           <a
             href={FEEDBACK_FORM_URL}
             target="_blank"
@@ -50,17 +155,32 @@ export default function FeedbackPanda() {
             <X size={16} />
           </button>
           {/* Đuôi bong bóng chỉ về phía mèo */}
-          <span className="absolute -right-[6px] bottom-3 h-3 w-3 rotate-45 border-r border-t border-line bg-surface" />
+          <span
+            className={`absolute bottom-3 h-3 w-3 rotate-45 bg-surface ${
+              bubbleOnRight
+                ? "-left-[6px] border-b border-l border-line"
+                : "-right-[6px] border-r border-t border-line"
+            }`}
+          />
         </div>
       )}
 
       <a
+        ref={catRef}
         href={FEEDBACK_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Đánh giá web (mở Google Form ở tab mới)"
-        title="Đánh giá web"
-        className="panda-bob block h-[62px] w-[62px] shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition-transform hover:scale-110 active:scale-95 sm:h-[70px] sm:w-[70px]"
+        draggable={false}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClick={onCatClick}
+        aria-label="Đánh giá web (bấm để mở Google Form, kéo để di chuyển)"
+        title="Bấm để đánh giá web · Kéo để di chuyển"
+        className={`block h-[62px] w-[62px] shrink-0 touch-none select-none drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition-transform sm:h-[70px] sm:w-[70px] ${
+          dragging ? "cursor-grabbing scale-105" : "panda-bob cursor-grab hover:scale-110 active:scale-95"
+        }`}
       >
         <ChibiCatSvg />
       </a>
