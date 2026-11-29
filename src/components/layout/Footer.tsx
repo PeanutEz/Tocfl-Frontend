@@ -1,3 +1,6 @@
+import { ExternalLink, GraduationCap } from "lucide-react";
+import { TOCFL_PRACTICE_URL } from "@/lib/links";
+
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590669837074";
 
 function FacebookIcon({ size = 18 }: { size?: number }) {
@@ -13,17 +16,31 @@ export default function Footer() {
     <footer className="mt-6 border-t border-line pt-4 pb-1 sm:mt-8 sm:pt-5">
       <div className="flex flex-col items-center justify-between gap-2.5 text-center sm:flex-row sm:text-left">
         <p className="text-sm text-muted">Maomi Chinese Dictionary · 國立臺南大學 NUTN</p>
-        <a
-          href={FACEBOOK_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Theo dõi trên Facebook"
-          title="Facebook"
-          className="inline-flex items-center gap-1.5 rounded-md bg-soft px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-soft-strong hover:text-brand active:scale-95"
-        >
-          <FacebookIcon size={17} />
-          <span>Facebook</span>
-        </a>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <a
+            href={TOCFL_PRACTICE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Mở trang Luyện tập TOCFL ở tab mới"
+            title="Luyện tập TOCFL"
+            className="inline-flex items-center gap-1.5 rounded-md bg-soft px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-soft-strong hover:text-brand active:scale-95"
+          >
+            <GraduationCap size={17} />
+            <span>Luyện tập TOCFL</span>
+            <ExternalLink size={14} className="opacity-70" aria-hidden />
+          </a>
+          <a
+            href={FACEBOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Theo dõi trên Facebook"
+            title="Facebook"
+            className="inline-flex items-center gap-1.5 rounded-md bg-soft px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-soft-strong hover:text-brand active:scale-95"
+          >
+            <FacebookIcon size={17} />
+            <span>Facebook</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
-import type { LucideIcon } from "lucide-react";
+import { ExternalLink, GraduationCap, type LucideIcon } from "lucide-react";
+import { TOCFL_PRACTICE_URL } from "@/lib/links";
 
 type Tab<T extends string> = { id: T; label: string; icon: LucideIcon };
 type Pill = { left: number; top: number; width: number; height: number };
@@ -85,6 +86,17 @@ export default function TabBar<T extends string>({
           </button>
         );
       })}
+      <a
+        href={TOCFL_PRACTICE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Mở trang Luyện tập TOCFL ở tab mới"
+        className="relative z-10 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3.5 py-1.5 text-[15px] font-bold text-white transition-colors duration-300 hover:bg-white/25"
+      >
+        <GraduationCap size={17} />
+        Luyện tập TOCFL
+        <ExternalLink size={14} className="opacity-80" aria-hidden />
+      </a>
     </nav>
   );
 }

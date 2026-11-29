@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronRight, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, ExternalLink, GraduationCap, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
-import { FEEDBACK_FORM_URL } from "@/lib/links";
+import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
 
 type Props = {
   open: boolean;
@@ -92,6 +92,19 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, ema
               </button>
             );
           })}
+          <a
+            href={TOCFL_PRACTICE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-base font-semibold text-ink transition hover:bg-page"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-page text-muted">
+              <GraduationCap size={18} />
+            </span>
+            <span className="flex-1">Luyện tập TOCFL</span>
+            <ExternalLink size={16} className="text-faint" aria-hidden />
+          </a>
         </nav>
 
         <div className="border-t border-line px-1 py-1">
