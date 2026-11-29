@@ -8,8 +8,8 @@ import { FEEDBACK_FORM_URL } from "@/lib/links";
 const REMIND_AFTER_MS = 90_000;
 
 /**
- * Gấu trúc nổi ở góc phải dưới, phía trên các nút tròn (danh sách từ, lên đầu trang).
- * Bấm vào gấu hoặc bong bóng để mở Google Form đánh giá ở tab mới.
+ * Mèo vàng chibi nổi ở góc phải dưới, phía trên các nút tròn (danh sách từ, lên đầu trang).
+ * Bấm vào mèo hoặc bong bóng để mở Google Form đánh giá ở tab mới.
  * Bong bóng hiện ngay khi vào app; ẩn đi thì 1 phút 30 giây sau hiện lại.
  */
 export default function FeedbackPanda() {
@@ -49,7 +49,7 @@ export default function FeedbackPanda() {
           >
             <X size={16} />
           </button>
-          {/* Đuôi bong bóng chỉ về phía gấu */}
+          {/* Đuôi bong bóng chỉ về phía mèo */}
           <span className="absolute -right-[6px] bottom-3 h-3 w-3 rotate-45 border-r border-t border-line bg-surface" />
         </div>
       )}
@@ -60,51 +60,120 @@ export default function FeedbackPanda() {
         rel="noopener noreferrer"
         aria-label="Đánh giá web (mở Google Form ở tab mới)"
         title="Đánh giá web"
-        className="panda-bob block h-[60px] w-[60px] shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.25)] transition-transform hover:scale-110 active:scale-95 sm:h-[68px] sm:w-[68px]"
+        className="panda-bob block h-[62px] w-[62px] shrink-0 drop-shadow-[0_4px_8px_rgba(0,0,0,0.22)] transition-transform hover:scale-110 active:scale-95 sm:h-[70px] sm:w-[70px]"
       >
-        <PandaSvg />
+        <ChibiCatSvg />
       </a>
     </div>
   );
 }
 
-function PandaSvg() {
-  const dark = "#26282b";
+function ChibiCatSvg() {
+  const stroke = "#4a3222";
+  const fur = "#ffcb47";
+  const stripe = "#e68a1e";
+  const cream = "#fff5d6";
+  const pink = "#ff9eb5";
+  const eye = "#2c1d14";
+
   return (
     <svg viewBox="0 0 80 80" className="h-full w-full" aria-hidden="true">
-      {/* Tai */}
-      <circle cx="18" cy="20" r="10" fill={dark} />
-      <circle cx="62" cy="20" r="10" fill={dark} />
-      <circle cx="18" cy="20" r="4.5" fill="#4a4d52" />
-      <circle cx="62" cy="20" r="4.5" fill="#4a4d52" />
+      {/* Đuôi mèo cong phía sau */}
+      <path
+        d="M55 71 Q69 70 71 58 Q72 52 67 51"
+        fill="none"
+        stroke={stroke}
+        strokeWidth="6.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M55 71 Q69 70 71 58 Q72 52 67 51"
+        fill="none"
+        stroke={fur}
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
 
-      {/* Thân */}
-      <ellipse cx="40" cy="70" rx="20" ry="11" fill={dark} />
+      {/* Tai mèo tam giác bo tròn */}
+      <path
+        d="M16 34 Q13 13 21 11 Q28 11 33 22 Z"
+        fill={fur}
+        stroke={stroke}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M64 34 Q67 13 59 11 Q52 11 47 22 Z"
+        fill={fur}
+        stroke={stroke}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {/* Tai trong màu hồng phấn */}
+      <path d="M19 29 Q17.5 17 22 15.5 Q26 16 29.5 23 Z" fill={pink} />
+      <path d="M61 29 Q62.5 17 58 15.5 Q54 16 50.5 23 Z" fill={pink} />
 
-      {/* Đầu */}
-      <ellipse cx="40" cy="42" rx="27" ry="24" fill="#ffffff" stroke={dark} strokeWidth="2" />
+      {/* Thân chibi nhỏ nhắn */}
+      <ellipse cx="40" cy="69" rx="18" ry="11" fill={fur} stroke={stroke} strokeWidth="2" />
+      <ellipse cx="40" cy="71" rx="10.5" ry="7.5" fill={cream} />
 
-      {/* Quầng mắt */}
-      <ellipse cx="29" cy="40" rx="7" ry="9" transform="rotate(25 29 40)" fill={dark} />
-      <ellipse cx="51" cy="40" rx="7" ry="9" transform="rotate(-25 51 40)" fill={dark} />
-      {/* Mắt */}
-      <circle cx="30" cy="39" r="3.2" fill="#ffffff" />
-      <circle cx="50" cy="39" r="3.2" fill="#ffffff" />
-      <circle cx="30.6" cy="39.6" r="1.7" fill={dark} />
-      <circle cx="50.6" cy="39.6" r="1.7" fill={dark} />
+      {/* Vòng cổ đỏ + chuông vàng */}
+      <path d="M27 61 Q40 66 53 61" fill="none" stroke="#c0392b" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="40" cy="64.5" r="3.2" fill="#f7c948" stroke={stroke} strokeWidth="1.2" />
+
+      {/* Đầu chibi to tròn */}
+      <ellipse cx="40" cy="41" rx="27" ry="22.5" fill={fur} stroke={stroke} strokeWidth="2" />
+
+      {/* Vằn trán mèo vàng */}
+      <path d="M40 19.5 V26" stroke={stripe} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M33.5 20.5 L35 25.5" stroke={stripe} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M46.5 20.5 L45 25.5" stroke={stripe} strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* Vùng mõm sáng */}
+      <ellipse cx="40" cy="51.5" rx="9" ry="5.5" fill={cream} />
+
+      {/* Mắt chibi to tròn long lanh */}
+      <g>
+        {/* Mắt trái */}
+        <ellipse cx="28.5" cy="41.5" rx="6.6" ry="7.3" fill={eye} />
+        <ellipse cx="28.5" cy="45.2" rx="4.2" ry="2.2" fill="#ffd97d" opacity="0.32" />
+        <circle cx="26.2" cy="38.6" r="2.7" fill="#ffffff" />
+        <circle cx="31" cy="44" r="1.2" fill="#ffffff" />
+
+        {/* Mắt phải */}
+        <ellipse cx="51.5" cy="41.5" rx="6.6" ry="7.3" fill={eye} />
+        <ellipse cx="51.5" cy="45.2" rx="4.2" ry="2.2" fill="#ffd97d" opacity="0.32" />
+        <circle cx="49.2" cy="38.6" r="2.7" fill="#ffffff" />
+        <circle cx="54" cy="44" r="1.2" fill="#ffffff" />
+      </g>
 
       {/* Má hồng */}
-      <ellipse cx="22" cy="52" rx="4.5" ry="2.8" fill="#d84b6b" opacity="0.45" />
-      <ellipse cx="58" cy="52" rx="4.5" ry="2.8" fill="#d84b6b" opacity="0.45" />
+      <ellipse cx="19.5" cy="49.5" rx="4.4" ry="2.5" fill="#ff7b9c" opacity="0.55" />
+      <ellipse cx="60.5" cy="49.5" rx="4.4" ry="2.5" fill="#ff7b9c" opacity="0.55" />
 
-      {/* Mũi + miệng */}
-      <ellipse cx="40" cy="49" rx="3.6" ry="2.6" fill={dark} />
-      <path d="M36 54 Q38 57.5 40 54.5 Q42 57.5 44 54" fill="none" stroke={dark} strokeWidth="1.8" strokeLinecap="round" />
+      {/* Râu mèo */}
+      <path d="M10 45.5 L17 47 M9.5 50.5 L16.5 50.5" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
+      <path d="M70 45.5 L63 47 M70.5 50.5 L63.5 50.5" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" opacity="0.7" />
 
-      {/* Tay trái ôm bụng, tay phải vẫy */}
-      <ellipse cx="22" cy="70" rx="6" ry="7" fill={dark} />
+      {/* Mũi hồng nhỏ + miệng mèo chữ w */}
+      <polygon points="38.2,48.5 41.8,48.5 40,51" fill="#ff7b9c" />
+      <path
+        d="M35.5 53 Q37.8 56.2 40 53.3 Q42.2 56.2 44.5 53"
+        fill="none"
+        stroke={stroke}
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Tay trái ôm bụng */}
+      <ellipse cx="25" cy="69" rx="5.2" ry="6" fill={fur} stroke={stroke} strokeWidth="1.8" />
+      <ellipse cx="25" cy="70.5" rx="2.5" ry="2.2" fill={cream} />
+
+      {/* Tay phải giơ lên vẫy */}
       <g className="panda-wave">
-        <ellipse cx="64" cy="60" rx="6" ry="8.5" transform="rotate(20 64 60)" fill={dark} />
+        <ellipse cx="62" cy="58" rx="5.5" ry="7.8" transform="rotate(22 62 58)" fill={fur} stroke={stroke} strokeWidth="1.8" />
+        <circle cx="62.8" cy="54.8" r="2" fill={pink} opacity="0.85" />
       </g>
     </svg>
   );
