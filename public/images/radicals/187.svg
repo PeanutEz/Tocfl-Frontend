@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 馬 - Mã">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><path d="M44 74 Q46 58 66 58 H108 Q122 60 120 80 V96 H46 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M44 74 L30 36 Q28 26 40 26 L60 34 L66 58 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="3" stroke-linejoin="round"/><path d="M34 28 L38 16 L44 28 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="2" stroke-linejoin="round"/><path d="M44 30 Q54 44 60 60" fill="none" stroke="#3e2723" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="36" r="2.5" fill="#22272b"/><path d="M52 96 V132 M66 96 V132 M100 96 V132 M114 96 V132" fill="none" stroke="#4e342e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 70 Q138 76 134 112" fill="none" stroke="#3e2723" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">馬</text>
+  </g>
+</svg>

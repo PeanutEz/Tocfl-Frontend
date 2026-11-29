@@ -16,6 +16,11 @@ Web học tiếng Hoa và luyện thi **TOCFL** cho sinh viên Việt Nam tại 
 - Hoạt hình thứ tự nét tự chạy khi cuộn tới chữ; tải mẫu luyện viết dạng ô vuông để in hoặc lưu PDF.
 - Phân trang; trang, từ khoá và tab đang mở được lưu trên URL nên tải lại hoặc gửi link vẫn mở đúng chỗ.
 
+### 214 Bộ thủ
+
+- Đủ 214 bộ thủ Khang Hi: hình minh họa, nghĩa, mẹo nhớ, cách viết và chữ Hán chứa bộ thủ.
+- Lọc theo số nét hoặc theo bộ đã thuộc, kiểm tra nhanh, ô luyện viết chữ Khải có mô phỏng thứ tự nét.
+
 ### Hội thoại và đoạn văn
 
 - 60 bài hội thoại và bài đọc TOCFL A1, A2, chia theo cấp độ và bài học.
@@ -25,8 +30,7 @@ Web học tiếng Hoa và luyện thi **TOCFL** cho sinh viên Việt Nam tại 
 
 ### Luyện thi TOCFL Band A
 
-- 2 đề thi thử đầy đủ, mỗi đề có phần Nghe (50 câu, có file audio) và phần Đọc (50 câu).
-- Nộp bài để xem điểm, đáp án đúng và giải thích từng câu; có nút làm lại từ đầu.
+Đã chuyển sang trang Practice (cùng địa chỉ ở trên).
 
 ### Theo dõi học tập (phục vụ luận văn)
 
@@ -77,17 +81,16 @@ Các biến `NEXT_PUBLIC_*` được nhúng vào mã chạy trên trình duyệt
 ```
 src/
   app/          route (layout, trang chủ), theme màu
-  components/   ui/ (dùng chung), layout/, auth/, dictionary/, dialogue/, exam/
+  components/   ui/ (dùng chung), layout/, auth/, dictionary/, dialogue/, topics/, grammar/, radicals/, translate/
   hooks/        custom hook
   lib/          Firebase, tracking, phát âm, tải dữ liệu, tìm kiếm
   types/        kiểu dữ liệu
 public/
-  data/         từ vựng, hội thoại, đề thi (JSON)
-  images/       hình đề thi
-  audio/        file nghe đề thi và MP3 phát âm SHA-1 trong words/
+  data/         từ vựng, hội thoại, chủ đề, ngữ pháp, bộ thủ (JSON)
+  audio/        MP3 phát âm SHA-1 trong words/
 ```
 
-Quy ước code, quy tắc giao diện và cách thêm trang / đề thi mới: xem [AGENTS.md](AGENTS.md).
+Quy ước code, quy tắc giao diện và cách thêm trang mới: xem [AGENTS.md](AGENTS.md).
 
 ## Deploy
 

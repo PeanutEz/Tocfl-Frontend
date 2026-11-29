@@ -3,46 +3,44 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { signOut } from "firebase/auth";
 import { useUser } from "@/components/auth/AuthGate";
-import { ArrowUp, BookOpen, ClipboardCheck, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
+import { ArrowUp, BookOpen, Grid3x3, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { firebaseAuth } from "@/lib/firebase";
 import { trackUserAction } from "@/lib/tracking";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
-import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadTopics } from "@/lib/data";
+import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadRadicals, loadTopics } from "@/lib/data";
+import { levelOf, searchDialogues } from "@/lib/dialogues";
 import { useAsync } from "@/hooks/use-async";
 import { useScrollY } from "@/hooks/use-scroll-y";
 import { glossesOf, searchWords, suggestWords, type SearchDirection } from "@/lib/text";
-import { levelOf, searchDialogues } from "@/lib/dialogues";
 import { buildRadicalIndex } from "@/lib/radicals";
-import { pauseAllAudio, stopSpeaking } from "@/lib/speech";
-import { getUnsavedAnswers } from "@/lib/unsaved-work";
+import { stopSpeaking } from "@/lib/speech";
 import type { Word } from "@/types";
 import SearchBox, { type Suggestion } from "@/components/ui/SearchBox";
-import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import MobileMenu from "./MobileMenu";
 import AccountMenu from "./AccountMenu";
 import SettingsDialog from "./SettingsDialog";
 import TabBar from "./TabBar";
 import Footer from "./Footer";
 import DictionaryTab from "@/components/dictionary/DictionaryTab";
-import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
-import ExamTab from "@/components/exam/ExamTab";
 import TranslateTab from "@/components/translate/TranslateTab";
 import TopicTab, { pageOfTopic } from "@/components/topics/TopicTab";
 import GrammarTab from "@/components/grammar/GrammarTab";
+import RadicalsTab from "@/components/radicals/RadicalsTab";
+import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
 import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import FeedbackButton from "@/components/ui/FeedbackButton";
 import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
-type TabId = "dict" | "topic" | "grammar" | "speak" | "exam" | "translate";
+type TabId = "dict" | "topic" | "grammar" | "speak" | "radicals" | "translate";
 
 const TABS: { id: TabId; label: string; icon: LucideIcon; trackDetail: string }[] = [
   { id: "dict", label: "Từ điển", icon: BookOpen, trackDetail: "Chuyển sang tab Từ Điển" },
   { id: "topic", label: "Từ vựng theo chủ đề", icon: LayoutGrid, trackDetail: "Chuyển sang tab Từ Vựng Theo Chủ Đề" },
   { id: "grammar", label: "Ngữ pháp", icon: Puzzle, trackDetail: "Chuyển sang tab Ngữ Pháp" },
   { id: "speak", label: "Hội thoại & đoạn văn", icon: MessagesSquare, trackDetail: "Chuyển sang tab Hội Thoại" },
-  { id: "exam", label: "Luyện thi TOCFL", icon: ClipboardCheck, trackDetail: "Chuyển sang tab Luyện Thi TOCFL" },
+  { id: "radicals", label: "214 Bộ thủ", icon: Grid3x3, trackDetail: "Chuyển sang tab 214 Bộ Thủ" },
   { id: "translate", label: "Dịch", icon: Languages, trackDetail: "Chuyển sang tab Dịch" },
 ];
 
@@ -84,8 +82,6 @@ export default function MainApp() {
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  // Số câu đã chọn mà chưa nộp khi bấm đăng xuất (null = không hỏi)
-  const [logoutUnsaved, setLogoutUnsaved] = useState<number | null>(null);
   const scrollY = useScrollY();
   // Chiều cao thanh dính, ghi vào biến CSS --sticky-h để các thanh dính bên dưới (vd thanh trang của từ điển) nằm ngay dưới nó
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -128,6 +124,20 @@ export default function MainApp() {
 
   // --- Ngữ pháp ---
   const grammar = useAsync(loadGrammar, []);
+
+  // --- Hội thoại ---
+  const dialogues = useAsync(loadDialogues, []);
+  const [diagQuery, setDiagQuery] = useState("");
+  const [focus, setFocus] = useState<DialogueFocus | null>(null);
+
+  // --- 214 Bộ thủ: chỉ tải radicals.json khi mở tab lần đầu ---
+  const [radicalsOpened, setRadicalsOpened] = useState(false);
+  const radicals = useAsync(() => (radicalsOpened ? loadRadicals() : new Promise<never>(() => {})), [radicalsOpened]);
+  // Bộ thủ cần mở sẵn chi tiết (từ link ?tab=radicals&r=162, vd nút trên trang Practice)
+  const [radicalOpenId, setRadicalOpenId] = useState<number | null>(null);
+  useEffect(() => {
+    if (tab === "radicals") setRadicalsOpened(true);
+  }, [tab]);
   const [grammarId, setGrammarId] = useState<string | null>(null);
 
   // Khôi phục tab / từ khoá / trang từ URL khi tải lại trang (vd: ?q=ban&page=3)
@@ -135,7 +145,11 @@ export default function MainApp() {
     // Vào trang gốc không kèm query: mở lại trang lần trước (lib/last-page.ts)
     restoreLastPage(user.email);
     const tabParam = new URLSearchParams(window.location.search).get("tab");
-    if (tabParam === "topic" || tabParam === "grammar" || tabParam === "speak" || tabParam === "exam" || tabParam === "translate") setTab(tabParam);
+    if (tabParam === "topic" || tabParam === "grammar" || tabParam === "speak" || tabParam === "radicals" || tabParam === "translate") setTab(tabParam);
+    if (tabParam === "radicals") {
+      const r = parseInt(new URLSearchParams(window.location.search).get("r") ?? "", 10);
+      if (r >= 1 && r <= 214) setRadicalOpenId(r);
+    }
     if (tabParam === "grammar") setGrammarId(new URLSearchParams(window.location.search).get("g")?.trim() || null);
     if (tabParam === "topic") setTopicId(new URLSearchParams(window.location.search).get("topic")?.trim() || null);
   }, []);
@@ -184,17 +198,11 @@ export default function MainApp() {
     }
   }, [urlRestored, tab, topicId, grammarId, dictFilter, dictDir, dictPage, user.email]);
 
-  // --- Hội thoại ---
-  const dialogues = useAsync(loadDialogues, []);
-  const [diagQuery, setDiagQuery] = useState("");
-  const [focus, setFocus] = useState<DialogueFocus | null>(null);
-
   function switchTab(next: TabId) {
     // Bản gốc ghi nhận mọi lần bấm tab, kể cả bấm lại tab đang mở: giữ nguyên để số liệu luận văn nhất quán
     trackUserAction("SwitchTab", TABS.find((t) => t.id === next)!.trackDetail);
     if (next === tab) return;
     stopSpeaking();
-    pauseAllAudio();
     if (next === "speak") {
       // Vào lại tab hội thoại thì bắt đầu từ bài đầu tiên, xoá kết quả tìm cũ
       setDiagQuery("");
@@ -222,15 +230,6 @@ export default function MainApp() {
           toast.error("Chưa đăng xuất được, vui lòng thử lại.");
         });
     }, 500);
-  }
-
-  // Còn bài thi đang làm dở thì hỏi lại trước khi đăng xuất
-  function requestLogout() {
-    const unsaved = getUnsavedAnswers();
-    if (unsaved > 0) {
-      setMenuOpen(false);
-      setLogoutUnsaved(unsaved);
-    } else handleLogout();
   }
 
   // Từ điển: gợi ý & tìm kiếm
@@ -299,6 +298,7 @@ export default function MainApp() {
     }
   }
 
+
   // Hội thoại: gợi ý & nhảy tới bài
   function jumpToDialogue(idx: number) {
     const d = dialogues.data?.[idx];
@@ -327,7 +327,6 @@ export default function MainApp() {
     if (first === undefined) toast.info(`Chưa có hội thoại nào chứa “${raw.trim()}”.`);
     else jumpToDialogue(first);
   }
-
   return (
     <div className="mx-auto w-full max-w-[1400px] rounded-lg bg-surface p-2 shadow-[0_5px_15px_rgba(0,0,0,0.1)] sm:w-[96%] sm:p-5">
       <header className="rounded-t-lg bg-brand px-4 pt-3 text-center text-white sm:px-5 sm:pt-4">
@@ -341,7 +340,7 @@ export default function MainApp() {
             <AccountMenu
               email={user.email ?? ""}
               signingOut={signingOut}
-              onLogout={requestLogout}
+              onLogout={handleLogout}
               onOpenSettings={() => setSettingsOpen(true)}
             />
           </div>
@@ -418,7 +417,7 @@ export default function MainApp() {
         }}
         email={user.email ?? ""}
         signingOut={signingOut}
-        onLogout={requestLogout}
+        onLogout={handleLogout}
         onOpenSettings={() => {
           setMenuOpen(false);
           setSettingsOpen(true);
@@ -448,14 +447,14 @@ export default function MainApp() {
             />
           )}
         </div>
-        <div hidden={tab !== "grammar"} className="tab-enter">
-          {tab === "grammar" && <GrammarTab state={grammar} pointId={grammarId} onOpen={setGrammarId} />}
-        </div>
         <div hidden={tab !== "speak"} className="tab-enter">
           {tab === "speak" && <DialogueTab state={dialogues} focus={focus} />}
         </div>
-        <div hidden={tab !== "exam"} className="tab-enter">
-          <ExamTab />
+        <div hidden={tab !== "radicals"} className="tab-enter">
+          {radicalsOpened && <RadicalsTab state={radicals} openId={radicalOpenId} onOpened={() => setRadicalOpenId(null)} />}
+        </div>
+        <div hidden={tab !== "grammar"} className="tab-enter">
+          {tab === "grammar" && <GrammarTab state={grammar} pointId={grammarId} onOpen={setGrammarId} />}
         </div>
         <div hidden={tab !== "translate"} className="tab-enter">
           <TranslateTab />
@@ -463,24 +462,6 @@ export default function MainApp() {
       </main>
 
       <Footer />
-
-      <ConfirmDialog
-        open={logoutUnsaved !== null}
-        title="Đăng xuất khi chưa nộp bài?"
-        description={
-          <>
-            Bạn đã chọn đáp án cho <strong>{logoutUnsaved} câu</strong> trong đề thi nhưng chưa nộp. Đăng xuất thì các đáp án này sẽ bị
-            xoá.
-          </>
-        }
-        cancelLabel="Ở lại làm tiếp"
-        confirmLabel="Vẫn đăng xuất"
-        onCancel={() => setLogoutUnsaved(null)}
-        onConfirm={() => {
-          setLogoutUnsaved(null);
-          handleLogout();
-        }}
-      />
 
       <FeedbackPanda />
 

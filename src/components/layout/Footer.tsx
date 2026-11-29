@@ -21,12 +21,12 @@ export default function Footer() {
             href={TOCFL_PRACTICE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Mở trang Luyện tập TOCFL ở tab mới"
-            title="Luyện tập TOCFL"
+            aria-label="Mở trang Practice ở tab mới"
+            title="Practice"
             className="inline-flex items-center gap-1.5 rounded-md bg-soft px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-soft-strong hover:text-brand active:scale-95"
           >
             <GraduationCap size={17} />
-            <span>Luyện tập TOCFL</span>
+            <span>Practice</span>
             <ExternalLink size={14} className="opacity-70" aria-hidden />
           </a>
           <a

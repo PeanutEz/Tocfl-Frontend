@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 片 - Phiến">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><rect x="28" y="30" width="70" height="18" rx="2" fill="#d7a86e" stroke="#8b5a2b" stroke-width="2"/><rect x="36" y="38" width="70" height="18" rx="2" fill="#c99a5e" stroke="#8b5a2b" stroke-width="2"/><rect x="44" y="46" width="70" height="18" rx="2" fill="#d7a86e" stroke="#8b5a2b" stroke-width="2"/><rect x="52" y="54" width="70" height="18" rx="2" fill="#c99a5e" stroke="#8b5a2b" stroke-width="2"/><path d="M104 64 l18 10 M104 80 l18 10" fill="none" stroke="#7a5230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 110 L130 122 L100 134 Z" fill="#b0bec5" stroke="#5d6d7e" stroke-width="2.5" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">片</text>
+  </g>
+</svg>

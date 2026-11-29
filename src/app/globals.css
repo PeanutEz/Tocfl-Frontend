@@ -341,3 +341,36 @@ img {
     animation: none;
   }
 }
+
+/* ---------- Tab 214 Bộ thủ (components/radicals) ---------- */
+:root {
+  --radical-bg: #e8f6f3;
+  --radical-border: #1abc9c;
+  --radical-label: #16a085;
+  --example-bg: #f0f7ff;
+}
+.dark {
+  --radical-bg: rgba(26, 188, 156, 0.12);
+  --radical-label: #48c9b0;
+  --example-bg: rgba(93, 173, 226, 0.12);
+}
+/* Khối "Mẹo nhớ" và "Chữ Hán chứa bộ thủ" trong hộp chi tiết */
+.block-radical {
+  border-left: 4px solid var(--radical-border);
+  background-color: var(--radical-bg);
+}
+.block-radical-label {
+  color: var(--radical-label);
+}
+.block-example {
+  background-color: var(--example-bg);
+}
+/* Ô luyện viết kẻ chữ mễ (米字格) */
+.mizige-grid {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--color-sand) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--color-sand) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(45deg, transparent calc(50% - 0.5px), var(--color-sand-light) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--color-sand-light) 50%, transparent calc(50% + 0.5px));
+}

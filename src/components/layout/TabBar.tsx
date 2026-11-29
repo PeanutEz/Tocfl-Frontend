@@ -90,11 +90,11 @@ export default function TabBar<T extends string>({
         href={TOCFL_PRACTICE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        title="Mở trang Luyện tập TOCFL ở tab mới"
+        title="Mở trang Practice ở tab mới"
         className="relative z-10 inline-flex items-center gap-1.5 rounded-md bg-white/15 px-3.5 py-1.5 text-[15px] font-bold text-white transition-colors duration-300 hover:bg-white/25"
       >
         <GraduationCap size={17} />
-        Luyện tập TOCFL
+        Practice
         <ExternalLink size={14} className="opacity-80" aria-hidden />
       </a>
     </nav>
