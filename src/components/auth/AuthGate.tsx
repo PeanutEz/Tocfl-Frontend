@@ -6,8 +6,6 @@ import { TriangleAlert } from "lucide-react";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
 import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 import { trackUserAction } from "@/lib/tracking";
-import { watchUserControl } from "@/lib/user-control";
-import { toast } from "sonner";
 import LoginScreen from "./LoginScreen";
 
 const UserContext = createContext<User | null>(null);
@@ -69,15 +67,6 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       if (u) trackUserAction("Login", "Học sinh vừa truy cập vào hệ thống");
     });
   }, []);
-
-  // Admin khoá tài khoản hoặc xoá phiên thì đăng xuất ngay (xem lib/user-control.ts)
-  useEffect(() => {
-    if (!user) return;
-    return watchUserControl(user, (reason) => {
-      if (reason === "disabled") toast.error("Tài khoản đã bị khoá", { description: "Liên hệ giáo viên để được mở lại." });
-      else toast.info("Phiên đăng nhập đã kết thúc", { description: "Vui lòng đăng nhập lại." });
-    });
-  }, [user]);
 
   if (!isFirebaseConfigured) {
     return (

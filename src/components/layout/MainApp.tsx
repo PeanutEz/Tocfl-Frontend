@@ -22,12 +22,14 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import MobileMenu from "./MobileMenu";
 import AccountMenu from "./AccountMenu";
 import SettingsDialog from "./SettingsDialog";
+import TabBar from "./TabBar";
 import DictionaryTab from "@/components/dictionary/DictionaryTab";
 import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
 import ExamTab from "@/components/exam/ExamTab";
 import TranslateTab from "@/components/translate/TranslateTab";
 import TopicTab, { pageOfTopic } from "@/components/topics/TopicTab";
 import GrammarTab from "@/components/grammar/GrammarTab";
+import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 type TabId = "dict" | "topic" | "grammar" | "speak" | "exam" | "translate";
@@ -241,15 +243,27 @@ export default function MainApp() {
       // Tìm bằng tiếng Việt thì hiện nghĩa để người dùng thấy vì sao từ này khớp
       secondary: via === "vi" ? glossesOf(item.explanation).slice(0, 2).join(", ") || item.hanViet : item.hanViet,
       onSelect: () => {
+        showDictTab();
         setDictQuery(item.word);
         setDictResults([item]);
         setDictFilter({ kind: "w", value: item.word });
         setDictPage(1);
       },
     }));
-  }, [words.data, dictQuery, dictDir]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [words.data, dictQuery, dictDir, tab]);
+
+  /** Tra từ ở tab khác (Chủ đề, Ngữ pháp, Luyện thi, Dịch…): chuyển sang tab Từ điển để xem kết quả. */
+  function showDictTab() {
+    if (tab === "dict") return;
+    switchTab("dict");
+    window.scrollTo({ top: 0 });
+  }
 
   function submitDictSearch(raw: string) {
+    // Từ tab khác mà ô trống thì không chuyển tab (tránh bấm Enter nhầm bị đá sang Từ điển)
+    if (tab !== "dict" && !raw.trim()) return;
+    showDictTab();
     trackUserAction("SearchWord", "Tra từ khóa: " + raw.trim());
     if (!words.data) return;
     const results = raw.trim() ? searchWords(words.data, raw, dictDir) : null;
@@ -318,6 +332,7 @@ export default function MainApp() {
           <span className="rounded bg-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide sm:text-sm">國立臺南大學 NUTN</span>
           {/* Màn hình nhỏ dùng menu hamburger nên chỉ hiện từ sm trở lên */}
           <div className="hidden items-center gap-2 sm:flex">
+            <FullscreenToggle />
             <ThemeToggle />
             <AccountMenu
               email={user.email ?? ""}
@@ -351,7 +366,8 @@ export default function MainApp() {
             <Menu size={22} />
           </button>
           <div className="min-w-0 flex-1">
-            {tab === "dict" && (
+            {/* Ô tra từ điển luôn có mặt ở mọi tab (kể cả tab thêm sau này), trừ Hội thoại có ô tìm riêng */}
+            {tab !== "speak" && (
               <SearchBox
                 value={dictQuery}
                 onChange={setDictQuery}
@@ -380,48 +396,10 @@ export default function MainApp() {
                 placeholder="Tìm hội thoại: chữ Hán, pinyin, nghĩa…"
               />
             )}
-            {tab === "topic" && (
-              <p className="flex items-center gap-2 text-left text-lg font-bold sm:hidden">
-                <LayoutGrid size={20} /> Từ vựng theo chủ đề
-              </p>
-            )}
-            {tab === "grammar" && (
-              <p className="flex items-center gap-2 text-left text-lg font-bold sm:hidden">
-                <Puzzle size={20} /> Ngữ pháp
-              </p>
-            )}
-            {tab === "exam" && (
-              <p className="flex items-center gap-2 text-left text-lg font-bold sm:hidden">
-                <ClipboardCheck size={20} /> Luyện thi TOCFL
-              </p>
-            )}
-            {tab === "translate" && (
-              <p className="flex items-center gap-2 text-left text-lg font-bold sm:hidden">
-                <Languages size={20} /> Dịch Trung - Việt
-              </p>
-            )}
           </div>
         </div>
 
-        <nav
-          className={`hidden flex-wrap items-center justify-center gap-2 sm:flex ${tab === "exam" || tab === "translate" || tab === "topic" || tab === "grammar" ? "" : "mt-2"}`}
-          aria-label="Chức năng"
-        >
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => switchTab(id)}
-              aria-current={tab === id ? "page" : undefined}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3.5 py-1.5 text-[15px] font-bold transition ${
-                tab === id ? "bg-surface text-brand" : "bg-white/20 text-white hover:bg-white/30"
-              }`}
-            >
-              <Icon size={17} />
-              {label}
-            </button>
-          ))}
-        </nav>
+        <TabBar tabs={TABS} current={tab} onSelect={switchTab} />
       </div>
 
       <MobileMenu
@@ -446,7 +424,7 @@ export default function MainApp() {
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
 
       <main className="mt-4 sm:mt-5">
-        <div hidden={tab !== "dict"}>
+        <div hidden={tab !== "dict"} className="tab-enter">
           <DictionaryTab
             state={words}
             items={dictResults ?? words.data ?? []}
@@ -454,7 +432,7 @@ export default function MainApp() {
             onPageChange={setDictPage}
           />
         </div>
-        <div hidden={tab !== "topic"}>
+        <div hidden={tab !== "topic"} className="tab-enter">
           {tab === "topic" && (
             <TopicTab
               topics={topics}
@@ -466,16 +444,16 @@ export default function MainApp() {
             />
           )}
         </div>
-        <div hidden={tab !== "grammar"}>
+        <div hidden={tab !== "grammar"} className="tab-enter">
           {tab === "grammar" && <GrammarTab state={grammar} pointId={grammarId} onOpen={setGrammarId} />}
         </div>
-        <div hidden={tab !== "speak"}>
+        <div hidden={tab !== "speak"} className="tab-enter">
           {tab === "speak" && <DialogueTab state={dialogues} focus={focus} />}
         </div>
-        <div hidden={tab !== "exam"}>
+        <div hidden={tab !== "exam"} className="tab-enter">
           <ExamTab />
         </div>
-        <div hidden={tab !== "translate"}>
+        <div hidden={tab !== "translate"} className="tab-enter">
           <TranslateTab />
         </div>
       </main>
