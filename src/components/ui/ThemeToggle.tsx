@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/hooks/use-theme";
+import { originOf, useTheme } from "@/hooks/use-theme";
 
 /** Nút chuyển nhanh Sáng / Tối trên header (cạnh menu tài khoản). */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
@@ -11,7 +11,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
   return (
     <button
       type="button"
-      onClick={() => setTheme(dark ? "light" : "dark")}
+      onClick={(e) => setTheme(dark ? "light" : "dark", originOf(e.currentTarget))}
       aria-label={label}
       title={label}
       className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 active:scale-95 ${className}`}

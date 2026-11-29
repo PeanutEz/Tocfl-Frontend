@@ -65,8 +65,10 @@ export default function AccountMenu({ email, signingOut, onLogout, onOpenSetting
         id={menuId}
         role="menu"
         aria-label="Tài khoản"
-        hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-lg border border-line bg-surface text-left text-ink shadow-[0_12px_32px_rgba(0,0,0,0.18)]"
+        aria-hidden={!open}
+        className={`absolute right-0 top-full z-50 mt-2 origin-top-right transition-[opacity,scale,translate,visibility] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          open ? "visible translate-y-0 scale-100 opacity-100" : "pointer-events-none invisible -translate-y-1 scale-95 opacity-0"
+        } w-72 overflow-hidden rounded-lg border border-line bg-surface text-left text-ink shadow-[0_12px_32px_rgba(0,0,0,0.18)]`}
       >
         <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">

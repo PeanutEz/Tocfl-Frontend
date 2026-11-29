@@ -271,6 +271,25 @@ img {
   animation: fade-in 0.6s ease-out both;
 }
 
+/* Đổi Sáng / Tối: View Transitions vẽ hiệu ứng vòng tròn bằng JS (hooks/use-theme.ts), tắt crossfade mặc định */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Trình duyệt chưa có View Transitions: các màu chuyển mờ dần trong lúc đổi */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .loading-bar,
   .loading-m-bar,
