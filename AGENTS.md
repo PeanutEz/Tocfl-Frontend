@@ -11,7 +11,7 @@ Hướng dẫn cho AI coding agent (Claude Code, Codex, Cursor…) làm việc t
 3. **Luyện thi TOCFL**: đề thi thử Band A gồm phần Nghe (có audio) và phần Đọc, chấm điểm và giải thích.
 4. **Dịch**: dịch Trung (Phồn/Giản thể) ↔ Việt bằng Azure Translator qua Worker `/api/translate`, tối đa 100 ký tự mỗi lần.
 
-Học viên đăng nhập bằng Firebase Auth. Hành vi học tập được ghi vào Firestore để phục vụ **luận văn**.
+Học viên đăng nhập bằng Firebase Auth. Hành vi học tập từng được ghi vào Firestore (`StudentActivity_TOCFL`) để phục vụ **luận văn**; hiện **đang tắt ghi log** (`TRACKING_ENABLED = false` trong `src/lib/tracking.ts`, tắt từ 29/11/2026 để không tốn lượt ghi Firestore). Log cũ vẫn còn trên Firestore. Site cũng **không còn theo dõi** `UserControl_TOCFL` (bỏ `lib/user-control.ts` cùng ngày), nên ngoài đăng nhập ra site không đọc / ghi Firestore; nút Khoá bên trang admin không còn đăng xuất học viên.
 
 ## Công nghệ
 
@@ -50,8 +50,11 @@ src/
       index.tsx        Rich / RichLines (render HTML), SpeakButton, LoadingBlock, ErrorBlock, EmptyNote
       SearchBox.tsx    ô tìm kiếm có gợi ý
       SmartImage.tsx   ảnh có khung xương khi đang tải
+      FullscreenToggle.tsx nút tròn phóng to / thu nhỏ toàn màn hình trên header (chép từ Tocfl_Admin; trình duyệt không hỗ trợ thì ẩn)
     layout/            khung trang
       MainApp.tsx      header, thanh dính, tab, tracking phiên, lưu trạng thái lên URL
+                       (ô tra từ điển hiện ở MỌI tab trừ Hội thoại; tra từ tab khác thì tự chuyển sang tab Từ điển. Thêm tab mới không cần làm gì thêm)
+      TabBar.tsx       hàng tab (từ sm): viên nền trắng trượt theo tab đang chọn; nội dung tab hiện dần bằng class .tab-enter
       AccountMenu.tsx  menu tài khoản (desktop)
       MobileMenu.tsx   menu hamburger (mobile)
     auth/
@@ -68,7 +71,7 @@ src/
     use-scroll-y.ts    useScrollY(): vị trí cuộn
   lib/                 hàm thuần / service, không chứa JSX
     firebase.ts        khởi tạo Firebase từ biến môi trường
-    tracking.ts        trackUserAction() ghi vào Firestore
+    tracking.ts        trackUserAction() ghi vào Firestore (đang tắt: TRACKING_ENABLED = false)
     speech.ts          Web Speech API (zh-TW), chọn giọng nam/nữ
     data.ts            fetch + cache JSON, asset() thêm basePath
     text.ts            bỏ dấu, tìm kiếm từ vựng (Hán / pinyin / tiếng Việt), tách chữ Hán
@@ -95,7 +98,7 @@ public/
 
 ## Quy tắc quan trọng
 
-- **Tracking cho luận văn:** giữ nguyên collection `StudentActivity_TOCFL`, các trường `studentId / actionType / details / timestamp`, cùng các chuỗi `actionType` và `details` hiện có (tiếng Việt). Dữ liệu cũ và mới được phân tích chung, nên đổi chữ là làm lệch số liệu. Muốn thêm sự kiện thì thêm `ActionType` mới, không sửa cái cũ.
+- **Tracking cho luận văn (đang tắt):** `trackUserAction()` không ghi gì khi `TRACKING_ENABLED = false`; các lời gọi vẫn để nguyên, bật lại chỉ cần đổi thành `true`. Khi bật lại, giữ nguyên collection `StudentActivity_TOCFL`, các trường `studentId / actionType / details / timestamp`, cùng các chuỗi `actionType` và `details` hiện có (tiếng Việt). Dữ liệu cũ và mới được phân tích chung, nên đổi chữ là làm lệch số liệu. Muốn thêm sự kiện thì thêm `ActionType` mới, không sửa cái cũ.
 - **Bí mật:** cấu hình Firebase đọc từ `.env.local` (danh sách biến ở README, mục "Biến môi trường"). Không hardcode key trong code, không commit `.env*`. Biến `NEXT_PUBLIC_*` vẫn bị nhúng vào bundle trình duyệt, đó là bình thường với Firebase web config. Bảo mật thật nằm ở Firestore Security Rules và giới hạn API key theo domain.
 - Không bao giờ dùng Firebase Admin SDK hay service account trong repo này, vì site chạy hoàn toàn phía client.
 - Static export không hỗ trợ API route, middleware, `next/image` optimization hay SSR động. Đừng thêm chúng.

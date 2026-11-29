@@ -16,8 +16,15 @@ export type ActionType =
   | "SubmitTest"
   | "SessionTimeout";
 
+/**
+ * Công tắc ghi log. Đang TẮT theo yêu cầu (29/11/2026) để không tốn lượt ghi Firestore:
+ * mọi lời gọi trackUserAction() vẫn giữ nguyên nhưng không ghi gì. Log cũ trong StudentActivity_TOCFL vẫn còn.
+ * Muốn thu thập lại dữ liệu cho luận văn: đổi thành true, các chuỗi actionType / details không đổi.
+ */
+export const TRACKING_ENABLED = false;
+
 export function trackUserAction(actionType: ActionType, details: string): void {
-  if (!isFirebaseConfigured) return;
+  if (!TRACKING_ENABLED || !isFirebaseConfigured) return;
   const email = firebaseAuth().currentUser?.email;
   if (!email) return; // Chưa đăng nhập thì không ghi
 

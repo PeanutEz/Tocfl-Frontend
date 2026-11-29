@@ -243,6 +243,11 @@ img {
   animation: page-enter 0.35s ease-out;
 }
 
+/* Nội dung tab hiện dần khi chuyển tab (MainApp). Panel bị ẩn bằng display: none nên mỗi lần hiện lại animation chạy lại */
+.tab-enter {
+  animation: page-enter 0.3s ease-out;
+}
+
 /* Khung đăng nhập trượt từ trên xuống khi vừa mở trang */
 @keyframes slide-down {
   from {
@@ -294,6 +299,7 @@ img {
   .loading-bar,
   .loading-m-bar,
   .page-enter,
+  .tab-enter,
   .slide-down,
   .fade-in {
     animation: none;
