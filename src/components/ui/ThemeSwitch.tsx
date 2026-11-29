@@ -2,7 +2,7 @@
 
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { Toaster } from "sonner";
-import { useTheme, type ThemeChoice } from "@/hooks/use-theme";
+import { originOf, useTheme, type ThemeChoice } from "@/hooks/use-theme";
 
 const OPTIONS: { id: ThemeChoice; label: string; icon: LucideIcon }[] = [
   { id: "light", label: "Sáng", icon: Sun },
@@ -25,7 +25,7 @@ export default function ThemeSwitch() {
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => setTheme(id)}
+              onClick={(e) => setTheme(id, originOf(e.currentTarget))}
               className={`flex cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1.5 text-[13px] font-semibold transition ${
                 active ? "bg-surface text-brand shadow-sm" : "text-subtle hover:text-ink"
               }`}
