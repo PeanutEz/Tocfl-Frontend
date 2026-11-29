@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 鼠 - Thử">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><ellipse cx="84" cy="96" rx="38" ry="26" fill="#95a5a6" stroke="#5d6d7e" stroke-width="3"/><circle cx="44" cy="86" r="18" fill="#95a5a6" stroke="#5d6d7e" stroke-width="3"/><circle cx="46" cy="66" r="11" fill="#f8c8d0" stroke="#5d6d7e" stroke-width="2.5"/><circle cx="34" cy="84" r="3" fill="#22272b"/><circle cx="26" cy="92" r="3" fill="#e91e63"/><path d="M28 92 L10 88 M28 94 L12 98" fill="none" stroke="#5d6d7e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M122 100 Q144 110 132 132 Q122 142 108 136" fill="none" stroke="#e091a2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 120 V130 M100 120 V130" fill="none" stroke="#5d6d7e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">鼠</text>
+  </g>
+</svg>

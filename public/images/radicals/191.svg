@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 鬥 - Đấu">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><g transform="translate(38 34) scale(1.1)"><circle cx="0" cy="0" r="10" fill="#f2c9a0" stroke="#2c3e50" stroke-width="2.5"/><path d="M0 11 V50 M0 22 L-18 40 M0 22 L18 40 M0 50 L-14 78 M0 50 L14 78" fill="none" stroke="#2c3e50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(112 34) scale(1.1)"><circle cx="0" cy="0" r="10" fill="#f2c9a0" stroke="#2c3e50" stroke-width="2.5"/><path d="M0 11 V50 M0 22 L-18 40 M0 22 L18 40 M0 50 L-14 78 M0 50 L14 78" fill="none" stroke="#2c3e50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M58 60 L92 60" fill="none" stroke="#2c3e50" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 40 l4 -12 M80 40 l-4 -12 M75 44 V28" fill="none" stroke="#f39c12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">鬥</text>
+  </g>
+</svg>

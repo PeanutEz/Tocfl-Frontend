@@ -102,7 +102,7 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, ema
             <span className="flex h-9 w-9 items-center justify-center rounded-md bg-page text-muted">
               <GraduationCap size={18} />
             </span>
-            <span className="flex-1">Luyện tập TOCFL</span>
+            <span className="flex-1">Practice</span>
             <ExternalLink size={16} className="text-faint" aria-hidden />
           </a>
         </nav>

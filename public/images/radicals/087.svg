@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 爪 - Trảo">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><path d="M58 14 Q75 6 92 14 L86 40 H64 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="2.5" stroke-linejoin="round"/><path d="M75 38 V70" fill="none" stroke="#e0a43a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 48 h10 M70 58 h10" fill="none" stroke="#b9770e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="112" width="122" height="12" rx="6" fill="#8b5a2b" stroke="#5d4037" stroke-width="2"/><path d="M75 70 Q46 76 40 110" fill="none" stroke="#e0a43a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 106 Q36 124 48 126 Q40 118 44 108 Z" fill="#22272b"/><path d="M75 70 V110" fill="none" stroke="#e0a43a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M69 108 Q70 126 82 126 Q74 118 80 108 Z" fill="#22272b"/><path d="M75 70 Q104 76 110 110" fill="none" stroke="#e0a43a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 108 Q104 126 116 126 Q108 118 116 106 Z" fill="#22272b"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">爪</text>
+  </g>
+</svg>

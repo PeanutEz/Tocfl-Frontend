@@ -45,12 +45,6 @@ export function stopSpeaking(): void {
   if (isSpeechSupported()) window.speechSynthesis.cancel();
 }
 
-/** Dừng mọi file nghe (đề thi) đang phát, dùng khi chuyển tab / đổi đề. */
-export function pauseAllAudio(): void {
-  if (typeof document === "undefined") return;
-  document.querySelectorAll("audio").forEach((a) => a.pause());
-}
-
 function speakWordWithBrowser(text: string): void {
   if (!isSpeechSupported()) return;
 

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 酉 - Dậu">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><path d="M58 26 H92 V40 Q124 52 122 92 Q120 130 75 134 Q30 130 28 92 Q26 52 58 40 Z" fill="#a1665e" stroke="#5d4037" stroke-width="3" stroke-linejoin="round"/><rect x="54" y="18" width="42" height="12" rx="3" fill="#5d4037"/><path d="M30 84 H120 Q120 98 118 104 H32 Q30 98 30 84 Z" fill="#f5e6c8"/><text x="75" y="100" text-anchor="middle" font-family="KaiTi, serif" font-size="16" font-weight="700" fill="#5d4037">酒</text></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">酉</text>
+  </g>
+</svg>

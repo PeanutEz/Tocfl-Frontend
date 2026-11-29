@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { DatabaseZap, Loader2, TriangleAlert, X } from "lucide-react";
+import { DatabaseZap, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { clearAppCache } from "@/lib/data";
-import { getUnsavedAnswers } from "@/lib/unsaved-work";
 
 type Props = {
   open: boolean;
@@ -18,11 +17,9 @@ export default function SettingsDialog({ open, onClose }: Props) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const [clearing, setClearing] = useState(false);
-  const [unsaved, setUnsaved] = useState(0);
 
   useEffect(() => {
     if (!open) return;
-    setUnsaved(getUnsavedAnswers());
     const previous = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
@@ -79,18 +76,11 @@ export default function SettingsDialog({ open, onClose }: Props) {
                 Bộ nhớ đệm
               </h3>
               <p className="mt-0.5 text-[15px] leading-relaxed text-subtle">
-                Xoá dữ liệu bài học đã lưu tạm (từ điển, hội thoại, đề thi) và tải lại bản mới nhất. Dùng khi nội dung vừa được cập
+                Xoá dữ liệu bài học đã lưu tạm (từ điển, chủ đề, ngữ pháp, hội thoại) và tải lại bản mới nhất. Dùng khi nội dung vừa được cập
                 nhật mà trang vẫn hiện bản cũ. Bạn vẫn giữ đăng nhập và lựa chọn giao diện.
               </p>
             </div>
           </div>
-
-          {unsaved > 0 && (
-            <p className="mt-3 flex gap-2 rounded-md bg-gold/10 px-3 py-2 text-sm text-ink">
-              <TriangleAlert size={17} className="mt-0.5 shrink-0 text-gold" />
-              Bạn còn {unsaved} câu đã chọn đáp án nhưng chưa nộp. Trang sẽ tải lại nên các đáp án này sẽ bị xoá.
-            </p>
-          )}
 
           <div className="mt-4 flex justify-end">
             <button

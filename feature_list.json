@@ -1,0 +1,154 @@
+[
+  {
+    "category": "auth",
+    "description": "Đăng nhập bằng email + mật khẩu Firebase, có xác minh Cloudflare Turnstile; chưa đăng nhập thì chỉ thấy màn đăng nhập",
+    "steps": [
+      "Mở trang khi chưa đăng nhập",
+      "Thấy màn đăng nhập, ô Turnstile hiện (nếu có site key)",
+      "Đăng nhập đúng tài khoản thì vào được trang chính",
+      "Sai mật khẩu thì báo lỗi bằng toast"
+    ],
+    "passes": false
+  },
+  {
+    "category": "ui",
+    "description": "Màn hình chờ chữ M có thanh tải và câu trích dẫn tiếng Trung khi vừa vào trang / chuyển trang từ điển",
+    "steps": [
+      "Tải lại trang",
+      "Thấy chữ M có thanh tải chạy và một câu trích dẫn kèm pinyin",
+      "Màn hình chờ tự ẩn sau khi tải xong"
+    ],
+    "passes": false
+  },
+  {
+    "category": "dictionary",
+    "description": "Tra từ TOCFL A1 + A2 theo chữ Hán, pinyin (có/không dấu), Hán Việt hoặc nghĩa tiếng Việt; đổi chiều tra cn / vi",
+    "steps": [
+      "Gõ 'nihao' ở chiều cn, thấy gợi ý 你好",
+      "Bấm nút vi, gõ 'xin chào', thấy gợi ý đúng",
+      "Enter để xem kết quả, không có kết quả thì hiện toast gợi ý đổi chiều"
+    ],
+    "passes": false
+  },
+  {
+    "category": "dictionary",
+    "description": "Viết tay chữ Hán (Google Input Tools) và tra theo bộ thủ ngay trong ô tìm kiếm",
+    "steps": [
+      "Bấm nút bút, vẽ một chữ, chọn chữ được nhận dạng: chữ chèn vào ô tìm",
+      "Bấm nút bộ thủ, chọn bộ rồi chọn chữ: chữ chèn vào ô tìm"
+    ],
+    "passes": false
+  },
+  {
+    "category": "dictionary",
+    "description": "Thẻ từ: pinyin, IPA, Hán Việt, bộ thủ, mẹo nhớ, từ ghép, ví dụ, thành ngữ; phát âm MP3 (dự phòng Web Speech); thứ tự nét tự chạy; tải mẫu luyện viết in PDF",
+    "steps": [
+      "Mở một từ bất kỳ",
+      "Bấm loa nghe được phát âm",
+      "Cuộn tới chữ thì hoạt hình thứ tự nét chạy",
+      "Bấm tải mẫu luyện viết, cửa sổ in mở ra"
+    ],
+    "passes": false
+  },
+  {
+    "category": "dictionary",
+    "description": "Phân trang 10 từ/trang, trang + từ khoá + tab lưu trên URL, mở lại trang lần trước; danh sách từ trong trang dính bên phải (desktop) / nút nổi (mobile)",
+    "steps": [
+      "Sang trang 3, tải lại trang vẫn ở trang 3",
+      "Bấm một từ trong danh sách bên phải thì cuộn tới thẻ từ đó",
+      "Trên mobile bấm nút nổi để mở danh sách"
+    ],
+    "passes": false
+  },
+  {
+    "category": "topics",
+    "description": "Tab Từ vựng theo chủ đề: danh sách chủ đề có phân trang, mở chủ đề xem từ, mở hộp chi tiết từ",
+    "steps": [
+      "Mở tab Từ vựng theo chủ đề",
+      "Mở một chủ đề, thấy danh sách từ",
+      "Quay lại về đúng trang chứa chủ đề vừa xem"
+    ],
+    "passes": false
+  },
+  {
+    "category": "grammar",
+    "description": "Tab Ngữ pháp: danh sách điểm ngữ pháp A1/A2 và trang chi tiết có ví dụ; URL ?tab=grammar&g=<id>",
+    "steps": [
+      "Mở tab Ngữ pháp",
+      "Mở một điểm ngữ pháp, thấy giải thích và ví dụ",
+      "Tải lại trang vẫn mở đúng điểm ngữ pháp"
+    ],
+    "passes": false
+  },
+  {
+    "category": "dialogue",
+    "description": "Tab Hội thoại & đoạn văn (chuyển về từ Practice): 60 bài A1/A2 theo cấp độ và bài, nghe cả bài / từng câu giọng nam/nữ, chỉnh tốc độ, bài tập điền từ, trắc nghiệm, đọc hiểu; ô tìm hội thoại riêng; ?tab=speak",
+    "steps": [
+      "Mở /?tab=speak",
+      "Chọn TOCFL A2, Bài 3, thấy hội thoại",
+      "Bấm Nghe cả bài, đổi tốc độ",
+      "Làm bài điền từ, biết đúng/sai ngay",
+      "Tìm 'Đài Loan' trong ô tìm hội thoại, chọn kết quả thì cuộn tới bài"
+    ],
+    "passes": false
+  },
+  {
+    "category": "radicals",
+    "description": "Tab 214 Bộ thủ (chuyển từ Practice): hình minh họa mới, lọc theo số nét / đã thuộc, kiểm tra nhanh, hộp chi tiết có ô luyện viết chữ mễ và mô phỏng nét; ?tab=radicals&r=<id> mở sẵn bộ thủ",
+    "steps": [
+      "Mở /?tab=radicals&r=162, hộp chi tiết bộ Sước mở sẵn",
+      "Lọc 3 nét, đánh dấu đã thuộc một bộ",
+      "Vẽ thử trong ô luyện viết, bấm Mô phỏng nét",
+      "Mở Kiểm tra nhanh và trả lời một câu"
+    ],
+    "passes": false
+  },
+  {
+    "category": "translate",
+    "description": "Tab Dịch Trung (Phồn/Giản) <-> Việt qua Azure Translator bằng Worker /api/translate, tối đa 100 ký tự",
+    "steps": [
+      "Mở tab Dịch",
+      "Gõ '你好', thấy bản dịch và pinyin",
+      "Gõ quá 100 ký tự thì bị chặn / báo"
+    ],
+    "passes": false
+  },
+  {
+    "category": "ui",
+    "description": "Header: phóng to toàn màn hình, đổi Sáng/Tối có hiệu ứng vòng tròn, nút Đánh giá, gấu trúc mời đánh giá, menu tài khoản, Cài đặt (xoá bộ nhớ đệm)",
+    "steps": [
+      "Bấm đổi giao diện tối, vòng tròn lan từ nút",
+      "Mở Cài đặt, bấm Xoá bộ nhớ đệm, trang tải lại và báo đã xoá",
+      "Bấm Đánh giá mở Google Form ở tab mới"
+    ],
+    "passes": false
+  },
+  {
+    "category": "ui",
+    "description": "Bố cục: thanh tìm kiếm + tab dính khi cuộn, menu trượt trên mobile, nút lên đầu trang, footer có link Practice và Facebook; nút 'Practice' mở trang Practice",
+    "steps": [
+      "Cuộn xuống, thanh tìm kiếm và tab dính trên cùng",
+      "Ở 375px bấm nút menu, menu trượt từ trái",
+      "Bấm nút Practice trên thanh tab mở tocfl-practice.honghbvn.workers.dev ở tab mới"
+    ],
+    "passes": false
+  },
+  {
+    "category": "security",
+    "description": "Chống sao chép (chuột phải, bôi đen, Ctrl+C/S/U) trừ ô nhập liệu",
+    "steps": [
+      "Thử bôi đen nội dung thẻ từ: không được",
+      "Gõ được bình thường trong ô tìm kiếm"
+    ],
+    "passes": false
+  },
+  {
+    "category": "build",
+    "description": "Typecheck và build static export ra ./out thành công",
+    "steps": [
+      "npm run typecheck",
+      "npm run build"
+    ],
+    "passes": true
+  }
+]

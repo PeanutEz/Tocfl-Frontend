@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 米 - Mễ">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><path d="M28 84 H122 Q118 130 75 132 Q32 130 28 84 Z" fill="#5dade2" stroke="#21618c" stroke-width="3" stroke-linejoin="round"/><path d="M30 84 Q75 54 120 84 Z" fill="#ffffff" stroke="#bdc3c7" stroke-width="2" stroke-linejoin="round"/><ellipse cx="50" cy="74" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="64" cy="66" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="80" cy="64" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="96" cy="70" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="40" cy="40" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="110" cy="36" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/><ellipse cx="75" cy="30" rx="3" ry="6" fill="#ffffff" stroke="#95a5a6" stroke-width="1.2"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">米</text>
+  </g>
+</svg>

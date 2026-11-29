@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 龠 - Dược">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><rect x="28" y="34" width="13" height="100" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="34.5" cy="42" r="3.5" fill="#7d6608"/><rect x="44" y="44" width="13" height="90" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="50.5" cy="52" r="3.5" fill="#7d6608"/><rect x="60" y="54" width="13" height="80" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="66.5" cy="62" r="3.5" fill="#7d6608"/><rect x="76" y="64" width="13" height="70" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="82.5" cy="72" r="3.5" fill="#7d6608"/><rect x="92" y="74" width="13" height="60" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="98.5" cy="82" r="3.5" fill="#7d6608"/><rect x="108" y="84" width="13" height="50" rx="4" fill="#d4ac0d" stroke="#7d6608" stroke-width="2"/><circle cx="114.5" cy="92" r="3.5" fill="#7d6608"/><path d="M24 104 H128" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30 q8 -8 16 0 M14 46 q8 -8 16 0" fill="none" stroke="#3498db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">龠</text>
+  </g>
+</svg>

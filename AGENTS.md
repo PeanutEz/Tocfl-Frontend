@@ -4,12 +4,13 @@ Hướng dẫn cho AI coding agent (Claude Code, Codex, Cursor…) làm việc t
 
 ## Dự án
 
-**Maomi Chinese Dictionary**: web học tiếng Hoa cho sinh viên NUTN (國立臺南大學). Gồm 3 phần:
+**Maomi Chinese Dictionary**: web học tiếng Hoa cho sinh viên NUTN (國立臺南大學). Gồm các phần:
 
 1. **Từ điển** TOCFL A1 + A2: tra theo chữ Hán hoặc pinyin không dấu, phát âm, thứ tự nét, mẫu luyện viết in ra PDF.
-2. **Hội thoại & đoạn văn**: đọc theo giọng nam/nữ, chỉnh tốc độ, bài tập điền từ, trắc nghiệm, đọc hiểu.
-3. **Luyện thi TOCFL**: đề thi thử Band A gồm phần Nghe (có audio) và phần Đọc, chấm điểm và giải thích.
+2. **Hội thoại & đoạn văn**: đọc theo giọng nam/nữ, chỉnh tốc độ, bài tập điền từ, trắc nghiệm, đọc hiểu (từng chuyển sang `Tocfl-Practice` rồi chuyển về lại đây). Tab này có ô tìm hội thoại riêng thay cho ô tra từ điển.
+3. **Luyện thi TOCFL**: đã chuyển sang repo `Tocfl-Practice` (cùng địa chỉ ở trên).
 4. **Dịch**: dịch Trung (Phồn/Giản thể) ↔ Việt bằng Azure Translator qua Worker `/api/translate`, tối đa 100 ký tự mỗi lần.
+5. **214 Bộ thủ** (chuyển từ `Tocfl-Practice` sang): danh sách lọc theo số nét / đã thuộc, kiểm tra nhanh, hộp chi tiết có ô luyện viết chữ mễ (`hanzi-writer`). Dữ liệu `public/data/radicals.json` (kiểu `RadicalItem`), chỉ tải khi mở tab. Link `?tab=radicals&r=<id>` mở sẵn chi tiết một bộ thủ (trang Practice dùng link này).
 
 Học viên đăng nhập bằng Firebase Auth. Hành vi học tập từng được ghi vào Firestore (`StudentActivity_TOCFL`) để phục vụ **luận văn**; hiện **đang tắt ghi log** (`TRACKING_ENABLED = false` trong `src/lib/tracking.ts`, tắt từ 29/11/2026 để không tốn lượt ghi Firestore). Log cũ vẫn còn trên Firestore. Site cũng **không còn theo dõi** `UserControl_TOCFL` (bỏ `lib/user-control.ts` cùng ngày), nên ngoài đăng nhập ra site không đọc / ghi Firestore; nút Khoá bên trang admin không còn đăng xuất học viên.
 
@@ -64,20 +65,20 @@ src/
       LoginScreen.tsx
     dictionary/        DictionaryTab, WordCard, WordCardSkeleton, StrokeOrder, Pagination
     dialogue/          DialogueTab, DialogueCard, ChoiceExercise
-    exam/              ExamTab, ReadingTest, ListeningTest, shared (options/feedback/score)
     translate/         TranslateTab (giao diện kiểu Google Dịch)
     topics/            TopicTab, TopicList, TopicWords, WordDialog (từ vựng theo chủ đề, đọc public/data/topics.json)
     grammar/           GrammarTab (danh sách + chi tiết điểm ngữ pháp, đọc public/data/grammar.json)
+    radicals/          RadicalsTab (tải radicals.json), RadicalsModule (danh sách, kiểm tra nhanh, hộp chi tiết), WritingPad, helpers (RadicalImage, stripToneMarks)
   hooks/
     use-async.ts       useAsync(): chạy Promise, trả { data, error }
     use-scroll-y.ts    useScrollY(): vị trí cuộn
   lib/                 hàm thuần / service, không chứa JSX
     firebase.ts        khởi tạo Firebase từ biến môi trường
     tracking.ts        trackUserAction() ghi vào Firestore (đang tắt: TRACKING_ENABLED = false)
-    speech.ts          Web Speech API (zh-TW), chọn giọng nam/nữ
+    speech.ts          phát âm từ (MP3 dựng sẵn, dự phòng Web Speech zh-TW), đọc hội thoại giọng nam/nữ
+    dialogues.ts       cấp độ / bài học / tìm hội thoại
     data.ts            fetch + cache JSON, asset() thêm basePath
     text.ts            bỏ dấu, tìm kiếm từ vựng (Hán / pinyin / tiếng Việt), tách chữ Hán
-    dialogues.ts       cấp độ / bài học / tìm hội thoại
     practice-sheet.ts  cửa sổ in mẫu luyện viết
     translate.ts       gọi /api/translate kèm Firebase ID token
 worker/
@@ -85,9 +86,9 @@ worker/
   types/
     index.ts           kiểu dữ liệu của các file JSON
 public/
-  data/           dictionary-a1.json, dictionary-a2.json, topics.json, grammar.json, dialogues.json, exams/A_1.json, exams/A_2.json
-  images/         ảnh đề thi (Test_01, Test_02, Listening/…)
-  audio/          file nghe mp3 (Test_01, Test_02)
+  data/           dictionary-a1.json, dictionary-a2.json, topics.json, grammar.json, radicals.json, dialogues.json
+  images/radicals/ 001.svg … 214.svg: hình minh họa bộ thủ, sinh bằng `python scripts/radical-art/gen.py public/data/radicals.json public/images/radicals` (sửa bản vẽ trong scripts/radical-art/art*.py rồi chạy lại, không sửa tay SVG)
+  audio/          words/: MP3 phát âm từ (tên file theo SHA-1)
 ```
 
 ## Dữ liệu
@@ -95,7 +96,6 @@ public/
 - Toàn bộ nội dung học nằm trong `public/data/*.json` và được tải lúc chạy (không bundle vào JS). Kiểu dữ liệu xem `src/types/index.ts`.
 - Một số chuỗi có HTML đơn giản (`<br>`, `<b>`, `<strong>`, `<i>`), ví dụ `radical`, `idiom`, `description_zh`, `question_zh`, `explanation`. Các chuỗi này render qua component `Rich`. Chỉ đưa vào dữ liệu do nhóm biên soạn, **không** đưa input của người dùng.
 - Đường dẫn ảnh/audio trong JSON là tương đối (`images/...`, `audio/...`). Luôn bọc bằng `asset()` để đúng `basePath`.
-- Thêm đề thi mới: tạo `public/data/exams/<ID>.json` theo kiểu `Exam`, rồi khai báo trong `EXAM_GROUPS` ở `src/components/exam/ExamTab.tsx`.
 - Phần Nghe hiện hướng dẫn từng phần theo **vị trí câu** (0, 15, 30, 40) trong `PART_INTROS`. Đề có cấu trúc khác thì phải sửa chỗ này.
 
 ## Quy tắc quan trọng

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 豸 - Trãi">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><path d="M30 96 Q34 70 64 70 H104 Q128 72 126 98 Q124 108 116 110 H40 Q30 108 30 96 Z" fill="#f4d03f" stroke="#b7950b" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="80" r="16" fill="#f4d03f" stroke="#b7950b" stroke-width="3"/><path d="M24 64 L26 52 L36 62 Z M42 62 L46 50 L52 64 Z" fill="#f4d03f" stroke="#b7950b" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="78" r="2.5" fill="#22272b"/><circle cx="64" cy="84" r="3.5" fill="#6e4b07"/><circle cx="80" cy="92" r="3.5" fill="#6e4b07"/><circle cx="96" cy="82" r="3.5" fill="#6e4b07"/><circle cx="110" cy="94" r="3.5" fill="#6e4b07"/><circle cx="74" cy="100" r="3.5" fill="#6e4b07"/><path d="M48 110 V128 M64 110 V128 M100 110 V128 M114 110 V128" fill="none" stroke="#b7950b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 92 Q142 100 136 124" fill="none" stroke="#b7950b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">豸</text>
+  </g>
+</svg>

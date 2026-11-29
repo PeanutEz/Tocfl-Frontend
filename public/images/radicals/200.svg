@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Minh họa bộ thủ 麻 - Ma">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b22222"/></marker></defs>
+  <rect x="1" y="1" width="238" height="158" rx="10" fill="#fdfaf1" stroke="#c8b997" stroke-width="1.5"/>
+  <g><circle cx="75" cy="18" r="5" fill="#f39c12" stroke="#8f1b1b" stroke-width="2"/><path d="M75 22 L134 42 L130 50 L34 50 L34 136 L22 136 L22 38 Z" fill="#b22222" stroke="#8f1b1b" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 50 V128 M50 128 l-8 8 M50 128 l8 8" fill="none" stroke="#7cb342" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 50 V128 M92 128 l-8 8 M92 128 l8 8" fill="none" stroke="#7cb342" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 70 q-12 -4 -16 4 q8 6 16 -4 Z M50 70 q12 -4 16 4 q-8 6 -16 -4 Z" fill="#8bc34a" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 98 q-12 -4 -16 4 q8 6 16 -4 Z M50 98 q12 -4 16 4 q-8 6 -16 -4 Z" fill="#8bc34a" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/><path d="M92 70 q-12 -4 -16 4 q8 6 16 -4 Z M92 70 q12 -4 16 4 q-8 6 -16 -4 Z" fill="#8bc34a" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/><path d="M92 98 q-12 -4 -16 4 q8 6 16 -4 Z M92 98 q12 -4 16 4 q-8 6 -16 -4 Z" fill="#8bc34a" stroke="#2e7d32" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <path d="M146 80 h12 m-5 -5 l5 5 l-5 5" fill="none" stroke="#b22222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(164 38)">
+    <rect width="66" height="84" rx="6" fill="#f8f1de" stroke="#c8b997" stroke-width="1.2"/>
+    <path d="M33 4 V80 M4 42 H62" stroke="#e6dfcc" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="33" y="62" text-anchor="middle" font-family="Kaiti TC, STKaiti, KaiTi, BiauKai, DFKai-SB, serif" font-size="58" font-weight="700" fill="#2c3e50">麻</text>
+  </g>
+</svg>
