@@ -23,6 +23,7 @@ import MobileMenu from "./MobileMenu";
 import AccountMenu from "./AccountMenu";
 import SettingsDialog from "./SettingsDialog";
 import TabBar from "./TabBar";
+import Footer from "./Footer";
 import DictionaryTab from "@/components/dictionary/DictionaryTab";
 import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
 import ExamTab from "@/components/exam/ExamTab";
@@ -460,6 +461,8 @@ export default function MainApp() {
           <TranslateTab />
         </div>
       </main>
+
+      <Footer />
 
       <ConfirmDialog
         open={logoutUnsaved !== null}
