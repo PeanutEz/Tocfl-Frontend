@@ -50,6 +50,8 @@ src/
       index.tsx        Rich / RichLines (render HTML), SpeakButton, LoadingBlock, ErrorBlock, EmptyNote
       SearchBox.tsx    ô tìm kiếm có gợi ý
       SmartImage.tsx   ảnh có khung xương khi đang tải
+      FeedbackButton.tsx nút "Đánh giá" trên header desktop, mở Google Form (FEEDBACK_FORM_URL trong lib/links.ts) ở tab mới; menu mobile có nút tương tự
+      FeedbackPanda.tsx gấu trúc SVG nổi góc phải dưới (trên nút danh sách / lên đầu trang) kèm bong bóng mời đánh giá: hiện ngay khi vào app, ẩn (bấm X hoặc mở form) thì 90 giây sau hiện lại (REMIND_AFTER_MS)
       FullscreenToggle.tsx nút tròn phóng to / thu nhỏ toàn màn hình trên header (chép từ Tocfl_Admin; trình duyệt không hỗ trợ thì ẩn)
     layout/            khung trang
       MainApp.tsx      header, thanh dính, tab, tracking phiên, lưu trạng thái lên URL

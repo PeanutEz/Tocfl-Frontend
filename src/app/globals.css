@@ -295,7 +295,43 @@ img {
     stroke 0.3s ease !important;
 }
 
+/* Gấu trúc mời đánh giá (FeedbackPanda): nhún nhẹ, thỉnh thoảng vẫy tay */
+@keyframes panda-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.panda-bob {
+  animation: panda-bob 2.4s ease-in-out infinite;
+}
+@keyframes panda-wave {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  76%,
+  88% {
+    transform: rotate(-22deg);
+  }
+  82%,
+  94% {
+    transform: rotate(6deg);
+  }
+}
+.panda-wave {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: panda-wave 3.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .panda-bob,
+  .panda-wave,
   .loading-bar,
   .loading-m-bar,
   .page-enter,

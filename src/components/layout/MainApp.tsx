@@ -31,6 +31,8 @@ import TopicTab, { pageOfTopic } from "@/components/topics/TopicTab";
 import GrammarTab from "@/components/grammar/GrammarTab";
 import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import FeedbackButton from "@/components/ui/FeedbackButton";
+import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
 type TabId = "dict" | "topic" | "grammar" | "speak" | "exam" | "translate";
 
@@ -332,6 +334,7 @@ export default function MainApp() {
           <span className="rounded bg-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide sm:text-sm">國立臺南大學 NUTN</span>
           {/* Màn hình nhỏ dùng menu hamburger nên chỉ hiện từ sm trở lên */}
           <div className="hidden items-center gap-2 sm:flex">
+            <FeedbackButton />
             <FullscreenToggle />
             <ThemeToggle />
             <AccountMenu
@@ -475,6 +478,8 @@ export default function MainApp() {
           handleLogout();
         }}
       />
+
+      <FeedbackPanda />
 
       <button
         type="button"

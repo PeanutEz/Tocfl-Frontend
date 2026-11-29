@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ChevronRight, LogOut, Settings, UserRound, X, type LucideIcon } from "lucide-react";
+import { ChevronRight, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
+import { FEEDBACK_FORM_URL } from "@/lib/links";
 
 type Props = {
   open: boolean;
@@ -106,6 +107,15 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, ema
               {email}
             </span>
           </div>
+          <a
+            href={FEEDBACK_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-2 flex w-full items-center justify-center gap-2 rounded-md bg-brand py-2.5 text-base font-semibold text-white transition hover:opacity-90"
+          >
+            <MessageSquareHeart size={18} />
+            Đánh giá web
+          </a>
           <button
             type="button"
             onClick={onOpenSettings}
