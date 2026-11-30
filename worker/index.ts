@@ -1,17 +1,27 @@
-// Cloudflare Worker: phục vụ site tĩnh trong `out/` và một API duy nhất `/api/translate`.
-// Key Azure Translator chỉ nằm ở đây (biến bí mật của Worker), không bao giờ vào bundle trình duyệt.
-// Mọi yêu cầu dịch phải kèm Firebase ID token của học viên đã đăng nhập.
+// Cloudflare Worker: phục vụ site tĩnh trong `out/` và API `/api/*`: đăng nhập (tài khoản trong Supabase), dịch.
+// Key Azure, secret key Supabase chỉ nằm ở đây (biến bí mật của Worker), không bao giờ vào bundle trình duyệt.
 
-interface Env {
+import {
+  clearedCookie,
+  createSession,
+  currentUser,
+  isSessionConfigured,
+  sameOrigin,
+  sessionCookie,
+  toIdentity,
+  type SessionEnv,
+} from "./session";
+import { DbError, isSupabaseConfigured, rpc, type SessionRecord } from "./supabase";
+
+interface Env extends SessionEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   AZURE_TRANSLATOR_KEY?: string;
   AZURE_TRANSLATOR_REGION?: string;
   AZURE_TRANSLATOR_ENDPOINT?: string;
-  FIREBASE_PROJECT_ID?: string;
-  /** Lúc chạy `wrangler dev`, Wrangler đọc `.env.local` nên có sẵn biến này. */
-  NEXT_PUBLIC_FIREBASE_PROJECT_ID?: string;
-  /** Secret key Cloudflare Turnstile, dùng cho `/api/turnstile` (màn đăng nhập). */
+  /** Secret key Cloudflare Turnstile, kiểm tra trong `/api/login`. Bỏ trống thì không cần xác minh. */
   TURNSTILE_SECRET_KEY?: string;
+  /** Giới hạn số lần thử đăng nhập theo IP (wrangler.jsonc, ratelimits). */
+  LOGIN_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
 
 const MAX_CHARS = 100;
@@ -21,76 +31,83 @@ const TARGET_LANGS = new Set(["vi", "zh-Hant", "zh-Hans"]);
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    // Chống CSRF: yêu cầu ghi phải đến từ chính trang này (thêm vào SameSite=Strict của cookie)
+    if (url.pathname.startsWith("/api/") && request.method !== "GET" && !sameOrigin(request)) return json({ error: "bad_origin" }, 403);
+    if (url.pathname === "/api/login") return handleLogin(request, env);
+    if (url.pathname === "/api/logout") return handleLogout(request);
+    if (url.pathname === "/api/me") return handleMe(request, env);
     if (url.pathname === "/api/translate") return handleTranslate(request, env);
-    if (url.pathname === "/api/turnstile") return handleTurnstile(request, env);
     return env.ASSETS.fetch(request);
   },
 };
 
-// ---------- CORS (chỉ để `next dev` ở localhost gọi được `wrangler dev`) ----------
-
-function corsHeaders(request: Request): Record<string, string> {
-  const origin = request.headers.get("Origin") ?? "";
-  if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return {};
-  return {
-    "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type",
-    Vary: "Origin",
-  };
-}
-
-function json(request: Request, body: unknown, status = 200): Response {
+function json(body: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...corsHeaders(request) },
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers },
   });
 }
 
-// ---------- Xác thực Firebase ID token (RS256, khoá công khai của Google) ----------
+// ---------- Đăng nhập ----------
 
-const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
-type Jwk = JsonWebKey & { kid: string };
-let jwksCache: { keys: Jwk[]; expires: number } | null = null;
-
-async function getJwks(): Promise<Jwk[]> {
-  if (jwksCache && jwksCache.expires > Date.now()) return jwksCache.keys;
-  const res = await fetch(JWKS_URL);
-  if (!res.ok) throw new Error("jwks");
-  const { keys } = (await res.json()) as { keys: Jwk[] };
-  const maxAge = Number(/max-age=(\d+)/.exec(res.headers.get("Cache-Control") ?? "")?.[1] ?? 3600);
-  jwksCache = { keys, expires: Date.now() + maxAge * 1000 };
-  return keys;
+/** Đổi lỗi Supabase thành mã lỗi cho trình duyệt; không trả nguyên văn lỗi của database. */
+function dbError(e: unknown): Response {
+  if (e instanceof DbError) {
+    if (e.code === "PGRST202") return json({ error: "schema_missing" }, 503);
+    // Không trả 401: trình duyệt coi 401 là mất phiên
+    if (e.status === 401 || e.status === 403) return json({ error: "bad_key" }, 503);
+  }
+  console.error("supabase", e instanceof Error ? e.message : e);
+  return json({ error: "upstream" }, 502);
 }
 
-function b64urlDecode(input: string): Uint8Array<ArrayBuffer> {
-  const b64 = input.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(input.length / 4) * 4, "=");
-  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const isConfigured = (env: Env) => isSupabaseConfigured(env) && isSessionConfigured(env);
+
+const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+
+async function handleLogin(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  if (!isConfigured(env)) return json({ error: "not_configured" }, 503);
+
+  const body = ((await request.json().catch(() => null)) ?? {}) as { email?: unknown; password?: unknown; captcha?: unknown };
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const password = typeof body.password === "string" ? body.password : "";
+  if (!EMAIL_RE.test(email) || email.length > 254 || !password || password.length > 128) {
+    return json({ error: "invalid_credentials" }, 401);
+  }
+  if (env.LOGIN_LIMITER) {
+    // Giới hạn theo IP + email: cả lớp dùng chung mạng trường (một IP) vẫn đăng nhập cùng lúc được
+    const { success } = await env.LOGIN_LIMITER.limit({ key: `${request.headers.get("CF-Connecting-IP") ?? "local"}:${email}` });
+    if (!success) return json({ error: "too_many" }, 429);
+  }
+  if (env.TURNSTILE_SECRET_KEY) {
+    const passed = await verifyTurnstile(request, env.TURNSTILE_SECRET_KEY, body.captcha);
+    if (!passed) return json({ error: "captcha" }, 403);
+  }
+  try {
+    const user = await rpc<SessionRecord | null>(env, "admin_login", { p_email: email, p_password: password });
+    if (!user) return json({ error: "invalid_credentials" }, 401);
+    return json({ user: toIdentity(user) }, 200, { "Set-Cookie": sessionCookie(request, await createSession(env, user)) });
+  } catch (e) {
+    return dbError(e);
+  }
 }
 
-async function verifyIdToken(token: string, projectId: string): Promise<boolean> {
-  const parts = token.split(".");
-  if (parts.length !== 3) return false;
-  const [h, p, s] = parts;
-  const header = JSON.parse(new TextDecoder().decode(b64urlDecode(h))) as { alg?: string; kid?: string };
-  const payload = JSON.parse(new TextDecoder().decode(b64urlDecode(p))) as {
-    aud?: string;
-    iss?: string;
-    exp?: number;
-    iat?: number;
-    sub?: string;
-  };
-  if (header.alg !== "RS256" || !header.kid) return false;
+function handleLogout(request: Request): Response {
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  return json({ ok: true }, 200, { "Set-Cookie": clearedCookie(request) });
+}
 
-  const now = Math.floor(Date.now() / 1000);
-  if (payload.aud !== projectId) return false;
-  if (payload.iss !== `https://securetoken.google.com/${projectId}`) return false;
-  if (!payload.sub || !payload.exp || payload.exp < now || (payload.iat ?? 0) > now + 300) return false;
-
-  const jwk = (await getJwks()).find((k) => k.kid === header.kid);
-  if (!jwk) return false;
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  return crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64urlDecode(s), new TextEncoder().encode(`${h}.${p}`));
+/** Trang gọi lúc mở và định kỳ: tài khoản bị xoá / đổi mật khẩu thì trả 401 để tự thoát. */
+async function handleMe(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "GET") return json({ error: "method" }, 405);
+  if (!isConfigured(env)) return json({ error: "not_configured" }, 503);
+  try {
+    const user = await currentUser(request, env);
+    return user ? json(user) : json({ error: "unauthorized" }, 401);
+  } catch (e) {
+    return dbError(e);
+  }
 }
 
 // ---------- Gọi Azure Translator ----------
@@ -129,32 +146,26 @@ async function pinyinOf(env: Env, text: string, lang: string): Promise<string | 
 }
 
 async function handleTranslate(request: Request, env: Env): Promise<Response> {
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
-  if (request.method !== "POST") return json(request, { error: "method" }, 405);
+  if (request.method !== "POST") return json({ error: "method" }, 405);
 
-  const projectId = env.FIREBASE_PROJECT_ID || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-  if (!env.AZURE_TRANSLATOR_KEY || !projectId) return json(request, { error: "not_configured" }, 503);
-
-  const token = /^Bearer (.+)$/.exec(request.headers.get("Authorization") ?? "")?.[1];
-  let authed = false;
+  if (!env.AZURE_TRANSLATOR_KEY || !isConfigured(env)) return json({ error: "not_configured" }, 503);
   try {
-    authed = !!token && (await verifyIdToken(token, projectId));
-  } catch {
-    authed = false;
+    if (!(await currentUser(request, env))) return json({ error: "unauthorized" }, 401);
+  } catch (e) {
+    return dbError(e);
   }
-  if (!authed) return json(request, { error: "unauthorized" }, 401);
 
   let body: { text?: unknown; from?: unknown; to?: unknown };
   try {
     body = await request.json();
   } catch {
-    return json(request, { error: "bad_request" }, 400);
+    return json({ error: "bad_request" }, 400);
   }
   const text = typeof body.text === "string" ? body.text.trim() : "";
   const from = typeof body.from === "string" ? body.from : "auto";
   const to = typeof body.to === "string" ? body.to : "vi";
-  if (!text || !SOURCE_LANGS.has(from) || !TARGET_LANGS.has(to)) return json(request, { error: "bad_request" }, 400);
-  if (text.length > MAX_CHARS) return json(request, { error: "too_long" }, 413);
+  if (!text || !SOURCE_LANGS.has(from) || !TARGET_LANGS.has(to)) return json({ error: "bad_request" }, 400);
+  if (text.length > MAX_CHARS) return json({ error: "too_long" }, 413);
 
   try {
     const params: Record<string, string> = { to };
@@ -167,14 +178,14 @@ async function handleTranslate(request: Request, env: Env): Promise<Response> {
     const sourceLang = from === "auto" ? detected : from;
     const sourcePinyin = sourceLang?.startsWith("zh-") ? await pinyinOf(env, text, sourceLang) : undefined;
 
-    return json(request, {
+    return json({
       text: out.text,
       targetPinyin: out.transliteration?.text,
       detected,
       sourcePinyin,
     });
   } catch {
-    return json(request, { error: "upstream" }, 502);
+    return json({ error: "upstream" }, 502);
   }
 }
 
@@ -182,33 +193,18 @@ async function handleTranslate(request: Request, env: Env): Promise<Response> {
 
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-async function handleTurnstile(request: Request, env: Env): Promise<Response> {
-  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
-  if (request.method !== "POST") return json(request, { error: "method" }, 405);
-  if (!env.TURNSTILE_SECRET_KEY) return json(request, { success: false, error: "not_configured" }, 503);
-
-  let token = "";
-  try {
-    const body = (await request.json()) as { token?: unknown };
-    token = typeof body.token === "string" ? body.token : "";
-  } catch {
-    /* body không hợp lệ */
-  }
+async function verifyTurnstile(request: Request, secret: string, token: unknown): Promise<boolean> {
   // Token Turnstile tối đa 2048 ký tự
-  if (!token || token.length > 2048) return json(request, { success: false, error: "bad_request" }, 400);
-
+  if (typeof token !== "string" || !token || token.length > 2048) return false;
   const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET_KEY);
+  form.append("secret", secret);
   form.append("response", token);
   const ip = request.headers.get("CF-Connecting-IP");
   if (ip) form.append("remoteip", ip);
-
   try {
     const res = await fetch(SITEVERIFY_URL, { method: "POST", body: form });
-    const result = (await res.json()) as { success?: boolean; "error-codes"?: string[] };
-    if (!result.success) return json(request, { success: false, error: "failed", codes: result["error-codes"] ?? [] }, 403);
-    return json(request, { success: true });
+    return ((await res.json()) as { success?: boolean }).success === true;
   } catch {
-    return json(request, { success: false, error: "upstream" }, 502);
+    return false;
   }
 }

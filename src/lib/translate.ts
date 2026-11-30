@@ -1,8 +1,8 @@
-import { firebaseAuth } from "./firebase";
+import { notifySessionLost } from "./session";
 
 // Gọi API dịch của Worker (`worker/index.ts`). Key Azure nằm ở Worker, không nằm trong bundle.
-// Khi chạy `next dev`, đặt NEXT_PUBLIC_TRANSLATE_API=http://127.0.0.1:8787/api/translate và chạy `npm run dev:worker`.
-const API_URL = process.env.NEXT_PUBLIC_TRANSLATE_API || "/api/translate";
+// Trình duyệt tự gửi cookie phiên; lúc dev Next chuyển tiếp /api/* sang Worker (next.config.ts).
+const API_URL = "/api/translate";
 
 export const MAX_TRANSLATE_CHARS = 100;
 
@@ -33,15 +33,11 @@ export class TranslateError extends Error {
 }
 
 export async function translateText(text: string, from: SourceLang, to: TargetLang, signal?: AbortSignal): Promise<TranslateResult> {
-  const user = firebaseAuth().currentUser;
-  if (!user) throw new TranslateError("unauthorized");
-  const token = await user.getIdToken();
-
   let res: Response;
   try {
     res = await fetch(API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, from, to }),
       signal,
     });
@@ -50,6 +46,7 @@ export async function translateText(text: string, from: SourceLang, to: TargetLa
     throw new TranslateError("network");
   }
   const data = (await res.json().catch(() => ({}))) as Partial<TranslateResult> & { error?: string };
+  if (res.status === 401) notifySessionLost();
   if (!res.ok || typeof data.text !== "string") throw new TranslateError(data.error ?? `http_${res.status}`);
   return data as TranslateResult;
 }

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "dev:next": "next dev",
+    "dev:next": "next dev --hostname localhost",
     "dev:worker": "node -e \"require('fs').mkdirSync('.wrangler/dev-assets',{recursive:true})\" && wrangler dev --port 8787 --assets .wrangler/dev-assets",
     "build": "next build",
     "typecheck": "tsc --noEmit",
@@ -12,6 +12,8 @@
     "generate-dialogue-audio": "node scripts/generate-dialogue-audio.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "firebase": "^13.4.0",
     "hanzi-writer": "^3.7.3",
     "js-sha1": "^0.9.0",

@@ -2,7 +2,7 @@
 import { spawn, spawnSync } from "node:child_process";
 
 const procs = [
-  { name: "next", color: 36, cmd: "npx next dev" },
+  { name: "next", color: 36, cmd: "npx next dev --hostname localhost" },
   { name: "worker", color: 35, cmd: "npm run dev:worker --silent" },
 ];
 
@@ -25,8 +25,8 @@ const children = procs.map(({ name, color, cmd }) => {
   child.on("exit", (code) => {
     if (stopping) return;
     if (name === "worker") {
-      // Worker hỏng thì vẫn để Next chạy: các tab khác dùng bình thường, chỉ tab Dịch báo lỗi
-      process.stderr.write(`${tag}Worker dịch đã dừng (mã ${code}). Tab Dịch sẽ không hoạt động cho tới khi chạy lại.\n`);
+      // Worker hỏng thì vẫn để Next chạy: nhưng không đăng nhập và dịch được
+      process.stderr.write(`${tag}Worker đã dừng (mã ${code}). Đăng nhập và tab Dịch sẽ không hoạt động cho tới khi chạy lại.\n`);
     } else {
       stopAll(code ?? 0);
     }

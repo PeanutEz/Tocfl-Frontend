@@ -1,29 +1,13 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { FirebaseError } from "firebase/app";
-import { Eye, EyeOff, GraduationCap, Loader2, Lock, LogIn, Mail } from "lucide-react";
+import { AlertCircle, Eye, EyeOff, GraduationCap, Loader2, Lock, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
-import { firebaseAuth } from "@/lib/firebase";
-import { TURNSTILE_SITE_KEY, verifyTurnstileToken } from "@/lib/turnstile";
+import { login, type SessionUser } from "@/lib/session";
+import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import TurnstileWidget, { type TurnstileHandle } from "./TurnstileWidget";
 
-function describeError(error: unknown): string {
-  const code = error instanceof FirebaseError ? error.code : "";
-  switch (code) {
-    case "auth/invalid-email":
-      return "Email chưa đúng định dạng.";
-    case "auth/too-many-requests":
-      return "Bạn đã thử quá nhiều lần. Vui lòng đợi vài phút rồi đăng nhập lại.";
-    case "auth/network-request-failed":
-      return "Không kết nối được máy chủ. Kiểm tra lại mạng giúp mình nhé.";
-    default:
-      return "Email hoặc mật khẩu không đúng.";
-  }
-}
-
-export default function LoginScreen() {
+export default function LoginScreen({ notice, onLoggedIn }: { notice: string | null; onLoggedIn: (user: SessionUser) => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -46,19 +30,11 @@ export default function LoginScreen() {
     setError("");
     setSubmitting(true);
     try {
-      if (needCaptcha) {
-        const ok = await verifyTurnstileToken(captchaToken!);
-        if (!ok) {
-          const message = "Xác minh không thành công. Vui lòng xác minh lại rồi đăng nhập.";
-          setError(message);
-          toast.error("Đăng nhập không thành công", { description: message });
-          return;
-        }
-      }
-      await signInWithEmailAndPassword(firebaseAuth(), email.trim(), password);
+      const user = await login(email.trim(), password, captchaToken);
       toast.success("Đăng nhập thành công", { description: "Chúc bạn ôn tập hiệu quả!" });
+      onLoggedIn(user);
     } catch (err) {
-      const message = describeError(err);
+      const message = err instanceof Error ? err.message : "Chưa đăng nhập được. Vui lòng thử lại.";
       setError(message);
       toast.error("Đăng nhập không thành công", { description: message });
     } finally {
@@ -80,6 +56,13 @@ export default function LoginScreen() {
         <h1 className="text-2xl font-bold text-accent">Maomi Cidian</h1>
         <p className="mb-1 text-base font-medium text-ink">Maomi Chinese Dictionary</p>
         <p className="mb-7 text-base text-muted">Đăng nhập để lưu lại quá trình ôn luyện TOCFL của bạn.</p>
+
+        {notice && (
+          <p className="mb-4 flex items-start gap-2 rounded-md border border-gold/40 bg-gold/10 px-3 py-2 text-left text-[15px] text-ink">
+            <AlertCircle size={18} className="mt-0.5 shrink-0 text-gold" />
+            {notice}
+          </p>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-3 text-left text-base" noValidate>
           <label className={inputWrap}>

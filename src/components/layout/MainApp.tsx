@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { signOut } from "firebase/auth";
-import { useUser } from "@/components/auth/AuthGate";
+import { useSession } from "@/components/auth/AuthGate";
 import { ArrowUp, BookOpen, Grid3x3, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import { firebaseAuth } from "@/lib/firebase";
 import { trackUserAction } from "@/lib/tracking";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
 import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadRadicals, loadTopics } from "@/lib/data";
@@ -77,7 +75,7 @@ function useSessionTracking() {
 
 
 export default function MainApp() {
-  const user = useUser();
+  const { user, signOut } = useSession();
   const [tab, setTab] = useState<TabId>("dict");
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -223,7 +221,7 @@ export default function MainApp() {
     trackUserAction("Logout", "Học sinh chủ động bấm nút đăng xuất");
     // Chờ một chút để Firestore kịp ghi trước khi thoát phiên
     setTimeout(() => {
-      signOut(firebaseAuth())
+      signOut()
         .then(() => toast("Bạn đã đăng xuất", { description: "Hẹn gặp lại ở buổi ôn tập tới!" }))
         .catch(() => {
           setSigningOut(false);
@@ -338,7 +336,7 @@ export default function MainApp() {
             <FullscreenToggle />
             <ThemeToggle />
             <AccountMenu
-              email={user.email ?? ""}
+              email={user.email}
               signingOut={signingOut}
               onLogout={handleLogout}
               onOpenSettings={() => setSettingsOpen(true)}
@@ -415,7 +413,7 @@ export default function MainApp() {
           switchTab(id as TabId);
           window.scrollTo({ top: 0 });
         }}
-        email={user.email ?? ""}
+        email={user.email}
         signingOut={signingOut}
         onLogout={handleLogout}
         onOpenSettings={() => {

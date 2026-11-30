@@ -1,11 +1,8 @@
 // Cloudflare Turnstile cho màn đăng nhập.
 // Site key là thông tin công khai, được nhúng lúc build (next.config.ts ánh xạ TURNSTILE_SITE_KEY sang biến này).
-// Secret key chỉ nằm ở Worker (`worker/index.ts`), endpoint `/api/turnstile` gọi siteverify của Cloudflare.
+// Secret key chỉ nằm ở Worker (`worker/index.ts`), `/api/login` gọi siteverify của Cloudflare trước khi kiểm tra mật khẩu.
 
 export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
-
-// Cùng gốc với API dịch: production là `/api/turnstile`, khi dev là Worker ở :8787.
-const VERIFY_URL = (process.env.NEXT_PUBLIC_TRANSLATE_API || "/api/translate").replace(/\/translate\/?$/, "/turnstile");
 
 const SCRIPT_URL = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -51,19 +48,4 @@ export function loadTurnstile(): Promise<TurnstileApi> {
     document.head.appendChild(script);
   });
   return scriptPromise;
-}
-
-/** Gửi token lên Worker để xác minh. Trả về true nếu Cloudflare xác nhận là người thật. */
-export async function verifyTurnstileToken(token: string): Promise<boolean> {
-  try {
-    const res = await fetch(VERIFY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token }),
-    });
-    const data = (await res.json().catch(() => ({}))) as { success?: boolean };
-    return res.ok && data.success === true;
-  } catch {
-    return false;
-  }
 }

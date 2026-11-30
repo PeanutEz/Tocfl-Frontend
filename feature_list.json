@@ -1,7 +1,7 @@
 [
   {
     "category": "auth",
-    "description": "Đăng nhập bằng email + mật khẩu Firebase, có xác minh Cloudflare Turnstile; chưa đăng nhập thì chỉ thấy màn đăng nhập",
+    "description": "Đăng nhập bằng email + mật khẩu (Supabase qua Worker), tài khoản bị xoá thì tự thoát, có xác minh Cloudflare Turnstile; chưa đăng nhập thì chỉ thấy màn đăng nhập",
     "steps": [
       "Mở trang khi chưa đăng nhập",
       "Thấy màn đăng nhập, ô Turnstile hiện (nếu có site key)",

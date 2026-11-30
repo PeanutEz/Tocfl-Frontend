@@ -34,7 +34,7 @@ Web học tiếng Hoa và luyện thi **TOCFL** cho sinh viên Việt Nam tại 
 
 ### Theo dõi học tập (phục vụ luận văn)
 
-Học viên đăng nhập bằng Firebase Authentication. Các thao tác chính (đăng nhập, tra từ, chuyển tab, nộp bài, rời trang, không hoạt động 30 phút) được ghi vào Firestore, collection `StudentActivity_TOCFL`.
+Học viên đăng nhập bằng tài khoản trong Supabase, do trang quản trị tạo. Các thao tác chính (đăng nhập, tra từ, chuyển tab, nộp bài, rời trang, không hoạt động 30 phút) được ghi vào Firestore, collection `StudentActivity_TOCFL`.
 
 ## Công nghệ
 
@@ -42,7 +42,7 @@ Học viên đăng nhập bằng Firebase Authentication. Các thao tác chính 
 |---|---|
 | Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
 | Giao diện | Tailwind CSS v4, lucide-react (icon), sonner (thông báo) |
-| Đăng nhập & dữ liệu học viên | Firebase Authentication, Cloud Firestore |
+| Đăng nhập & dữ liệu học viên | Supabase (qua Cloudflare Worker), Cloud Firestore (log) |
 | Chữ Hán | hanzi-writer (thứ tự nét), Web Speech API (phát âm) |
 | Hosting | Cloudflare Workers (static assets) |
 | CI | GitHub Actions: typecheck và build mỗi lần push / Pull Request |
@@ -71,7 +71,10 @@ Tạo file `.env.local` ở thư mục gốc. Lấy giá trị ở Firebase Cons
 
 | Biến | Bắt buộc |
 |---|---|
-| `NEXT_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_STORAGE_BUCKET`, `_MESSAGING_SENDER_ID`, `_APP_ID`, `_MEASUREMENT_ID` | Có |
+| `NEXT_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_STORAGE_BUCKET`, `_MESSAGING_SENDER_ID`, `_APP_ID`, `_MEASUREMENT_ID` | Chỉ khi bật lại ghi log |
+| `NEXT_PUBLIC_SUPABASE_URL` | Có (Worker cũng đọc khi chạy local) |
+| `SUPABASE_SECRET_KEY`, `SESSION_SECRET` | Có, chỉ Worker đọc. Không thêm `NEXT_PUBLIC_` |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Không, code chưa dùng |
 | `NEXT_PUBLIC_BASE_PATH` | Không. Chỉ đặt khi site chạy dưới đường dẫn con (vd `/Tocfl`) |
 
 Các biến `NEXT_PUBLIC_*` được nhúng vào mã chạy trên trình duyệt. Đó là cách Firebase web hoạt động; dữ liệu được bảo vệ bằng Firestore Security Rules và giới hạn API key theo domain. Không commit `.env.local`.
@@ -98,8 +101,8 @@ Site được deploy lên **Cloudflare Workers** ở https://tocfl.honghbvn.work
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy` (dùng [`wrangler.jsonc`](wrangler.jsonc), phục vụ thư mục `out/`)
-- Biến `NEXT_PUBLIC_FIREBASE_*` khai báo ở **Settings → Build → Variables and secrets** của Worker.
-- Domain của site phải có trong Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì đăng nhập sẽ lỗi.
+- Biến `NEXT_PUBLIC_FIREBASE_*` và `NEXT_PUBLIC_SUPABASE_*` khai báo ở **Settings → Build → Variables and secrets** của Worker.
+- Secret runtime của Worker: `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SESSION_SECRET` (xem AGENTS.md), thiếu thì không đăng nhập được.
 
 ## Phiên bản cũ
 
