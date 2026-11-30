@@ -5,7 +5,6 @@ export type Phrase = { tc: string; py: string; vn: string };
 export type Word = {
   word: string;
   pinyin: string;
-  ipa?: string;
   hanViet: string;
   image?: string;
   radical: string;

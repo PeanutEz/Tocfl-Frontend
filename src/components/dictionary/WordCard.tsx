@@ -30,6 +30,12 @@ function parseIdiom(raw = "") {
   return { zhAndPy, vn, zhOnly, proverb };
 }
 
+function parseExplanation(raw = "") {
+  const m = raw.trim().match(/^([^:：<]+)\s*[:：]\s*([\s\S]*)$/);
+  if (!m) return { pos: "", meaning: raw.trim() };
+  return { pos: m[1].trim(), meaning: m[2].trim() };
+}
+
 const Label = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <span className={`block text-[1.1em] font-bold ${className}`}>{children}</span>
 );
@@ -37,6 +43,7 @@ const Label = ({ children, className = "" }: { children: React.ReactNode; classN
 export default function WordCard({ item }: { item: Word }) {
   const chars = useMemo(() => hanziOf(item.word), [item.word]);
   const idiom = parseIdiom(item.idiom);
+  const { pos, meaning } = useMemo(() => parseExplanation(item.explanation), [item.explanation]);
   const variants = item.word.split("/").map((w) => w.trim());
 
   return (
@@ -57,11 +64,24 @@ export default function WordCard({ item }: { item: Word }) {
           </h2>
           <div>
             <span className="text-[1.5em] text-link">{item.pinyin}</span>
-            {item.ipa && <span className="ml-3 text-[1.2em] italic text-muted">/ {item.ipa} /</span>}
           </div>
-          <p className="mt-2.5 text-[1.1em]">
-            <strong>Hán Việt:</strong> {item.hanViet}
-          </p>
+          <div className="mt-2.5 rounded-md border-l-4 border-brand bg-soft px-3 py-2 text-left text-[1.05em] leading-relaxed">
+            {pos && (
+              <span className="inline-block rounded bg-brand/10 px-2 py-0.5 text-[0.85em] font-semibold text-brand">
+                {pos}
+              </span>
+            )}
+            {pos && meaning && <span className="mx-1.5 text-faint">–</span>}
+            {meaning && <Rich html={meaning} className="text-ink" />}
+            {item.hanViet && (
+              <>
+                {(pos || meaning) && <span className="mx-1.5 text-faint">–</span>}
+                <span className="text-subtle">
+                  <strong className="text-ink">Hán Việt:</strong> {item.hanViet}
+                </span>
+              </>
+            )}
+          </div>
         </div>
 
         {item.image && (
@@ -102,11 +122,6 @@ export default function WordCard({ item }: { item: Word }) {
         ) : (
           <EmptyNote>Chưa có từ ghép cho mục này.</EmptyNote>
         )}
-      </section>
-
-      <section className="mt-[15px] border-l-[5px] border-brand bg-soft p-2.5">
-        <Label>GIẢI THÍCH</Label>
-        <Rich as="p" html={item.explanation} className="mt-1 text-[1.1em]" />
       </section>
 
       <section className="mt-[15px] rounded-md bg-[#f0f7ff] p-2.5">
