@@ -121,12 +121,13 @@ type LineOptions = {
   interrupt?: boolean;
 };
 
-/** Đọc một câu hội thoại với giọng nam / nữ theo nhân vật. */
-export function speakLine(text: string, gender: string, { rate, onEnd, onError, interrupt = true }: LineOptions): void {
-  if (!isSpeechSupported()) return;
-  if (interrupt) stopSpeaking();
+function speakLineWithBrowser(text: string, gender: string, { rate, onEnd, onError }: Omit<LineOptions, "interrupt">): void {
+  if (!isSpeechSupported()) {
+    onError?.();
+    return;
+  }
 
-  const utterance = new SpeechSynthesisUtterance(cleanText(text));
+  const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "zh-TW";
   utterance.rate = rate;
   applyGenderVoice(utterance, gender);
@@ -134,6 +135,41 @@ export function speakLine(text: string, gender: string, { rate, onEnd, onError, 
   if (onError) utterance.onerror = onError;
 
   window.speechSynthesis.speak(utterance);
+}
+
+/** Đọc một câu hội thoại với giọng nam / nữ (ưu tiên MP3 dựng sẵn, dự phòng Web Speech). */
+export function speakLine(text: string, gender: string, { rate, onEnd, onError, interrupt = true }: LineOptions): void {
+  if (!text || typeof window === "undefined") return;
+  if (interrupt) stopSpeaking();
+
+  const cleanedText = cleanText(text);
+  if (!cleanedText) {
+    onEnd?.();
+    return;
+  }
+
+  const voiceGender = gender === "male" ? "male" : "female";
+  const requestId = wordRequestId;
+  const audioUrl = asset(`audio/dialogues/line-${voiceGender}-${sha1(cleanedText)}.mp3`);
+  const audio = new Audio(audioUrl);
+  audio.playbackRate = rate;
+  wordAudio = audio;
+
+  const fallbackToBrowser = () => {
+    if (wordRequestId !== requestId || wordAudio !== audio) return;
+    wordAudio = null;
+    audio.onended = null;
+    audio.onerror = null;
+    speakLineWithBrowser(cleanedText, voiceGender, { rate, onEnd, onError });
+  };
+
+  audio.onended = () => {
+    if (wordRequestId !== requestId || wordAudio !== audio) return;
+    wordAudio = null;
+    onEnd?.();
+  };
+  audio.onerror = fallbackToBrowser;
+  audio.play().catch(fallbackToBrowser);
 }
 
 /** Đọc một đoạn bất kỳ bằng Web Speech theo ngôn ngữ (dùng cho tab Dịch). */

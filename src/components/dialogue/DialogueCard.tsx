@@ -156,7 +156,15 @@ export default function DialogueCard({ id, dialogue: g, flash, isPlaying, speed,
           title="Đọc hiểu (閱讀測驗)"
           intro={
             <div className="mb-6 rounded-lg border-l-[5px] border-[#2ecc71] bg-[#e9f7ef] p-5">
-              <p className="mb-3 text-[22px] font-medium leading-relaxed text-ink">{g.reading.paragraph.zh}</p>
+              <p className="mb-3 text-[22px] font-medium leading-relaxed text-ink">
+                {g.reading.paragraph.zh}
+                <SpeakButton
+                  text={g.reading.paragraph.zh}
+                  onSpeak={() => onPlayLine(g.reading!.paragraph.zh, "female")}
+                  label="Nghe đoạn văn"
+                  className="ml-1"
+                />
+              </p>
               <p className="mb-2 text-lg text-link">{g.reading.paragraph.py}</p>
               <p className="text-base italic text-muted">{g.reading.paragraph.vn}</p>
             </div>
