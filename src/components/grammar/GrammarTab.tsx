@@ -88,11 +88,6 @@ export default function GrammarTab({ state, pointId, onOpen }: Props) {
         )}
       </div>
 
-      <div className="mb-3 flex items-start gap-2 rounded-md bg-soft px-3 py-2 text-sm text-subtle">
-        <Info size={16} className="mt-0.5 shrink-0" aria-hidden />
-        Mục này đang được bổ sung. Hiện có một số bài mẫu, các bài khác sẽ được thêm dần.
-      </div>
-
       {shown.length === 0 ? (
         <p className="py-8 text-center text-base text-muted">Chưa có bài nào ở cấp độ này.</p>
       ) : (

@@ -47,6 +47,273 @@
     "note": "Với người thân hoặc tổ chức quen thuộc có thể bỏ 的: 我媽媽, 我們學校."
   },
   {
+    "id": "bu-va-mei",
+    "level": "TOCFL A1",
+    "title": "Phủ định với 不 và 沒",
+    "pattern": "不 + Động từ / Tính từ · 沒(有) + Động từ / Danh từ",
+    "explanation": "<b>不</b> dùng để phủ định thói quen, hiện tại, tương lai, ý muốn hoặc tính từ.<br><b>沒(有)</b> dùng để phủ định sự sở hữu (沒有) hoặc hành động chưa xảy ra trong quá khứ.",
+    "examples": [
+      { "tc": "我不喝咖啡。", "py": "Wǒ bù hē kāfēi.", "vn": "Tôi không uống cà phê." },
+      { "tc": "我昨天沒去學校。", "py": "Wǒ zuótiān méi qù xuéxiào.", "vn": "Hôm qua tôi không đi học." },
+      { "tc": "我沒有弟弟。", "py": "Wǒ méiyǒu dìdi.", "vn": "Tôi không có em trai." }
+    ],
+    "note": "Phủ định của 有 luôn là 沒有, không dùng 不有. Trước âm thanh 4, 不 đổi thành thanh 2 (bú): 不是, 不去."
+  },
+  {
+    "id": "ne-hoi-nguoc",
+    "level": "TOCFL A1",
+    "title": "Câu hỏi rút gọn với 呢",
+    "pattern": "Danh từ / Đại từ + 呢？",
+    "explanation": "Đặt 呢 ở cuối câu để hỏi ngược lại theo ngữ cảnh vừa nói (\"còn… thì sao?\") hoặc hỏi vị trí của người/vật đang tìm.",
+    "examples": [
+      { "tc": "我很好，你呢？", "py": "Wǒ hěn hǎo, nǐ ne?", "vn": "Tôi rất khỏe, còn bạn thì sao?" },
+      { "tc": "我的手機呢？", "py": "Wǒ de shǒujī ne?", "vn": "Điện thoại của tôi đâu rồi?" }
+    ]
+  },
+  {
+    "id": "tu-de-hoi-a1",
+    "level": "TOCFL A1",
+    "title": "Câu hỏi với đại từ nghi vấn",
+    "pattern": "什麼 · 誰 · 哪(裡) · 怎麼(樣) · 為什麼 · 多少 · 多久",
+    "explanation": "Trong tiếng Hoa, từ để hỏi đặt ngay ở vị trí của thông tin cần hỏi, không đảo lên đầu câu như tiếng Anh.<br><b>什麼</b> (cái gì), <b>誰</b> (ai), <b>哪裡</b> (ở đâu), <b>怎麼</b> (làm sao), <b>怎麼樣</b> (thế nào), <b>為什麼</b> (tại sao), <b>多少</b> (bao nhiêu), <b>多久</b> (bao lâu).",
+    "examples": [
+      { "tc": "請問你叫什麼名字？", "py": "Qǐngwèn nǐ jiào shénme míngzi?", "vn": "Xin hỏi bạn tên là gì?" },
+      { "tc": "你怎麼去學校？", "py": "Nǐ zěnme qù xuéxiào?", "vn": "Bạn đi học bằng cách nào?" },
+      { "tc": "這件衣服多少錢？", "py": "Zhè jiàn yīfu duōshǎo qián?", "vn": "Chiếc áo này bao nhiêu tiền?" },
+      { "tc": "你學中文學了多久？", "py": "Nǐ xué Zhōngwén xué le duō jiǔ?", "vn": "Bạn học tiếng Hoa bao lâu rồi?" }
+    ],
+    "note": "Câu đã dùng đại từ nghi vấn thì không thêm 嗎 ở cuối câu."
+  },
+  {
+    "id": "hai-shi-va-huo-shi",
+    "level": "TOCFL A1",
+    "title": "Phân biệt 還是 và 或是",
+    "pattern": "A + 還是 + B？（câu hỏi） · A + 或是 + B。（câu kể）",
+    "explanation": "Cả hai đều có nghĩa là \"hay là / hoặc là\", nhưng dùng khác loại câu.<br><b>還是</b> dùng trong câu hỏi lựa chọn; <b>或是</b> dùng trong câu trần thuật.",
+    "examples": [
+      { "tc": "你要喝茶還是喝咖啡？", "py": "Nǐ yào hē chá háishì hē kāfēi?", "vn": "Bạn muốn uống trà hay uống cà phê?" },
+      { "tc": "週末我常看書或是看電影。", "py": "Zhōumò wǒ cháng kànshū huòshì kàn diànyǐng.", "vn": "Cuối tuần tôi thường đọc sách hoặc xem phim." }
+    ],
+    "note": "Trong A2, 還是 còn làm phó từ nghĩa là \"hay là / vẫn là\" khi đưa ra quyết định sau khi cân nhắc: 我們還是坐公車吧."
+  },
+  {
+    "id": "ba-de-nghi",
+    "level": "TOCFL A1",
+    "title": "Trợ từ ngữ khí 吧 và 啊",
+    "pattern": "Câu + 吧 / 啊",
+    "explanation": "<b>吧</b> đặt cuối câu để đề nghị, rủ rê nhẹ nhàng (\"đi, nhé\") hoặc phỏng đoán (\"chắc là… nhỉ?\").<br><b>啊</b> đặt cuối câu để làm mềm giọng điệu, tạo cảm giác thân mật hoặc cảm thán.",
+    "examples": [
+      { "tc": "我們一起去吃飯吧！", "py": "Wǒmen yìqǐ qù chīfàn ba!", "vn": "Chúng ta cùng đi ăn cơm nhé!" },
+      { "tc": "你是新來的同學吧？", "py": "Nǐ shì xīn lái de tóngxué ba?", "vn": "Bạn chắc là bạn học mới đến phải không?" },
+      { "tc": "好啊，沒問題！", "py": "Hǎo a, méi wèntí!", "vn": "Được nha, không vấn đề gì!" }
+    ]
+  },
+  {
+    "id": "zai-dang-lam",
+    "level": "TOCFL A1",
+    "title": "Hành động đang diễn ra với 在 / 正在",
+    "pattern": "Chủ ngữ + (正)在 + Động từ (+ Tân ngữ) (+ 呢)",
+    "explanation": "Đặt <b>在</b> hoặc <b>正在</b> trước động từ để diễn tả hành động đang diễn ra tại thời điểm nói. Có thể thêm 呢 ở cuối câu cho tự nhiên.",
+    "examples": [
+      { "tc": "他在看電視。", "py": "Tā zài kàn diànshì.", "vn": "Anh ấy đang xem tivi." },
+      { "tc": "媽媽正在做晚飯呢。", "py": "Māma zhèngzài zuò wǎnfàn ne.", "vn": "Mẹ đang nấu bữa tối đấy." }
+    ],
+    "note": "Phủ định dùng 沒(有)在: 我沒在玩手機 (Tôi không có đang nghịch điện thoại)."
+  },
+  {
+    "id": "le-hoan-thanh",
+    "level": "TOCFL A1",
+    "title": "Trợ từ 了 (hoàn thành & thay đổi)",
+    "pattern": "Động từ + 了 + Tân ngữ · Câu + 了",
+    "explanation": "<b>Động từ + 了</b> cho biết hành động đã hoàn thành.<br><b>Cuối câu + 了</b> cho biết tình huống mới xuất hiện hoặc đã thay đổi (\"rồi\").",
+    "examples": [
+      { "tc": "我買了兩本書。", "py": "Wǒ mǎi le liǎng běn shū.", "vn": "Tôi đã mua hai quyển sách." },
+      { "tc": "下雨了，快回家吧。", "py": "Xiàyǔ le, kuài huíjiā ba.", "vn": "Trời mưa rồi, mau về nhà thôi." },
+      { "tc": "我現在不餓了。", "py": "Wǒ xiànzài bú è le.", "vn": "Bây giờ tôi hết đói rồi." }
+    ],
+    "note": "Khi phủ định hành động đã hoàn thành, dùng 沒 và bỏ 了 sau động từ: 我沒買書 (không nói 我沒買了書)."
+  },
+  {
+    "id": "tai-le-va-zhen",
+    "level": "TOCFL A1",
+    "title": "Câu cảm thán với 太…了 và 真",
+    "pattern": "太 + Tính từ + 了！ · 真 + Tính từ！",
+    "explanation": "<b>太…了</b> biểu thị mức độ cao hoặc cảm thán mạnh (\"quá đi mất\").<br><b>真</b> đứng trước tính từ mang nghĩa \"thật sự, thật là\".",
+    "examples": [
+      { "tc": "這個芒果太甜了！", "py": "Zhège mángguǒ tài tián le!", "vn": "Quả xoài này ngọt quá!" },
+      { "tc": "今天天氣真好！", "py": "Jīntiān tiānqì zhēn hǎo!", "vn": "Thời tiết hôm nay thật đẹp!" },
+      { "tc": "這雙鞋不太貴。", "py": "Zhè shuāng xié bú tài guì.", "vn": "Đôi giày này không đắt lắm." }
+    ],
+    "note": "Dạng phủ định 不太 + Tính từ (không … lắm) thì không thêm 了 ở cuối."
+  },
+  {
+    "id": "dou-va-ye",
+    "level": "TOCFL A1",
+    "title": "Phó từ 也 (cũng) và 都 (đều)",
+    "pattern": "Chủ ngữ + 也 / 都 + Vị ngữ",
+    "explanation": "<b>也</b> (cũng) và <b>都</b> (đều, tất cả) luôn đứng trước động từ hoặc tính từ.<br>Khi dùng chung trong một câu, luôn đặt <b>也 trước 都</b> (也都).",
+    "examples": [
+      { "tc": "我也是大學生。", "py": "Wǒ yě shì dàxuéshēng.", "vn": "Tôi cũng là sinh viên đại học." },
+      { "tc": "我們都喜歡吃牛肉麵。", "py": "Wǒmen dōu xǐhuān chī niúròumiàn.", "vn": "Chúng tôi đều thích ăn mì bò." },
+      { "tc": "他們也都去過臺南。", "py": "Tāmen yě dōu qùguo Táinán.", "vn": "Họ cũng đều từng đi Đài Nam." }
+    ],
+    "note": "Không đặt 也 hoặc 都 trước chủ ngữ."
+  },
+  {
+    "id": "dong-tu-nang-nguyen",
+    "level": "TOCFL A1",
+    "title": "Động từ năng nguyện: 會, 能, 可以, 想, 應該, 得",
+    "pattern": "Chủ ngữ + Động từ năng nguyện + Động từ",
+    "explanation": "<b>會</b>: biết làm (nhờ học) hoặc sẽ xảy ra.<br><b>能</b>: có khả năng hoặc điều kiện cho phép.<br><b>可以</b>: được phép, có thể.<br><b>想</b>: muốn, dự định.<br><b>應該</b>: nên, phải.<br><b>得 (děi)</b>: bắt buộc phải làm.",
+    "examples": [
+      { "tc": "我會說一點中文。", "py": "Wǒ huì shuō yìdiǎn Zhōngwén.", "vn": "Tôi biết nói một chút tiếng Hoa." },
+      { "tc": "請問這裡可以拍照嗎？", "py": "Qǐngwèn zhèlǐ kěyǐ pāizhào ma?", "vn": "Xin hỏi ở đây có được chụp ảnh không?" },
+      { "tc": "明天有考試，我得早點睡。", "py": "Míngtiān yǒu kǎoshì, wǒ děi zǎodiǎn shuì.", "vn": "Ngày mai có bài thi, tôi phải đi ngủ sớm." }
+    ],
+    "note": "Phủ định của 得 (děi) là 不用 hoặc 不必 (không cần), không dùng 不得."
+  },
+  {
+    "id": "de-bo-ngu-trang-thai",
+    "level": "TOCFL A1",
+    "title": "Bổ ngữ trạng thái với 得",
+    "pattern": "Động từ + 得 + (Phó từ mức độ) + Tính từ",
+    "explanation": "Dùng <b>得</b> sau động từ để đánh giá mức độ hoặc cách thức thực hiện hành động.<br>Nếu động từ có tân ngữ, lặp lại động từ trước 得: <b>V + O + V + 得 + Adj</b>.",
+    "examples": [
+      { "tc": "他說中文說得很流利。", "py": "Tā shuō Zhōngwén shuō de hěn liúlì.", "vn": "Anh ấy nói tiếng Hoa rất trôi chảy." },
+      { "tc": "你今天來得很早。", "py": "Nǐ jīntiān lái de hěn zǎo.", "vn": "Hôm nay bạn đến rất sớm." }
+    ],
+    "note": "Trợ từ 得 đọc thanh nhẹ (de), khác với động từ năng nguyện 得 (děi — phải)."
+  },
+  {
+    "id": "bie-va-zui-hao",
+    "level": "TOCFL A1",
+    "title": "Khuyên ngăn với 別 và lời khuyên 最好",
+    "pattern": "別 + Động từ (+ 了) · Chủ ngữ + 最好 + Động từ",
+    "explanation": "<b>別</b> (đừng, chớ) dùng trong câu mệnh lệnh hoặc khuyên ngăn.<br><b>最好</b> (tốt nhất là) dùng để đưa ra lời khuyên rõ ràng.",
+    "examples": [
+      { "tc": "別急，慢慢來。", "py": "Bié jí, mànmàn lái.", "vn": "Đừng vội, từ từ thôi." },
+      { "tc": "外面很冷，你最好多穿一件衣服。", "py": "Wàimiàn hěn lěng, nǐ zuìhǎo duō chuān yí jiàn yīfu.", "vn": "Bên ngoài rất lạnh, tốt nhất bạn mặc thêm một chiếc áo." }
+    ]
+  },
+  {
+    "id": "cong-dao-wang",
+    "level": "TOCFL A1",
+    "title": "Giới từ chỉ phương hướng & mốc: 從, 到, 往",
+    "pattern": "從 A 到 B · 往 + Phương hướng + Động từ",
+    "explanation": "<b>從…到…</b> chỉ khoảng thời gian hoặc địa điểm từ điểm đầu đến điểm cuối.<br><b>往</b> chỉ hướng di chuyển về phía nào đó.",
+    "examples": [
+      { "tc": "從我家到學校只要十分鐘。", "py": "Cóng wǒ jiā dào xuéxiào zhǐ yào shí fēnzhōng.", "vn": "Từ nhà tôi đến trường chỉ mất mười phút." },
+      { "tc": "往前走，再往右轉就到了。", "py": "Wǎng qián zǒu, zài wǎng yòu zhuǎn jiù dào le.", "vn": "Đi thẳng về phía trước, rồi rẽ phải là tới." }
+    ]
+  },
+  {
+    "id": "gen-gei-bang-ti-dui",
+    "level": "TOCFL A1",
+    "title": "Giới từ chỉ đối tượng: 跟, 給, 幫, 替, 對",
+    "pattern": "Chủ ngữ + 跟 / 給 / 幫 / 替 / 對 + Đối tượng + Động từ",
+    "explanation": "Cụm giới từ đứng <b>trước động từ</b> để chỉ đối tượng cùng làm hoặc tiếp nhận hành động.<br><b>跟</b> (với, cùng với), <b>給</b> (cho), <b>幫 / 替</b> (giúp, làm hộ, thay cho), <b>對</b> (đối với).",
+    "examples": [
+      { "tc": "我跟朋友一起去夜市。", "py": "Wǒ gēn péngyou yìqǐ qù yèshì.", "vn": "Tôi cùng bạn đi chợ đêm." },
+      { "tc": "請幫我買一杯烏龍茶。", "py": "Qǐng bāng wǒ mǎi yì bēi wūlóngchá.", "vn": "Làm ơn mua giúp tôi một ly trà ô long." },
+      { "tc": "這件事對我很重要。", "py": "Zhè jiàn shì duì wǒ hěn zhòngyào.", "vn": "Việc này rất quan trọng đối với tôi." }
+    ],
+    "note": "Trong tiếng Hoa không đặt cụm giới từ ở cuối câu như tiếng Việt: nói 我跟他說話, không nói 我說話跟他."
+  },
+  {
+    "id": "yin-wei-suo-yi",
+    "level": "TOCFL A1",
+    "title": "Câu nhân quả với 因為…所以…",
+    "pattern": "因為 + Nguyên nhân，所以 + Kết quả",
+    "explanation": "Dùng <b>因為</b> (bởi vì) nêu lý do và <b>所以</b> (cho nên) nêu kết quả. Trong khẩu ngữ có thể dùng cả cặp hoặc chỉ dùng một trong hai vế.",
+    "examples": [
+      { "tc": "因為今天下雨，所以我坐公車上學。", "py": "Yīnwèi jīntiān xiàyǔ, suǒyǐ wǒ zuò gōngchē shàngxué.", "vn": "Vì hôm nay trời mưa nên tôi đi xe buýt đến trường." },
+      { "tc": "太晚了，所以我先回家了。", "py": "Tài wǎn le, suǒyǐ wǒ xiān huíjiā le.", "vn": "Muộn quá rồi nên tôi về nhà trước đây." }
+    ]
+  },
+  {
+    "id": "ke-shi-dan-shi",
+    "level": "TOCFL A1",
+    "title": "Câu chuyển ngoặt với 可是, 但是, 不過",
+    "pattern": "Vế 1，可是 / 但是 / 不過 + Vế 2",
+    "explanation": "Dùng để nối hai ý tương phản (\"nhưng, tuy nhiên\").<br><b>但是</b> trang trọng hơn một chút; <b>可是</b> và <b>不過</b> tự nhiên trong giao tiếp hàng ngày, trong đó 不過 mang sắc thái nhẹ hơn.",
+    "examples": [
+      { "tc": "這家餐廳很好吃，可是有點貴。", "py": "Zhè jiā cāntīng hěn hǎochī, kěshì yǒudiǎn guì.", "vn": "Nhà hàng này rất ngon, nhưng hơi đắt." },
+      { "tc": "我想去旅行，不過最近太忙了。", "py": "Wǒ xiǎng qù lǚxíng, búguò zuìjìn tài máng le.", "vn": "Tôi muốn đi du lịch, chỉ có điều dạo này bận quá." }
+    ]
+  },
+  {
+    "id": "yao-shi-jiu",
+    "level": "TOCFL A1",
+    "title": "Câu điều kiện với 要是…就…",
+    "pattern": "要是 + Điều kiện，(Chủ ngữ) + 就 + Kết quả",
+    "explanation": "<b>要是</b> (nếu như) mở đầu vế giả thiết, thường đi kèm với <b>就</b> (thì) ở vế sau. Phổ biến trong văn nói.",
+    "examples": [
+      { "tc": "要是明天不下雨，我們就去爬山。", "py": "Yàoshì míngtiān bú xiàyǔ, wǒmen jiù qù páshān.", "vn": "Nếu ngày mai không mưa thì chúng ta đi leo núi." },
+      { "tc": "要是有問題，就隨時問我。", "py": "Yàoshì yǒu wèntí, jiù suíshí wèn wǒ.", "vn": "Nếu có câu hỏi thì cứ hỏi tôi bất cứ lúc nào." }
+    ]
+  },
+  {
+    "id": "zui-bi-jiao-fei-chang",
+    "level": "TOCFL A1",
+    "title": "Phó từ chỉ mức độ: 比較, 非常, 最, 這麼",
+    "pattern": "比較 / 非常 / 最 / 這麼 + Tính từ (hoặc Động từ tâm lý)",
+    "explanation": "<b>比較</b> (khá là, tương đối), <b>非常</b> (vô cùng, rất — mạnh hơn 很), <b>最</b> (nhất), <b>這麼 / 那麼</b> (đến mức này / thế kia).",
+    "examples": [
+      { "tc": "我最喜歡喝珍珠奶茶。", "py": "Wǒ zuì xǐhuān hē zhēnzhū nǎichá.", "vn": "Tôi thích uống trà sữa trân châu nhất." },
+      { "tc": "這道菜非常好吃。", "py": "Zhè dào cài fēicháng hǎochī.", "vn": "Món ăn này vô cùng ngon." },
+      { "tc": "今天怎麼這麼熱？", "py": "Jīntiān zěnme zhème rè?", "vn": "Hôm nay sao lại nóng đến mức này?" }
+    ]
+  },
+  {
+    "id": "you-va-zai-ton-tai",
+    "level": "TOCFL A1",
+    "title": "Vị trí và sự tồn tại với 在 và 有",
+    "pattern": "Người / Vật + 在 + Nơi chốn · Nơi chốn + 有 + Người / Vật",
+    "explanation": "Dùng <b>在</b> khi nói một người/vật cụ thể đang ở đâu.<br>Dùng <b>有</b> khi giới thiệu ở một nơi nào đó có người/vật gì.",
+    "examples": [
+      { "tc": "圖書館在學校裡面。", "py": "Túshūguǎn zài xuéxiào lǐmiàn.", "vn": "Thư viện ở bên trong trường." },
+      { "tc": "桌子上有一杯水。", "py": "Zhuōzi shàng yǒu yì bēi shuǐ.", "vn": "Trên bàn có một ly nước." }
+    ],
+    "note": "Trong câu 有 chỉ tồn tại, danh từ phía sau thường có số từ + lượng từ đi kèm (一杯水, 很多人)."
+  },
+  {
+    "id": "hai-zai-you-gang",
+    "level": "TOCFL A1",
+    "title": "Phó từ thời gian & lặp lại: 剛, 常, 已經, 還, 再, 又",
+    "pattern": "Chủ ngữ + 剛 / 常 / 已經 / 還 / 再 / 又 + Động từ",
+    "explanation": "<b>剛</b> (vừa mới), <b>常</b> (thường xuyên), <b>已經…了</b> (đã … rồi), <b>還</b> (vẫn còn).<br><b>再</b> dùng cho hành động lặp lại ở <b>tương lai</b>; <b>又</b> dùng cho hành động lặp lại đã xảy ra ở <b>quá khứ</b>.",
+    "examples": [
+      { "tc": "我剛到臺南。", "py": "Wǒ gāng dào Táinán.", "vn": "Tôi vừa mới đến Đài Nam." },
+      { "tc": "他昨天來了，今天又來了。", "py": "Tā zuótiān lái le, jīntiān yòu lái le.", "vn": "Hôm qua anh ấy đến rồi, hôm nay lại đến nữa." },
+      { "tc": "請你再說一次。", "py": "Qǐng nǐ zài shuō yí cì.", "vn": "Làm ơn nói lại một lần nữa." }
+    ],
+    "note": "Phân biệt nhanh: đã lặp lại rồi dùng 又, sắp/muốn lặp lại dùng 再."
+  },
+  {
+    "id": "yi-qi-yi-gong-cha-bu-duo",
+    "level": "TOCFL A1",
+    "title": "Phó từ phạm vi & ước lượng: 一起, 一共, 差不多, 大概, 一定",
+    "pattern": "Chủ ngữ + 一起 / 一共 / 差不多 / 大概 / 一定 + Vị ngữ",
+    "explanation": "<b>一起</b> (cùng nhau), <b>一共</b> (tổng cộng), <b>差不多</b> (xấp xỉ, gần như), <b>大概</b> (khoảng chừng, có lẽ), <b>一定</b> (nhất định, chắc chắn).",
+    "examples": [
+      { "tc": "這些水果一共兩百塊。", "py": "Zhèxiē shuǐguǒ yígòng liǎngbǎi kuài.", "vn": "Chỗ trái cây này tổng cộng hai trăm tệ." },
+      { "tc": "我大概七點到家。", "py": "Wǒ dàgài qī diǎn dào jiā.", "vn": "Tôi khoảng bảy giờ về đến nhà." },
+      { "tc": "你放心，我一定會幫忙。", "py": "Nǐ fàngxīn, wǒ yídìng huì bāngmáng.", "vn": "Bạn yên tâm, tôi nhất định sẽ giúp." }
+    ]
+  },
+  {
+    "id": "he-lien-ket",
+    "level": "TOCFL A1",
+    "title": "Liên từ 和 (và)",
+    "pattern": "Danh từ A + 和 + Danh từ B",
+    "explanation": "<b>和</b> (đọc là <b>hàn</b> hoặc <b>hé</b> ở Đài Loan) dùng để nối các danh từ hoặc đại từ ngang hàng.",
+    "examples": [
+      { "tc": "我喜歡吃水果和青菜。", "py": "Wǒ xǐhuān chī shuǐguǒ hàn qīngcài.", "vn": "Tôi thích ăn trái cây và rau xanh." },
+      { "tc": "哥哥和妹妹都在臺南念書。", "py": "Gēge hàn mèimei dōu zài Táinán niànshū.", "vn": "Anh trai và em gái đều học ở Đài Nam." }
+    ],
+    "note": "Không dùng 和 để nối hai mệnh đề (câu có đủ chủ-vị); khi nối hai vế câu hãy dùng dấu phẩy hoặc 而且 / 還."
+  },
+  {
     "id": "bi-so-sanh",
     "level": "TOCFL A2",
     "title": "So sánh hơn với 比",
@@ -69,5 +336,259 @@
       { "tc": "我把功課寫完了。", "py": "Wǒ bǎ gōngkè xiěwán le.", "vn": "Tôi làm xong bài tập rồi." }
     ],
     "note": "Động từ không đứng một mình mà phải có kết quả, hướng hoặc 了 theo sau."
+  },
+  {
+    "id": "bei-bi-dong",
+    "level": "TOCFL A2",
+    "title": "Câu bị động với 被",
+    "pattern": "Đối tượng chịu tác động + 被 (+ Tác nhân) + Động từ + thành phần khác",
+    "explanation": "Dùng <b>被</b> (bị, được) để nhấn mạnh đối tượng bị tác động bởi một hành động (thường mang kết quả không mong muốn, đôi khi trung tính). Có thể lược bỏ tác nhân nếu không rõ hoặc không cần nêu.",
+    "examples": [
+      { "tc": "我的蛋糕被弟弟吃光了。", "py": "Wǒ de dàngāo bèi dìdi chīguāng le.", "vn": "Bánh kem của tôi bị em trai ăn sạch rồi." },
+      { "tc": "他的手機被偷走了。", "py": "Tā de shǒujī bèi tōuzǒu le.", "vn": "Điện thoại của anh ấy bị lấy trộm mất rồi." }
+    ],
+    "note": "Phó từ phủ định (沒) và động từ năng nguyện (會, 可能) đặt trước 被: 還好沒被發現."
+  },
+  {
+    "id": "guo-trai-nghiem",
+    "level": "TOCFL A2",
+    "title": "Trợ từ 過 (đã từng trải nghiệm)",
+    "pattern": "Chủ ngữ + Động từ + 過 + Tân ngữ",
+    "explanation": "Đặt <b>過</b> (thanh nhẹ: guo) ngay sau động từ để nói ai đó <b>đã từng</b> làm việc gì trong quá khứ (nhấn mạnh kinh nghiệm, hiện tại hành động đã chấm dứt).",
+    "examples": [
+      { "tc": "我吃過臭豆腐。", "py": "Wǒ chīguo chòudòufu.", "vn": "Tôi từng ăn đậu hũ thối rồi." },
+      { "tc": "你沒去過臺北嗎？", "py": "Nǐ méi qùguo Táiběi ma?", "vn": "Bạn chưa từng đi Đài Bắc à?" }
+    ],
+    "note": "Khác với 了, khi phủ định với 沒 vẫn giữ nguyên 過: 沒看過, 沒去過."
+  },
+  {
+    "id": "zhe-trang-thai",
+    "level": "TOCFL A2",
+    "title": "Trợ từ 著 (trạng thái đang duy trì)",
+    "pattern": "Động từ + 著 (+ Tân ngữ)",
+    "explanation": "<b>著</b> (thanh nhẹ: zhe) đứng sau động từ để diễn tả trạng thái đang kéo dài hoặc kết quả hành động vẫn đang tồn tại (đang mặc, đang mở, đang cầm…).<br>Cũng dùng trong <b>V1 + 著 + V2</b>: làm V2 trong trạng thái V1.",
+    "examples": [
+      { "tc": "門開著，請進吧。", "py": "Mén kāizhe, qǐng jìn ba.", "vn": "Cửa đang mở, mời vào đi." },
+      { "tc": "他笑著跟我打招呼。", "py": "Tā xiàozhe gēn wǒ dǎzhāohu.", "vn": "Anh ấy vừa cười vừa chào tôi." }
+    ]
+  },
+  {
+    "id": "yi-bian-yi-bian",
+    "level": "TOCFL A2",
+    "title": "Hai hành động song song: 一邊…一邊…",
+    "pattern": "Chủ ngữ + 一邊 + V1，一邊 + V2",
+    "explanation": "Diễn tả cùng một chủ thể thực hiện hai hành động đồng thời (\"vừa… vừa…\"). Trong văn nói có thể rút gọn thành 邊…邊…",
+    "examples": [
+      { "tc": "我喜歡一邊聽音樂，一邊寫功課。", "py": "Wǒ xǐhuān yìbiān tīng yīnyuè, yìbiān xiě gōngkè.", "vn": "Tôi thích vừa nghe nhạc vừa làm bài tập." },
+      { "tc": "他們一邊吃飯，一邊聊天。", "py": "Tāmen yìbiān chīfàn, yìbiān liáotiān.", "vn": "Họ vừa ăn cơm vừa trò chuyện." }
+    ]
+  },
+  {
+    "id": "you-you",
+    "level": "TOCFL A2",
+    "title": "Hai đặc điểm cùng tồn tại: 又…又…",
+    "pattern": "Chủ ngữ + 又 + A + 又 + B",
+    "explanation": "Nối hai tính chất, trạng thái hoặc động từ cùng tồn tại ở một sự vật (\"vừa… vừa…\"). Hai vế thường cùng sắc thái tích cực hoặc cùng tiêu cực.",
+    "examples": [
+      { "tc": "這個西瓜又大又甜。", "py": "Zhège xīguā yòu dà yòu tián.", "vn": "Quả dưa hấu này vừa to vừa ngọt." },
+      { "tc": "這家店又便宜又好吃。", "py": "Zhè jiā diàn yòu piányi yòu hǎochī.", "vn": "Quán này vừa rẻ vừa ngon." }
+    ],
+    "note": "Không dùng 又…又… cho hai đặc điểm trái chiều; khi trái chiều hãy dùng 雖然…但是…."
+  },
+  {
+    "id": "sui-ran-dan-shi",
+    "level": "TOCFL A2",
+    "title": "Câu nhượng bộ: 雖然…但是 / 可是…",
+    "pattern": "雖然 + Vế 1，但是 / 可是 + Vế 2",
+    "explanation": "Dùng <b>雖然</b> (mặc dù) kết hợp với <b>但是 / 可是</b> (nhưng) để diễn tả hai vế tương phản. Tiếng Hoa thường giữ cả cặp trong cùng một câu.",
+    "examples": [
+      { "tc": "雖然工作很累，但是我學到很多東西。", "py": "Suīrán gōngzuò hěn lèi, dànshì wǒ xuédào hěn duō dōngxi.", "vn": "Mặc dù công việc rất mệt, nhưng tôi học được rất nhiều điều." },
+      { "tc": "這件外套雖然有點貴，可是很暖和。", "py": "Zhè jiàn wàitào suīrán yǒudiǎn guì, kěshì hěn nuǎnhuo.", "vn": "Chiếc áo khoác này tuy hơi đắt nhưng rất ấm." }
+    ]
+  },
+  {
+    "id": "bu-dan-er-qie",
+    "level": "TOCFL A2",
+    "title": "Câu tăng tiến: 不但…而且…",
+    "pattern": "Chủ ngữ + 不但 + A，而且 + B",
+    "explanation": "Diễn tả mức độ tăng tiến (\"không những… mà còn…\").<br>Nếu hai vế <b>cùng chủ ngữ</b>, đặt chủ ngữ trước 不但; nếu <b>khác chủ ngữ</b>, đặt 不但 trước chủ ngữ 1.",
+    "examples": [
+      { "tc": "她不但會說英文，而且會說中文。", "py": "Tā búdàn huì shuō Yīngwén, érqiě huì shuō Zhōngwén.", "vn": "Cô ấy không những biết nói tiếng Anh mà còn biết nói tiếng Hoa." },
+      { "tc": "不但我喜歡這部電影，而且我朋友也很喜歡。", "py": "Búdàn wǒ xǐhuān zhè bù diànyǐng, érqiě wǒ péngyou yě hěn xǐhuān.", "vn": "Không chỉ tôi thích bộ phim này mà bạn tôi cũng rất thích." }
+    ]
+  },
+  {
+    "id": "ru-guo-jiu-yao-bu-ran",
+    "level": "TOCFL A2",
+    "title": "Câu giả thiết: 如果…就… và 要不然",
+    "pattern": "如果 + Giả thiết，就 + Kết quả · Vế 1，要不然 + Hậu quả",
+    "explanation": "<b>如果…就…</b> (nếu… thì…) dùng được trong cả văn nói lẫn văn viết (trang trọng hơn 要是).<br><b>要不然</b> (nếu không thì, kẻo) nêu hậu quả nếu không làm vế trước.",
+    "examples": [
+      { "tc": "如果你有空，就來我家玩吧。", "py": "Rúguǒ nǐ yǒukòng, jiù lái wǒ jiā wán ba.", "vn": "Nếu bạn rảnh thì đến nhà tôi chơi nhé." },
+      { "tc": "趕快出門吧，要不然會遲到。", "py": "Gǎnkuài chūmén ba, yàobùrán huì chídào.", "vn": "Mau ra khỏi nhà đi, nếu không thì sẽ bị trễ." }
+    ]
+  },
+  {
+    "id": "zhi-yao-jiu",
+    "level": "TOCFL A2",
+    "title": "Điều kiện đủ: 只要…就…",
+    "pattern": "只要 + Điều kiện，(Chủ ngữ) + 就 + Kết quả",
+    "explanation": "Diễn tả chỉ cần đáp ứng điều kiện nêu ra là chắc chắn dẫn đến kết quả (\"chỉ cần… là / thì…\").",
+    "examples": [
+      { "tc": "只要每天練習，中文就會進步。", "py": "Zhǐyào měitiān liànxí, Zhōngwén jiù huì jìnbù.", "vn": "Chỉ cần luyện tập mỗi ngày thì tiếng Hoa sẽ tiến bộ." },
+      { "tc": "只要不下雨，我就騎腳踏車上班。", "py": "Zhǐyào bú xiàyǔ, wǒ jiù qí jiǎotàchē shàngbān.", "vn": "Chỉ cần không mưa là tôi đạp xe đi làm." }
+    ]
+  },
+  {
+    "id": "chu-le-yi-wai",
+    "level": "TOCFL A2",
+    "title": "Cấu trúc 除了…(以外)，都 / 還…",
+    "pattern": "除了 + A (+ 以外)，…都 / 還 / 也…",
+    "explanation": "<b>除了 A (以外)，…都…</b>: loại trừ A (\"ngoài A ra thì tất cả đều…\").<br><b>除了 A (以外)，…還 / 也…</b>: bổ sung thêm (\"ngoài A ra thì còn có…\").",
+    "examples": [
+      { "tc": "除了辣椒以外，我什麼都吃。", "py": "Chúle làjiāo yǐwài, wǒ shénme dōu chī.", "vn": "Ngoài ớt ra thì món gì tôi cũng ăn." },
+      { "tc": "除了英文，他還會說日文。", "py": "Chúle Yīngwén, tā hái huì shuō Rìwén.", "vn": "Ngoài tiếng Anh ra, anh ấy còn biết nói tiếng Nhật." }
+    ]
+  },
+  {
+    "id": "wei-le-muc-dich",
+    "level": "TOCFL A2",
+    "title": "Chỉ mục đích với 為了",
+    "pattern": "為了 + Mục đích，Chủ ngữ + Hành động",
+    "explanation": "<b>為了</b> (để, vì, nhằm) nêu mục đích của hành động, thường đứng đầu câu hoặc ngay trước động từ chính.",
+    "examples": [
+      { "tc": "為了通過考試，他每天都很認真念書。", "py": "Wèile tōngguò kǎoshì, tā měitiān dōu hěn rènzhēn niànshū.", "vn": "Để vượt qua kỳ thi, ngày nào anh ấy cũng học rất chăm chỉ." },
+      { "tc": "為了健康，我開始每天運動。", "py": "Wèile jiànkāng, wǒ kāishǐ měitiān yùndòng.", "vn": "Vì sức khoẻ, tôi bắt đầu tập thể dục mỗi ngày." }
+    ]
+  },
+  {
+    "id": "lian-dou-ye",
+    "level": "TOCFL A2",
+    "title": "Nhấn mạnh với 連…都 / 也…",
+    "pattern": "連 + Đối tượng cực đoan + 都 / 也 + Vị ngữ",
+    "explanation": "Dùng <b>連…都 / 也…</b> (ngay cả… cũng…) để nhấn mạnh một ví dụ cực đoan nhằm làm nổi bật mức độ của sự việc.",
+    "examples": [
+      { "tc": "他忙得連午飯都沒吃。", "py": "Tā máng de lián wǔfàn dōu méi chī.", "vn": "Anh ấy bận đến mức ngay cả bữa trưa cũng chưa ăn." },
+      { "tc": "這個字太難了，連老師也不知道怎麼寫。", "py": "Zhège zì tài nán le, lián lǎoshī yě bù zhīdào zěnme xiě.", "vn": "Chữ này khó quá, ngay cả thầy giáo cũng không biết viết thế nào." }
+    ]
+  },
+  {
+    "id": "yue-lai-yue-va-yue-yue",
+    "level": "TOCFL A2",
+    "title": "Biến đổi tăng dần: 越來越 và 越…越…",
+    "pattern": "Chủ ngữ + 越來越 + Tính từ · 越 + A + 越 + B",
+    "explanation": "<b>越來越</b> (càng ngày càng) diễn tả sự thay đổi theo thời gian.<br><b>越 A 越 B</b> (càng A càng B) diễn tả B biến đổi tỷ lệ thuận theo A.",
+    "examples": [
+      { "tc": "天氣越來越熱了。", "py": "Tiānqì yuèláiyuè rè le.", "vn": "Thời tiết càng ngày càng nóng rồi." },
+      { "tc": "這本書越看越有趣。", "py": "Zhè běn shū yuè kàn yuè yǒuqù.", "vn": "Quyển sách này càng đọc càng thú vị." }
+    ],
+    "note": "Không dùng thêm 很 hay 非常 sau 越來越 hoặc 越."
+  },
+  {
+    "id": "jiu-va-cai",
+    "level": "TOCFL A2",
+    "title": "Phân biệt phó từ 就 và 才",
+    "pattern": "Thời gian / Số lượng + 就 + Động từ (+ 了) · Thời gian / Số lượng + 才 + Động từ",
+    "explanation": "<b>就</b> cho thấy người nói cảm thấy sự việc xảy ra <b>sớm, nhanh, ít hoặc thuận lợi</b>.<br><b>才</b> cho thấy người nói cảm thấy sự việc xảy ra <b>muộn, chậm, nhiều hoặc khó khăn</b>.",
+    "examples": [
+      { "tc": "他七點就來學校了。", "py": "Tā qī diǎn jiù lái xuéxiào le.", "vn": "Mới bảy giờ anh ấy đã đến trường rồi." },
+      { "tc": "他九點才來學校。", "py": "Tā jiǔ diǎn cái lái xuéxiào.", "vn": "Tận chín giờ anh ấy mới đến trường." },
+      { "tc": "我學了三個月就會說了。", "py": "Wǒ xué le sān ge yuè jiù huì shuō le.", "vn": "Tôi học mới ba tháng đã biết nói rồi." }
+    ],
+    "note": "Câu dùng 才 để chê muộn/chậm thường không thêm 了 ở cuối câu."
+  },
+  {
+    "id": "de-trang-ngu",
+    "level": "TOCFL A2",
+    "title": "Trợ từ kết cấu 地 (trạng ngữ)",
+    "pattern": "Tính từ / Cụm từ + 地 + Động từ",
+    "explanation": "<b>地</b> (thanh nhẹ: de) đặt giữa tính từ và động từ để mô tả <b>cách thức hoặc thái độ</b> thực hiện hành động (\"một cách…\").",
+    "examples": [
+      { "tc": "請你好好地休息一下。", "py": "Qǐng nǐ hǎohǎo de xiūxi yíxià.", "vn": "Bạn hãy nghỉ ngơi cho thật tốt nhé." },
+      { "tc": "大家開心地唱著歌。", "py": "Dàjiā kāixīn de chàngzhe gē.", "vn": "Mọi người vui vẻ hát vang." }
+    ],
+    "note": "Phân biệt ba chữ de: 的 + Danh từ (định ngữ), 地 + Động từ (trạng ngữ), Động từ + 得 (bổ ngữ)."
+  },
+  {
+    "id": "bo-ngu-ket-qua",
+    "level": "TOCFL A2",
+    "title": "Bổ ngữ kết quả: 完, 好, 到, 上, 光",
+    "pattern": "Động từ + 完 / 好 / 到 / 上 / 光",
+    "explanation": "Đặt ngay sau động từ để nói rõ kết quả của hành động:<br><b>完</b> (xong, hết), <b>好</b> (hoàn tất, ổn thoả), <b>到</b> (đạt được, tìm thấy), <b>上</b> (đóng lại, gắn lên, thi đậu), <b>光</b> (hết sạch).",
+    "examples": [
+      { "tc": "飯做好了，快來吃吧。", "py": "Fàn zuòhǎo le, kuài lái chī ba.", "vn": "Cơm nấu xong rồi, mau lại ăn đi." },
+      { "tc": "我終於找到鑰匙了。", "py": "Wǒ zhōngyú zhǎodào yàoshi le.", "vn": "Cuối cùng tôi cũng tìm thấy chìa khoá rồi." },
+      { "tc": "這本書我還沒看完。", "py": "Zhè běn shū wǒ hái méi kànwán.", "vn": "Quyển sách này tôi vẫn chưa đọc xong." }
+    ]
+  },
+  {
+    "id": "bo-ngu-kha-nang",
+    "level": "TOCFL A2",
+    "title": "Bổ ngữ khả năng: V + 得 / 不 + 了, 下, 到",
+    "pattern": "Động từ + 得 / 不 + 了 (liǎo) / 下 / 到 / 完",
+    "explanation": "Chèn <b>得</b> (có thể) hoặc <b>不</b> (không thể) vào giữa động từ và bổ ngữ kết quả để chỉ khả năng đạt được kết quả đó.<br><b>得了 / 不了 (liǎo)</b>: làm nổi / không nổi; <b>得下 / 不下</b>: chứa vừa / không vừa.",
+    "examples": [
+      { "tc": "這麼多菜，我一個人吃不完。", "py": "Zhème duō cài, wǒ yí ge rén chībùwán.", "vn": "Nhiều món thế này, một mình tôi ăn không hết." },
+      { "tc": "這個包包太小了，裝不下電腦。", "py": "Zhège bāobāo tài xiǎo le, zhuāngbúxià diànnǎo.", "vn": "Chiếc túi này nhỏ quá, không đựng vừa máy tính." },
+      { "tc": "明天我有事，去不了。", "py": "Míngtiān wǒ yǒushì, qùbùliǎo.", "vn": "Ngày mai tôi có việc, không đi được." }
+    ]
+  },
+  {
+    "id": "bo-ngu-muc-do-ji-le",
+    "level": "TOCFL A2",
+    "title": "Bổ ngữ mức độ với 極了",
+    "pattern": "Tính từ / Động từ tâm lý + 極了",
+    "explanation": "Đặt <b>極了</b> (cực kỳ, vô cùng) ngay sau tính từ hoặc động từ chỉ cảm xúc để nhấn mạnh mức độ cao nhất.",
+    "examples": [
+      { "tc": "這裡的風景美極了！", "py": "Zhèlǐ de fēngjǐng měi jíle!", "vn": "Phong cảnh ở đây đẹp cực kỳ!" },
+      { "tc": "聽到這個消息，我高興極了。", "py": "Tīngdào zhège xiāoxi, wǒ gāoxìng jíle.", "vn": "Nghe thấy tin này, tôi vui vô cùng." }
+    ],
+    "note": "Không dùng 很 trước tính từ khi đã có 極了 phía sau."
+  },
+  {
+    "id": "v-xia-qu",
+    "level": "TOCFL A2",
+    "title": "Hành động tiếp diễn với V + 下去",
+    "pattern": "Động từ + 下去",
+    "explanation": "<b>下去</b> đứng sau động từ biểu thị việc <b>tiếp tục</b> duy trì một hành động đang diễn ra.",
+    "examples": [
+      { "tc": "請你繼續說下去。", "py": "Qǐng nǐ jìxù shuō xiàqù.", "vn": "Xin bạn cứ nói tiếp đi." },
+      { "tc": "這件事很難，但我還是會堅持下去。", "py": "Zhè jiàn shì hěn nán, dàn wǒ háishì huì jiānchí xiàqù.", "vn": "Việc này rất khó, nhưng tôi vẫn sẽ kiên trì tiếp tục." }
+    ]
+  },
+  {
+    "id": "li-khoang-cach",
+    "level": "TOCFL A2",
+    "title": "Chỉ khoảng cách với 離",
+    "pattern": "A + 離 + B + 很近 / 很遠 / Khoảng cách",
+    "explanation": "Dùng giới từ <b>離</b> (cách) để nói khoảng cách về không gian hoặc thời gian giữa hai mốc A và B.",
+    "examples": [
+      { "tc": "學校離火車站很近。", "py": "Xuéxiào lí huǒchēzhàn hěn jìn.", "vn": "Trường học rất gần ga tàu hoả." },
+      { "tc": "離考試還有兩個星期。", "py": "Lí kǎoshì hái yǒu liǎng ge xīngqī.", "vn": "Còn hai tuần nữa mới tới kỳ thi." }
+    ]
+  },
+  {
+    "id": "an-zhao-tou-guo-chen",
+    "level": "TOCFL A2",
+    "title": "Giới từ nâng cao: 按照, 透過, 趁, 有關",
+    "pattern": "按照 / 透過 / 趁 / 有關 + Cụm danh từ + Động từ",
+    "explanation": "<b>按照</b>: theo, dựa theo quy định/kế hoạch.<br><b>透過</b>: thông qua phương tiện hoặc người trung gian.<br><b>趁</b>: nhân lúc, tranh thủ cơ hội.<br><b>有關</b>: có liên quan đến.",
+    "examples": [
+      { "tc": "請按照上面的作法準備材料。", "py": "Qǐng ànzhào shàngmiàn de zuòfǎ zhǔnbèi cáiliào.", "vn": "Vui lòng chuẩn bị nguyên liệu theo cách làm bên trên." },
+      { "tc": "我透過朋友認識了他。", "py": "Wǒ tòuguò péngyou rènshi le tā.", "vn": "Tôi quen anh ấy thông qua một người bạn." },
+      { "tc": "趁今天天氣好，我們去公園散步吧。", "py": "Chèn jīntiān tiānqì hǎo, wǒmen qù gōngyuán sànbù ba.", "vn": "Nhân lúc hôm nay trời đẹp, chúng ta ra công viên đi dạo nhé." }
+    ]
+  },
+  {
+    "id": "trinh-tu-va-pho-tu-a2",
+    "level": "TOCFL A2",
+    "title": "Trình tự kể chuyện & phó từ A2 thường gặp",
+    "pattern": "先…然後…最後 · 後來 · 本來 · 順便 · 馬上 / 立刻 · 忽然 · 還好 · 總是 · 什麼的",
+    "explanation": "<b>先…然後…最後</b>: trước tiên… sau đó… cuối cùng.<br><b>後來</b> (sau này — kể chuyện quá khứ), <b>本來</b> (vốn dĩ), <b>順便</b> (tiện thể), <b>馬上 / 立刻</b> (ngay lập tức), <b>忽然</b> (đột nhiên), <b>還好</b> (may mà), <b>總是</b> (luôn luôn), <b>什麼的</b> (vân vân, đại loại thế).",
+    "examples": [
+      { "tc": "我先寫完作業，然後去運動，最後洗澡睡覺。", "py": "Wǒ xiān xiěwán zuòyè, ránhòu qù yùndòng, zuìhòu xǐzǎo shuìjiào.", "vn": "Tôi làm xong bài tập trước, sau đó đi tập thể dục, cuối cùng tắm rửa đi ngủ." },
+      { "tc": "他本來要去臺北，後來改去臺中了。", "py": "Tā běnlái yào qù Táiběi, hòulái gǎi qù Táizhōng le.", "vn": "Anh ấy vốn định đi Đài Bắc, sau đó lại đổi sang đi Đài Trung." },
+      { "tc": "我去買水果，順便買了蛋糕、飲料什麼的。", "py": "Wǒ qù mǎi shuǐguǒ, shùnbiàn mǎi le dàngāo, yǐnliào shénmede.", "vn": "Tôi đi mua trái cây, tiện thể mua thêm bánh kem, nước uống các thứ." }
+    ]
   }
 ]
