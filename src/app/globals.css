@@ -329,7 +329,26 @@ img {
   animation: panda-wave 3.2s ease-in-out infinite;
 }
 
+@keyframes pad-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.pad-shake {
+  animation: pad-shake 0.36s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pad-shake,
   .panda-bob,
   .panda-wave,
   .loading-bar,
