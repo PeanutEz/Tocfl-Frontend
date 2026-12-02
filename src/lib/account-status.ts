@@ -17,6 +17,19 @@ export async function isSessionGone(user: User): Promise<boolean> {
   }
 }
 
+const RECHECK_EVENT = "session-recheck";
+
+/** Nhờ AuthGate kiểm tra lại phiên ngay (vd lúc chuyển tab trong app). AuthGate tự giới hạn tần suất. */
+export function requestSessionCheck(): void {
+  window.dispatchEvent(new Event(RECHECK_EVENT));
+}
+
+/** AuthGate đăng ký hàm kiểm tra; trả về hàm huỷ đăng ký. */
+export function onSessionCheckRequest(handler: () => void): () => void {
+  window.addEventListener(RECHECK_EVENT, handler);
+  return () => window.removeEventListener(RECHECK_EVENT, handler);
+}
+
 /** Tài khoản bị khoá hoặc xoá từ app quản trị. Lỗi đọc (mạng, hết hạn mức, Rules) thì coi như bình thường. */
 export async function isBlocked(user: User): Promise<boolean> {
   if (!user.email) return false;
