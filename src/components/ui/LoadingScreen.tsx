@@ -46,13 +46,14 @@ export default function LoadingScreen({ label = "Đang chuẩn bị bài học�
         </svg>
 
         {/* Giữ chỗ cố định để khi câu trích dẫn hiện ra, chữ M không bị đẩy lên */}
-        <div className="min-h-[84px]">
+        <div className="min-h-[112px]">
           {quote && (
             <figure className="fade-in">
               <blockquote lang="zh-Hant" className="font-serif-tc text-xl tracking-wider text-brand sm:text-2xl">
                 {quote.zh}
               </blockquote>
               <p className="mt-2 text-sm italic text-muted">{quote.py}</p>
+              <figcaption className="mt-1.5 text-sm font-medium text-ink sm:text-base">{quote.vi}</figcaption>
             </figure>
           )}
         </div>
