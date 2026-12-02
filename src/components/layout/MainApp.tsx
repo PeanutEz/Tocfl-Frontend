@@ -6,6 +6,7 @@ import { useUser } from "@/components/auth/AuthGate";
 import { ArrowUp, BookOpen, Grid3x3, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { firebaseAuth } from "@/lib/firebase";
+import { requestSessionCheck } from "@/lib/account-status";
 import { countOpeningTab, countTab, flushUsage, TAB_IDS, type TabId } from "@/lib/usage-stats";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
 import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadRadicals, loadTopics } from "@/lib/data";
@@ -178,6 +179,7 @@ export default function MainApp() {
   function switchTab(next: TabId) {
     if (next === tab) return; // bấm lại tab đang mở: không tính là một lần vào
     countTab(user, next);
+    requestSessionCheck(); // tài khoản vừa bị xoá thì bị đá ra ngay khi chuyển tab
     stopSpeaking();
     if (next === "speak") {
       // Vào lại tab hội thoại thì bắt đầu từ bài đầu tiên, xoá kết quả tìm cũ

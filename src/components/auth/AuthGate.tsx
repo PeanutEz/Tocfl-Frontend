@@ -5,7 +5,7 @@ import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
-import { isBlocked, isSessionGone } from "@/lib/account-status";
+import { isBlocked, isSessionGone, onSessionCheckRequest } from "@/lib/account-status";
 import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
 import { countLogin, endOtherSessions } from "@/lib/usage-stats";
 import LoginScreen from "./LoginScreen";
@@ -19,7 +19,10 @@ export function useUser(): User {
   return user;
 }
 
-const isEditable = (t: EventTarget | null) =>
+/** Hai lần kiểm tra phiên cách nhau ít nhất chừng này, để bấm qua lại các tab không gửi dồn yêu cầu. */
+const RECHECK_MIN_MS = 10_000;
+
+const isEditable =(t: EventTarget | null) =>
   t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
 
 /** Hạn chế sao chép nội dung bài học (chuột phải, bôi đen, Ctrl+C/S/U), trừ trong ô nhập liệu. */
@@ -70,7 +73,8 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  // Bị khoá / xoá từ app quản trị thì tự thoát: kiểm tra lúc mở, rồi mỗi lần quay lại tab
+  // Bị khoá / xoá từ app quản trị thì tự thoát: kiểm tra lúc mở, mỗi lần quay lại tab trình duyệt
+  // và mỗi lần chuyển tab trong app (requestSessionCheck). user.reload() không tốn lượt đọc Firestore.
   useEffect(() => {
     if (!user) return;
     let active = true;
@@ -82,7 +86,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       toast.error("Bạn đã bị đăng xuất", { description: "Tài khoản đã bị khoá, xoá hoặc đổi mật khẩu." });
     };
     const recheck = async () => {
-      if (document.visibilityState !== "visible" || Date.now() - last < 60_000) return;
+      if (!active || document.visibilityState !== "visible" || Date.now() - last < RECHECK_MIN_MS) return;
       last = Date.now();
       if (await isSessionGone(user)) kick();
     };
@@ -93,9 +97,11 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
       if (active) countLogin(user); // vừa bị thoát ở trên thì không tính lượt đăng nhập
     });
     document.addEventListener("visibilitychange", recheck);
+    const offRequest = onSessionCheckRequest(() => void recheck());
     return () => {
       active = false;
       document.removeEventListener("visibilitychange", recheck);
+      offRequest();
     };
   }, [user]);
 
