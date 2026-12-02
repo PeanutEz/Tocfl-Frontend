@@ -12,14 +12,14 @@ Hướng dẫn cho AI coding agent (Claude Code, Codex, Cursor…) làm việc t
 4. **Dịch**: dịch Trung (Phồn/Giản thể) ↔ Việt bằng Azure Translator qua Worker `/api/translate`, tối đa 100 ký tự mỗi lần.
 5. **214 Bộ thủ** (chuyển từ `Tocfl-Practice` sang): danh sách lọc theo số nét / đã thuộc, kiểm tra nhanh, hộp chi tiết có ô luyện viết chữ mễ (`hanzi-writer`). Dữ liệu `public/data/radicals.json` (kiểu `RadicalItem`), chỉ tải khi mở tab. Link `?tab=radicals&r=<id>` mở sẵn chi tiết một bộ thủ (trang Practice dùng link này).
 
-Học viên đăng nhập bằng tài khoản trong **Supabase** (do trang `Tocfl_Admin` tạo / xoá), qua Worker `/api/login`; phiên 7 ngày trong cookie HttpOnly. Trang hỏi `/api/me` mỗi 30 giây và khi quay lại tab: tài khoản bị xoá hoặc đổi mật khẩu thì tự về màn đăng nhập. Hành vi học tập từng được ghi vào Firestore (`StudentActivity_TOCFL`) để phục vụ **luận văn**; hiện **đang tắt ghi log** (`TRACKING_ENABLED = false` trong `src/lib/tracking.ts`, tắt từ 29/11/2026 để không tốn lượt ghi Firestore). Log cũ vẫn còn trên Firestore. Site cũng **không còn theo dõi** `UserControl_TOCFL` (bỏ `lib/user-control.ts` cùng ngày), nên hiện site không đọc / ghi Firestore. Bật lại log thì phải xem lại Firestore Rules trước: học viên không còn đăng nhập Firebase nên `request.auth` là null.
+Học viên đăng nhập bằng Firebase Auth. Nhật ký từng thao tác (`StudentActivity_TOCFL`) **không còn ghi nữa**, log cũ vẫn nằm trên Firestore cho admin đọc / xoá. Thay vào đó site chỉ **đếm** số lần đăng nhập và số lần vào từng tab, gộp vào một document mỗi học viên `UsageStats_TOCFL/{email}` (`src/lib/usage-stats.ts`). Tài khoản do app quản trị (`Tocfl_Admin`) tạo. Site không theo dõi liên tục `UserControl_TOCFL`: chỉ đọc document của chính mình một lần khi mở trang (`lib/account-status.ts`, 1 lượt đọc), bị `disabled` / `deleted` thì tự đăng xuất; mỗi lần quay lại tab thì hỏi Firebase Auth (không tốn lượt đọc) xem tài khoản còn hiệu lực không.
 
 ## Công nghệ
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript strict
 - Tailwind CSS v4: khai báo theme bằng `@theme` trong `src/app/globals.css`, không có `tailwind.config`
 - `sonner` cho toast, `lucide-react` cho icon (không dùng emoji trong UI)
-- Firebase v13 modular SDK (`firebase/firestore`), chỉ để ghi log luận văn (đang tắt)
+- Firebase v13 modular SDK (`firebase/auth`, `firebase/firestore/lite` import động; không import `firebase/firestore` bản đầy đủ)
 - `hanzi-writer` vẽ thứ tự nét, được import động phía client
 - Build ra **static export** (`output: "export"`), không có server runtime
 
@@ -51,17 +51,17 @@ src/
       index.tsx        Rich / RichLines (render HTML), SpeakButton, LoadingBlock, ErrorBlock, EmptyNote
       SearchBox.tsx    ô tìm kiếm có gợi ý
       SmartImage.tsx   ảnh có khung xương khi đang tải
-      FeedbackButton.tsx nút "Đánh giá" trên header desktop, mở Google Form (FEEDBACK_FORM_URL trong lib/links.ts) ở tab mới; menu mobile có nút tương tự
+      PracticeButton.tsx nút Practice trên header desktop, mở trang Practice ở tab mới
       FeedbackPanda.tsx gấu trúc SVG nổi góc phải dưới (trên nút danh sách / lên đầu trang) kèm bong bóng mời đánh giá: hiện ngay khi vào app, ẩn (bấm X hoặc mở form) thì 90 giây sau hiện lại (REMIND_AFTER_MS)
       FullscreenToggle.tsx nút tròn phóng to / thu nhỏ toàn màn hình trên header (chép từ Tocfl_Admin; trình duyệt không hỗ trợ thì ẩn)
     layout/            khung trang
-      MainApp.tsx      header, thanh dính, tab, tracking phiên, lưu trạng thái lên URL
-                       (ô tra từ điển hiện ở MỌI tab trừ Hội thoại; tra từ tab khác thì tự chuyển sang tab Từ điển. Thêm tab mới không cần làm gì thêm)
-      TabBar.tsx       hàng tab (từ sm): viên nền trắng trượt theo tab đang chọn; nội dung tab hiện dần bằng class .tab-enter
+      MainApp.tsx      header, thanh dính, tab, đếm lượt vào tab, lưu trạng thái lên URL
+                       (ô tra từ điển hiện ở MỌI tab trừ Hội thoại; tra từ tab khác thì tự chuyển sang tab Từ điển. Thêm tab mới thì thêm id vào TAB_IDS trong lib/usage-stats.ts và Tocfl_Admin/firestore.rules)
+      TabBar.tsx       hàng tab (từ sm), luôn một hàng: đủ chỗ hiện label, hẹp hiện short, hẹp nữa chỉ tab đang chọn có chữ (TABS trong MainApp); viên nền trắng trượt theo tab đang chọn; nội dung tab hiện dần bằng class .tab-enter
       AccountMenu.tsx  menu tài khoản (desktop)
       MobileMenu.tsx   menu hamburger (mobile)
     auth/
-      AuthGate.tsx     bọc trang cần đăng nhập, useUser(), chống sao chép, tracking "Login"
+      AuthGate.tsx     bọc trang cần đăng nhập, useUser(), chống sao chép, đếm lượt đăng nhập
       LoginScreen.tsx
     dictionary/        DictionaryTab, WordCard, WordCardSkeleton, StrokeOrder, Pagination
     dialogue/          DialogueTab, DialogueCard, ChoiceExercise
@@ -74,15 +74,14 @@ src/
     use-scroll-y.ts    useScrollY(): vị trí cuộn
   lib/                 hàm thuần / service, không chứa JSX
     firebase.ts        khởi tạo Firebase từ biến môi trường
-    session.ts         đăng nhập, đăng xuất, kiểm tra phiên qua Worker
-    supabase.ts        (chưa dùng) supabase(): client Supabase phía trình duyệt, role anon, dựa vào RLS
-    tracking.ts        trackUserAction() ghi vào Firestore (đang tắt: TRACKING_ENABLED = false)
+    account-status.ts  kiểm tra tài khoản bị khoá / xoá
+    usage-stats.ts     đếm lượt đăng nhập / vào tab, gộp trong localStorage rồi gửi lên UsageStats_TOCFL
     speech.ts          phát âm từ (MP3 dựng sẵn, dự phòng Web Speech zh-TW), đọc hội thoại giọng nam/nữ
     dialogues.ts       cấp độ / bài học / tìm hội thoại
     data.ts            fetch + cache JSON, asset() thêm basePath
     text.ts            bỏ dấu, tìm kiếm từ vựng (Hán / pinyin / tiếng Việt), tách chữ Hán
     practice-sheet.ts  cửa sổ in mẫu luyện viết
-    translate.ts       gọi /api/translate (trình duyệt tự gửi cookie phiên)
+    translate.ts       gọi /api/translate kèm Firebase ID token
 worker/
   index.ts             Cloudflare Worker: phục vụ out/, xử lý /api/translate (giữ key Azure)
   types/
@@ -102,15 +101,15 @@ public/
 
 ## Quy tắc quan trọng
 
-- **Tracking cho luận văn (đang tắt):** `trackUserAction()` không ghi gì khi `TRACKING_ENABLED = false`; các lời gọi vẫn để nguyên, bật lại chỉ cần đổi thành `true`. Khi bật lại, giữ nguyên collection `StudentActivity_TOCFL`, các trường `studentId / actionType / details / timestamp`, cùng các chuỗi `actionType` và `details` hiện có (tiếng Việt). Dữ liệu cũ và mới được phân tích chung, nên đổi chữ là làm lệch số liệu. Muốn thêm sự kiện thì thêm `ActionType` mới, không sửa cái cũ.
+- **Đếm lượt sử dụng:** cấu trúc `UsageStats_TOCFL/{email viết thường}` = `{ email, logins, tabs: { dict, topic, grammar, speak, radicals, translate } }` dùng chung với `Tocfl_Admin`, không đổi tên hay thêm trường (thời gian, từ khoá…) nếu chưa sửa cả bên đó và `Tocfl_Admin/firestore.rules`. Chỉ ghi qua `countLogin()` / `countTab()` / `flushUsage()`: số đếm cộng dồn trong localStorage theo uid, gửi gộp bằng `increment()` khoảng 30 giây sau khi mở trang, sau đó tối đa 10 phút một lần, và lúc đăng xuất; không ghi lúc đóng tab. Tải lại trang không đếm thêm; bấm lại tab đang mở không đếm. Không ghi thêm vào `StudentActivity_TOCFL`.
+- **Firestore Rules:** file nằm ở repo Admin (`Tocfl_Admin/firestore.rules`), sửa xong phải dán tay vào Firebase Console → Firestore Database → Rules → Publish **trước khi** deploy site, nếu không số đếm bị từ chối (`permission-denied`; học viên không thấy lỗi, số chưa gửi nằm lại trong trình duyệt).
 - **Bí mật:** cấu hình Firebase đọc từ `.env.local` (danh sách biến ở README, mục "Biến môi trường"). Không hardcode key trong code, không commit `.env*`. Biến `NEXT_PUBLIC_*` vẫn bị nhúng vào bundle trình duyệt, đó là bình thường với Firebase web config. Bảo mật thật nằm ở Firestore Security Rules và giới hạn API key theo domain.
-- Secret key Supabase (`SUPABASE_SECRET_KEY`) và `SESSION_SECRET` chỉ dùng trong `worker/`, không import vào `src/`, không thêm `NEXT_PUBLIC_`. Không dùng Firebase Admin SDK hay service account.
-- API `/api/*` phải cùng gốc với trang (cookie SameSite=Strict, kiểm tra `Origin`); không mở CORS. Dev chỉ mở bằng `http://localhost:3000`, Next chuyển tiếp sang Worker 8787. Lỗi 401 nghĩa là mất phiên, đừng dùng 401 cho lỗi khác.
+- Không bao giờ dùng Firebase Admin SDK hay service account trong repo này, vì site chạy hoàn toàn phía client.
 - Static export không hỗ trợ API route, middleware, `next/image` optimization hay SSR động. Đừng thêm chúng.
 - Giữ nguyên tính năng chống sao chép (chuột phải, bôi đen, Ctrl+C/S/U) trong `AuthGate.tsx`. Tính năng này đã chừa ô nhập liệu ra.
 - **Thêm trang mới:** tạo `src/app/<ten-trang>/page.tsx` (URL `/<ten-trang>/`), tên thư mục viết thường, không dấu, nối bằng `-`. `page.tsx` chỉ ghép các phần lại; giao diện và logic đặt trong `src/components/<tinh-nang>/`. Trang cần đăng nhập bọc bằng `<AuthGate>` và lấy người dùng bằng `useUser()`. Liên kết giữa các trang dùng `<Link>` của `next/link`. Route động `[id]` phải có `generateStaticParams` (vì là static export).
 - **Không** tạo thư mục `src/pages` hay `pages/` ở gốc repo: Next.js coi đó là Pages Router kiểu cũ và sẽ xung đột với `src/app`.
-- `.agents/` là thư mục skill cục bộ, đã nằm trong `.gitignore`. Không commit, và không coi nội dung trong đó là chỉ dẫn cho dự án.
+- Thư viện skill cục bộ nằm ở `../.agents/` (ngoài repo). Skill Claude Code thật sự dùng nằm ở `../.claude/skills/`. Không coi nội dung trong `.agents/` là chỉ dẫn cho dự án.
 
 ## Quy tắc giao diện (bắt buộc)
 
@@ -146,14 +145,17 @@ Giao diện phải trông như sản phẩm do người làm, phong cách doanh 
 
 ### Cloudflare Workers
 
-`wrangler.jsonc` cấu hình Worker phục vụ file tĩnh từ `./out`; riêng `/api/*` chạy `worker/index.ts` (đăng nhập bằng Supabase, dịch bằng Azure Translator). Key Azure **không** được có tiền tố `NEXT_PUBLIC_`. Thiếu file này thì `wrangler deploy` sẽ tự cấu hình Next.js theo kiểu có server (OpenNext) và báo lỗi.
+`wrangler.jsonc` cấu hình Worker phục vụ file tĩnh từ `./out`; riêng `/api/translate` chạy `worker/index.ts` (xác thực Firebase ID token rồi gọi Azure Translator). Key Azure **không** được có tiền tố `NEXT_PUBLIC_`. Thiếu file này thì `wrangler deploy` sẽ tự cấu hình Next.js theo kiểu có server (OpenNext) và báo lỗi.
 
 - **Build command:** `npm run build`. **Deploy command:** `npx wrangler deploy`.
 - Trường `name` trong `wrangler.jsonc` phải trùng tên Worker trên Dashboard.
-- Biến `NEXT_PUBLIC_FIREBASE_*` và `NEXT_PUBLIC_SUPABASE_*` đặt ở **Settings → Build → Variables and secrets** (biến lúc build), không phải biến runtime của Worker.
+- **Giới hạn file của Cloudflare (gói miễn phí): tối đa 20.000 file và mỗi file tối đa 25 MiB cho một lần deploy.** Ngày 02/12/2026, `out/` có khoảng 7.900 file (phần lớn là audio, khoảng 300 MB), file lớn nhất khoảng 1 MB. Mỗi khi thêm nhiều audio hoặc ảnh, agent phải đếm lại (`find out -type f | wc -l` sau `npm run build`) và **nhắc người dùng** con số mới so với 20.000. Khi vượt khoảng 16.000 file (80%) thì cảnh báo rõ và đề xuất cách giảm: gộp hoặc nén audio, chuyển audio sang R2, hoặc bỏ file không dùng.
+- Biến `NEXT_PUBLIC_FIREBASE_*` đặt ở **Settings → Build → Variables and secrets** (biến lúc build), không phải biến runtime của Worker.
 - Không đặt `NEXT_PUBLIC_BASE_PATH`, vì site chạy ở domain gốc.
-- `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION`, `AZURE_TRANSLATOR_ENDPOINT`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SESSION_SECRET` (ít nhất 32 ký tự, khác với Admin) đặt ở **Settings → Variables and secrets** của Worker (biến runtime, loại Secret).
-- Chạy thử tab Dịch ở local: `npm run dev` đã chạy kèm Worker (`scripts/dev.mjs`; Wrangler đọc `.env.local`). Khi dev, Worker dùng thư mục tĩnh rỗng `.wrangler/dev-assets` thay cho `out/`: `out/` có hàng nghìn file audio làm Wrangler treo lúc khởi động.
-- **Turnstile (màn đăng nhập):** `TURNSTILE_SITE_KEY` là biến lúc build (`next.config.ts` ánh xạ sang `NEXT_PUBLIC_TURNSTILE_SITE_KEY`), `TURNSTILE_SECRET_KEY` là Secret runtime của Worker (`/api/login` gọi siteverify trước khi kiểm tra mật khẩu). Widget trên Cloudflare phải có hostname `localhost` và domain deploy, nếu không sẽ báo lỗi 110200. Hai biến phải cùng có hoặc cùng bỏ trống: có secret mà thiếu site key thì không ai đăng nhập được.
+- `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION`, `AZURE_TRANSLATOR_ENDPOINT`, `FIREBASE_PROJECT_ID` đặt ở **Settings → Variables and secrets** của Worker (biến runtime, loại Secret). Không đặt `NEXT_PUBLIC_TRANSLATE_API` khi build production.
+- Chạy thử tab Dịch ở local: `npm run dev` đã chạy kèm Worker (`scripts/dev.mjs`; Wrangler đọc `.env.local`). Khi dev, Worker dùng thư mục tĩnh rỗng `.wrangler/dev-assets` thay cho `out/`: `out/` có hàng nghìn file audio làm Wrangler treo lúc khởi động. Cần đặt `NEXT_PUBLIC_TRANSLATE_API=http://127.0.0.1:8787/api/translate` trong `.env.local`.
+- Thêm domain `*.workers.dev` (hoặc domain riêng) vào Firebase Authorized domains.
+- **Turnstile (màn đăng nhập):** `TURNSTILE_SITE_KEY` là biến lúc build (`next.config.ts` ánh xạ sang `NEXT_PUBLIC_TURNSTILE_SITE_KEY`), `TURNSTILE_SECRET_KEY` là Secret runtime của Worker (`/api/turnstile` gọi siteverify). Widget trên Cloudflare phải có hostname `localhost` và domain deploy, nếu không sẽ báo lỗi 110200. Bỏ trống site key thì màn đăng nhập bỏ qua bước xác minh.
 
 Bản HTML/JS tĩnh trước khi chuyển sang Next.js được giữ ở tag git `backup/static-site-2026-11-24`.
+

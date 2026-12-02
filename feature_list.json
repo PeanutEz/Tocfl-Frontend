@@ -1,7 +1,7 @@
 [
   {
     "category": "auth",
-    "description": "Đăng nhập bằng email + mật khẩu (Supabase qua Worker), tài khoản bị xoá thì tự thoát, có xác minh Cloudflare Turnstile; chưa đăng nhập thì chỉ thấy màn đăng nhập",
+    "description": "Đăng nhập bằng email + mật khẩu Firebase, có xác minh Cloudflare Turnstile; chưa đăng nhập thì chỉ thấy màn đăng nhập",
     "steps": [
       "Mở trang khi chưa đăng nhập",
       "Thấy màn đăng nhập, ô Turnstile hiện (nếu có site key)",
@@ -130,6 +130,17 @@
       "Cuộn xuống, thanh tìm kiếm và tab dính trên cùng",
       "Ở 375px bấm nút menu, menu trượt từ trái",
       "Bấm nút Practice trên thanh tab mở tocfl-practice.honghbvn.workers.dev ở tab mới"
+    ],
+    "passes": false
+  },
+  {
+    "category": "usage",
+    "description": "Đếm lượt đăng nhập và lượt vào từng tab, gộp vào một document UsageStats_TOCFL/{email}; không còn ghi nhật ký từng thao tác (cần Publish Tocfl_Admin/firestore.rules trước)",
+    "steps": [
+      "Đăng nhập, chuyển qua vài tab, chờ 30 giây: document của mình có logins và tabs tăng đúng",
+      "Tải lại trang, bấm lại tab đang mở: số không tăng",
+      "Chuyển tab rồi đăng xuất ngay: số vẫn được gửi, đăng xuất không bị treo",
+      "Rules chưa cho phép hoặc mất mạng: học viên không thấy lỗi, lần sau gửi tiếp"
     ],
     "passes": false
   },

@@ -1,7 +1,6 @@
 import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
-import { getFirestore, type Firestore } from "firebase/firestore";
+import { getAuth, type Auth } from "firebase/auth";
 
-// Firebase chỉ còn dùng để ghi log luận văn vào Firestore (tracking.ts, đang tắt); đăng nhập đã chuyển sang Supabase (session.ts).
 // Giá trị lấy từ .env.local (danh sách biến xem AGENTS.md). Next.js chỉ nhúng biến NEXT_PUBLIC_* khi được
 // gọi đúng tên đầy đủ, nên không thể đọc động qua process.env[key].
 const firebaseConfig = {
@@ -28,6 +27,6 @@ function getApp(): FirebaseApp {
   return app;
 }
 
-export function firestore(): Firestore {
-  return getFirestore(getApp());
+export function firebaseAuth(): Auth {
+  return getAuth(getApp());
 }

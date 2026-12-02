@@ -1,4 +1,5 @@
 import type { Dialogue, GrammarPoint, RadicalItem, Topic, Word } from "@/types";
+import { SESSION_PREFIX } from "./usage-stats";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -56,7 +57,10 @@ export async function clearAppCache(): Promise<void> {
   await Promise.allSettled([...files].map((file) => fetch(asset(`data/${file}`), { cache: "reload" })));
 
   try {
-    sessionStorage.clear();
+    for (const key of Object.keys(sessionStorage)) {
+      // Giữ cờ đếm lượt sử dụng: trang tải lại ngay sau đây không phải là một phiên mới
+      if (!key.startsWith(SESSION_PREFIX)) sessionStorage.removeItem(key);
+    }
     sessionStorage.setItem(CACHE_CLEARED_FLAG, "1");
   } catch {
     // sessionStorage bị chặn: bỏ qua thông báo sau khi tải lại

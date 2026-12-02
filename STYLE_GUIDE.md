@@ -131,6 +131,7 @@ Hỗ trợ từ **375px** đến desktop rộng:
 ### 5.2. Viền (Border)
 
 - Viền thẻ tiêu chuẩn: `border border-line` (hover nâng lên `hover:border-line-strong`).
+- Thẻ bấm được (`.lift-card`): rê chuột thì viền chuyển đỏ nhạt `hover:border-brand/40`. Thẻ nền `bg-soft` không viền thì thêm `border border-transparent` để lúc thường vẫn không thấy viền.
 - Khối nhấn bên trong thẻ từ: viền trái dày `border-l-4` hoặc `border-l-[5px]`.
 - Dòng ngăn cách trong danh sách ví dụ: `border-b border-dashed border-line-strong last:border-0`.
 
@@ -175,6 +176,7 @@ Hỗ trợ từ **375px** đến desktop rộng:
 | `.tab-enter` | `0.3s ease-out` | Hiệu ứng khi chuyển tab trong `MainApp` |
 | `.slide-down` | `0.55s cubic-bezier(0.22, 1, 0.36, 1)` | Khung đăng nhập, hộp thoại trượt xuống |
 | `.fade-in` | `0.6s ease-out` | Nền phủ modal, trích dẫn màn hình chờ |
+| `.reveal` → `.reveal-in` | `0.3s ease-out` (opacity), `0.35s cubic-bezier(0.22, 1, 0.36, 1)` (translate) | Thẻ trong lưới hiện dần khi cuộn tới (`hooks/use-reveal.ts`), chỉ một lần; ô cùng hàng lệch nhau qua `--reveal-delay`. Bọc ngoài `.lift-card`, không gắn chung |
 | `.flash` | `1.6s ease-out` | Viền xanh `#2ecc71` nháy nổi bật khi nhảy tới một mục cụ thể |
 | `.loading-bar` / `.loading-m-bar` | `1.1s` / `1.75s infinite` | Thanh tiến trình chuyển trang và logo chữ M khi tải |
 | Đổi Sáng / Tối | View Transitions API (fallback `.theme-fade` `0.3s ease`) | Hiệu ứng vòng tròn lan từ vị trí bấm nút đổi theme |

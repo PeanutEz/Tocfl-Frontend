@@ -7,6 +7,7 @@ import type { AsyncState } from "@/hooks/use-async";
 import { stopSpeaking } from "@/lib/speech";
 import { ErrorBlock, Rich, RichLines, SpeakButton } from "@/components/ui";
 import { BackButton } from "@/components/topics/TopicWords";
+import Reveal from "@/components/ui/Reveal";
 
 type Props = {
   state: AsyncState<GrammarPoint[]>;
@@ -92,12 +93,12 @@ export default function GrammarTab({ state, pointId, onOpen }: Props) {
         <p className="py-8 text-center text-base text-muted">Chưa có bài nào ở cấp độ này.</p>
       ) : (
         <ol className="page-enter grid grid-cols-1 gap-2.5 md:grid-cols-2">
-          {shown.map((p) => (
-            <li key={p.id}>
+          {shown.map((p, i) => (
+            <Reveal as="li" key={p.id} index={i} cols={2}>
               <button
                 type="button"
                 onClick={() => open(p.id)}
-                className="flex h-full w-full cursor-pointer items-start gap-3 rounded-lg bg-soft p-3 text-left transition hover:bg-soft-strong active:scale-[0.99]"
+                className="lift-card relative flex h-full w-full cursor-pointer items-start gap-3 rounded-lg border border-transparent bg-soft p-3 hover:border-brand/40 text-left [--lift:1.02]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand/10 text-sm font-bold text-brand">
                   {points.indexOf(p) + 1}
@@ -108,7 +109,7 @@ export default function GrammarTab({ state, pointId, onOpen }: Props) {
                 </span>
                 <span className="shrink-0 rounded bg-gold px-1.5 py-0.5 text-xs font-bold text-white">{p.level.replace("TOCFL ", "")}</span>
               </button>
-            </li>
+            </Reveal>
           ))}
         </ol>
       )}

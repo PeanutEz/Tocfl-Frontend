@@ -55,7 +55,7 @@ export default function AccountMenu({ email, signingOut, onLogout, onOpenSetting
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
           <UserRound size={18} />
         </span>
-        <span className="max-w-[240px] truncate font-medium" title={email}>
+        <span className="max-w-[110px] truncate font-medium md:max-w-[180px] lg:max-w-[240px]" title={email}>
           {email}
         </span>
         <ChevronDown size={16} className={`opacity-80 transition-transform ${open ? "rotate-180" : ""}`} />

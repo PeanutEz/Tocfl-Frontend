@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSession } from "@/components/auth/AuthGate";
+import { signOut } from "firebase/auth";
+import { useUser } from "@/components/auth/AuthGate";
 import { ArrowUp, BookOpen, Grid3x3, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import { trackUserAction } from "@/lib/tracking";
+import { firebaseAuth } from "@/lib/firebase";
+import { countOpeningTab, countTab, flushUsage, TAB_IDS, type TabId } from "@/lib/usage-stats";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
 import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadRadicals, loadTopics } from "@/lib/data";
 import { levelOf, searchDialogues } from "@/lib/dialogues";
@@ -28,54 +30,29 @@ import RadicalsTab from "@/components/radicals/RadicalsTab";
 import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
 import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import FeedbackButton from "@/components/ui/FeedbackButton";
+import PracticeButton from "@/components/ui/PracticeButton";
 import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
-type TabId = "dict" | "topic" | "grammar" | "speak" | "radicals" | "translate";
-
-const TABS: { id: TabId; label: string; icon: LucideIcon; trackDetail: string }[] = [
-  { id: "dict", label: "Từ điển", icon: BookOpen, trackDetail: "Chuyển sang tab Từ Điển" },
-  { id: "topic", label: "Từ vựng theo chủ đề", icon: LayoutGrid, trackDetail: "Chuyển sang tab Từ Vựng Theo Chủ Đề" },
-  { id: "grammar", label: "Ngữ pháp", icon: Puzzle, trackDetail: "Chuyển sang tab Ngữ Pháp" },
-  { id: "speak", label: "Hội thoại & đoạn văn", icon: MessagesSquare, trackDetail: "Chuyển sang tab Hội Thoại" },
-  { id: "radicals", label: "214 Bộ thủ", icon: Grid3x3, trackDetail: "Chuyển sang tab 214 Bộ Thủ" },
-  { id: "translate", label: "Dịch", icon: Languages, trackDetail: "Chuyển sang tab Dịch" },
+const TABS: { id: TabId; label: string; short?: string; icon: LucideIcon }[] = [
+  { id: "dict", label: "Từ điển", icon: BookOpen },
+  { id: "topic", label: "Từ vựng theo chủ đề", short: "Chủ đề", icon: LayoutGrid },
+  { id: "grammar", label: "Ngữ pháp", icon: Puzzle },
+  { id: "speak", label: "Hội thoại & đoạn văn", short: "Hội thoại", icon: MessagesSquare },
+  { id: "radicals", label: "214 Bộ thủ", short: "Bộ thủ", icon: Grid3x3 },
+  { id: "translate", label: "Dịch", icon: Languages },
 ];
 
-const INACTIVITY_MS = 30 * 60 * 1000;
+/** Lúc đăng xuất, chờ gửi số đếm lượt sử dụng tối đa chừng này. */
+const LOGOUT_FLUSH_MAX_MS = 1500;
 
-/** Ghi nhận đóng tab và treo máy 30 phút (giữ nguyên cách ghi của bản cũ). */
-function useSessionTracking() {
-  useEffect(() => {
-    const onUnload = () => {
-      trackUserAction("CloseTab", "Học sinh tắt tab hoặc đóng trình duyệt");
-      trackUserAction("Logout", "Học sinh đóng tab hoặc tắt trình duyệt");
-    };
-    window.addEventListener("beforeunload", onUnload);
-
-    let timer: ReturnType<typeof setTimeout>;
-    const reset = () => {
-      clearTimeout(timer);
-      timer = setTimeout(
-        () => trackUserAction("SessionTimeout", "Hệ thống tự động đăng xuất sau 30 phút không thao tác"),
-        INACTIVITY_MS,
-      );
-    };
-    const events = ["click", "mousemove", "keydown", "scroll"] as const;
-    events.forEach((evt) => document.addEventListener(evt, reset, { passive: true }));
-    reset();
-
-    return () => {
-      window.removeEventListener("beforeunload", onUnload);
-      events.forEach((evt) => document.removeEventListener(evt, reset));
-      clearTimeout(timer);
-    };
-  }, []);
+/** Tab ghi trên URL (?tab=...); không có hoặc không hợp lệ thì là Từ điển. */
+function tabFromUrl(): TabId {
+  const param = new URLSearchParams(window.location.search).get("tab");
+  return TAB_IDS.find((id) => id === param) ?? "dict";
 }
 
-
 export default function MainApp() {
-  const { user, signOut } = useSession();
+  const user = useUser();
   const [tab, setTab] = useState<TabId>("dict");
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -98,7 +75,6 @@ export default function MainApp() {
   }, []);
   const scrolled = scrollY > 120; // phần tiêu đề đã cuộn khuất, thanh tìm kiếm đang dính
   const showToTop = scrollY > 500;
-  useSessionTracking();
 
   // Vừa xoá bộ nhớ đệm và tải lại trang: báo cho học viên biết đã xong
   useEffect(() => {
@@ -142,8 +118,8 @@ export default function MainApp() {
   useEffect(() => {
     // Vào trang gốc không kèm query: mở lại trang lần trước (lib/last-page.ts)
     restoreLastPage(user.email);
-    const tabParam = new URLSearchParams(window.location.search).get("tab");
-    if (tabParam === "topic" || tabParam === "grammar" || tabParam === "speak" || tabParam === "radicals" || tabParam === "translate") setTab(tabParam);
+    const tabParam = tabFromUrl();
+    if (tabParam !== "dict") setTab(tabParam);
     if (tabParam === "radicals") {
       const r = parseInt(new URLSearchParams(window.location.search).get("r") ?? "", 10);
       if (r >= 1 && r <= 214) setRadicalOpenId(r);
@@ -151,6 +127,9 @@ export default function MainApp() {
     if (tabParam === "grammar") setGrammarId(new URLSearchParams(window.location.search).get("g")?.trim() || null);
     if (tabParam === "topic") setTopicId(new URLSearchParams(window.location.search).get("topic")?.trim() || null);
   }, []);
+
+  // Đếm tab hiện ra lúc mở trang. Đặt sau effect khôi phục URL ở trên vì đọc lại đúng URL đó
+  useEffect(() => countOpeningTab(user, tabFromUrl()), [user]);
 
   useEffect(() => {
     if (!words.data || urlRestored) return;
@@ -197,9 +176,8 @@ export default function MainApp() {
   }, [urlRestored, tab, topicId, grammarId, dictFilter, dictDir, dictPage, user.email]);
 
   function switchTab(next: TabId) {
-    // Bản gốc ghi nhận mọi lần bấm tab, kể cả bấm lại tab đang mở: giữ nguyên để số liệu luận văn nhất quán
-    trackUserAction("SwitchTab", TABS.find((t) => t.id === next)!.trackDetail);
-    if (next === tab) return;
+    if (next === tab) return; // bấm lại tab đang mở: không tính là một lần vào
+    countTab(user, next);
     stopSpeaking();
     if (next === "speak") {
       // Vào lại tab hội thoại thì bắt đầu từ bài đầu tiên, xoá kết quả tìm cũ
@@ -216,18 +194,17 @@ export default function MainApp() {
     setTopicId(id);
   }
 
-  function handleLogout() {
+  async function handleLogout() {
     setSigningOut(true);
-    trackUserAction("Logout", "Học sinh chủ động bấm nút đăng xuất");
-    // Chờ một chút để Firestore kịp ghi trước khi thoát phiên
-    setTimeout(() => {
-      signOut()
-        .then(() => toast("Bạn đã đăng xuất", { description: "Hẹn gặp lại ở buổi ôn tập tới!" }))
-        .catch(() => {
-          setSigningOut(false);
-          toast.error("Chưa đăng xuất được, vui lòng thử lại.");
-        });
-    }, 500);
+    // Gửi số đếm còn lại khi vẫn còn quyền ghi, nhưng không để học viên chờ lâu
+    await Promise.race([flushUsage(user), new Promise((resolve) => setTimeout(resolve, LOGOUT_FLUSH_MAX_MS))]);
+    try {
+      await signOut(firebaseAuth());
+      toast("Bạn đã đăng xuất", { description: "Hẹn gặp lại ở buổi ôn tập tới!" });
+    } catch {
+      setSigningOut(false);
+      toast.error("Chưa đăng xuất được, vui lòng thử lại.");
+    }
   }
 
   // Từ điển: gợi ý & tìm kiếm
@@ -251,7 +228,7 @@ export default function MainApp() {
       },
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [words.data, dictQuery, dictDir, tab]);
+  }, [words.data, dictQuery, dictDir, tab, user]);
 
   /** Tra từ ở tab khác (Chủ đề, Ngữ pháp, Luyện thi, Dịch…): chuyển sang tab Từ điển để xem kết quả. */
   function showDictTab() {
@@ -264,7 +241,6 @@ export default function MainApp() {
     // Từ tab khác mà ô trống thì không chuyển tab (tránh bấm Enter nhầm bị đá sang Từ điển)
     if (tab !== "dict" && !raw.trim()) return;
     showDictTab();
-    trackUserAction("SearchWord", "Tra từ khóa: " + raw.trim());
     if (!words.data) return;
     const results = raw.trim() ? searchWords(words.data, raw, dictDir) : null;
     setDictResults(results);
@@ -320,7 +296,6 @@ export default function MainApp() {
 
   function submitDiagSearch(raw: string) {
     if (!raw.trim() || !dialogues.data) return;
-    trackUserAction("Search", "Tra hội thoại: " + raw);
     const [first] = searchDialogues(dialogues.data, raw, 1);
     if (first === undefined) toast.info(`Chưa có hội thoại nào chứa “${raw.trim()}”.`);
     else jumpToDialogue(first);
@@ -329,14 +304,14 @@ export default function MainApp() {
     <div className="mx-auto w-full max-w-[1400px] rounded-lg bg-surface p-2 shadow-[0_5px_15px_rgba(0,0,0,0.1)] sm:w-[96%] sm:p-5">
       <header className="rounded-t-lg bg-brand px-4 pt-3 text-center text-white sm:px-5 sm:pt-4">
         <div className="mb-1 flex items-center justify-center gap-3 sm:justify-between">
-          <span className="rounded bg-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide sm:text-sm">國立臺南大學 NUTN</span>
+          <span className="shrink-0 whitespace-nowrap rounded bg-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide lg:text-sm">國立臺南大學 NUTN</span>
           {/* Màn hình nhỏ dùng menu hamburger nên chỉ hiện từ sm trở lên */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <FeedbackButton />
+          <div className="hidden min-w-0 items-center gap-2 sm:flex">
+            <PracticeButton />
             <FullscreenToggle />
             <ThemeToggle />
             <AccountMenu
-              email={user.email}
+              email={user.email ?? ""}
               signingOut={signingOut}
               onLogout={handleLogout}
               onOpenSettings={() => setSettingsOpen(true)}
@@ -413,7 +388,7 @@ export default function MainApp() {
           switchTab(id as TabId);
           window.scrollTo({ top: 0 });
         }}
-        email={user.email}
+        email={user.email ?? ""}
         signingOut={signingOut}
         onLogout={handleLogout}
         onOpenSettings={() => {

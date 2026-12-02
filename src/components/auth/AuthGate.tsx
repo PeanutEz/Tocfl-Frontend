@@ -1,26 +1,22 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
+import { TriangleAlert } from "lucide-react";
+import { toast } from "sonner";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
-import { clearProfile, fetchMe, loadProfile, logout, saveProfile, SESSION_LOST_EVENT, type SessionUser } from "@/lib/session";
-import { trackUserAction } from "@/lib/tracking";
+import { isBlocked, isSessionGone } from "@/lib/account-status";
+import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
+import { countLogin, endOtherSessions } from "@/lib/usage-stats";
 import LoginScreen from "./LoginScreen";
 
-/** Chu kỳ kiểm tra lại phiên khi tab đang mở: tài khoản bị xoá thì tự thoát trong khoảng này (cộng thời gian nhớ của Worker). */
-const RECHECK_MS = 30_000;
-
-const UserContext = createContext<{ user: SessionUser; signOut: () => Promise<void> } | null>(null);
+const UserContext = createContext<User | null>(null);
 
 /** Người dùng đang đăng nhập. Chỉ gọi bên trong <AuthGate>. */
-export function useUser(): SessionUser {
-  return useSession().user;
-}
-
-/** Người dùng kèm hàm đăng xuất. Chỉ gọi bên trong <AuthGate>. */
-export function useSession() {
-  const ctx = useContext(UserContext);
-  if (!ctx) throw new Error("useUser() / useSession() phải được dùng bên trong <AuthGate>.");
-  return ctx;
+export function useUser(): User {
+  const user = useContext(UserContext);
+  if (!user) throw new Error("useUser() phải được dùng bên trong <AuthGate>.");
+  return user;
 }
 
 const isEditable = (t: EventTarget | null) =>
@@ -52,12 +48,11 @@ function useCopyProtection() {
 /**
  * Bọc một trang cần đăng nhập: chưa đăng nhập thì hiện màn hình đăng nhập,
  * đã đăng nhập thì hiện nội dung và cho phép lấy user qua useUser().
- * Kèm luôn chống sao chép và ghi nhận sự kiện "Login" như bản gốc.
+ * Kèm luôn chống sao chép và đếm lượt đăng nhập (lib/usage-stats.ts).
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   // undefined = đang kiểm tra phiên đăng nhập
-  const [user, setUser] = useState<SessionUser | null | undefined>(undefined);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null | undefined>(isFirebaseConfigured ? undefined : null);
   // Giữ màn hình chờ ít nhất LOADING_MIN_MS để hiệu ứng chữ M chạy trọn, không bị chớp
   const [minDelayDone, setMinDelayDone] = useState(false);
   useCopyProtection();
@@ -67,74 +62,60 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(t);
   }, []);
 
-  /** Hỏi Worker phiên còn hiệu lực không. Lỗi mạng tạm thời thì giữ nguyên, không đá học viên ra. */
-  const check = useCallback(async () => {
-    const known = loadProfile();
-    const me = await fetchMe();
-    if (loadProfile()?.id !== known?.id) return; // đã đăng nhập / đăng xuất trong lúc chờ
-    if (me === "error") {
-      setUser((u) => (u === undefined ? known : u));
-    } else if (me === "lost") {
-      clearProfile();
-      if (known) setNotice("Phiên đăng nhập đã kết thúc. Tài khoản có thể đã bị xoá hoặc đổi mật khẩu; hãy đăng nhập lại.");
-      setUser(null);
-    } else {
-      saveProfile(me);
-      setUser((u) => (u && u.id === me.id && u.email === me.email && u.name === me.name ? u : me));
-    }
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    return onAuthStateChanged(firebaseAuth(), (u) => {
+      setUser(u);
+      endOtherSessions(u?.uid ?? null);
+    });
   }, []);
 
+  // Bị khoá / xoá từ app quản trị thì tự thoát: kiểm tra lúc mở, rồi mỗi lần quay lại tab
   useEffect(() => {
-    void check();
-  }, [check]);
-
-  // Kiểm tra định kỳ khi đang xem, khi quay lại tab, và ngay khi một API báo mất phiên
-  const signedIn = !!user;
-  useEffect(() => {
-    if (!signedIn) return;
-    const run = () => {
-      if (document.visibilityState === "visible") void check();
+    if (!user) return;
+    let active = true;
+    let last = 0;
+    const kick = () => {
+      if (!active) return;
+      active = false;
+      void signOut(firebaseAuth());
+      toast.error("Bạn đã bị đăng xuất", { description: "Tài khoản đã bị khoá, xoá hoặc đổi mật khẩu." });
     };
-    const iv = window.setInterval(run, RECHECK_MS);
-    document.addEventListener("visibilitychange", run);
-    window.addEventListener(SESSION_LOST_EVENT, run);
+    const recheck = async () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < 60_000) return;
+      last = Date.now();
+      if (await isSessionGone(user)) kick();
+    };
+    const firstCheck = recheck();
+    void isBlocked(user).then(async (blocked) => {
+      if (blocked) return kick();
+      await firstCheck;
+      if (active) countLogin(user); // vừa bị thoát ở trên thì không tính lượt đăng nhập
+    });
+    document.addEventListener("visibilitychange", recheck);
     return () => {
-      window.clearInterval(iv);
-      document.removeEventListener("visibilitychange", run);
-      window.removeEventListener(SESSION_LOST_EVENT, run);
+      active = false;
+      document.removeEventListener("visibilitychange", recheck);
     };
-  }, [signedIn, check]);
+  }, [user]);
 
-  // Cookie dùng chung mọi tab: tab khác đăng xuất hoặc đổi tài khoản thì tab này theo
-  useEffect(() => {
-    const onStorage = () => {
-      const profile = loadProfile();
-      setUser((u) => (u === undefined || (u?.id ?? null) === (profile?.id ?? null) ? u : profile));
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
-
-  const userId = user?.id;
-  useEffect(() => {
-    if (userId) trackUserAction("Login", "Học sinh vừa truy cập vào hệ thống");
-  }, [userId]);
-
-  const onLoggedIn = useCallback((u: SessionUser) => {
-    saveProfile(u);
-    setNotice(null);
-    setUser(u);
-  }, []);
-
-  const signOut = useCallback(async () => {
-    await logout();
-    clearProfile();
-    setUser(null);
-  }, []);
+  if (!isFirebaseConfigured) {
+    return (
+      <div className="mx-auto mt-24 max-w-xl rounded-lg bg-surface p-8 text-base shadow">
+        <div className="mb-3 flex items-center gap-2 text-lg font-semibold text-danger">
+          <TriangleAlert size={22} /> Thiếu cấu hình Firebase
+        </div>
+        <p>
+          Tạo file <code className="rounded bg-page px-1">.env.local</code> với các biến{" "}
+          <code className="rounded bg-page px-1">NEXT_PUBLIC_FIREBASE_*</code> rồi khởi động lại server.
+        </p>
+      </div>
+    );
+  }
 
   if (user === undefined || !minDelayDone) return <LoadingScreen />;
 
-  if (!user) return <LoginScreen notice={notice} onLoggedIn={onLoggedIn} />;
+  if (!user) return <LoginScreen />;
 
-  return <UserContext.Provider value={{ user, signOut }}>{children}</UserContext.Provider>;
+  return <UserContext.Provider value={user}>{children}</UserContext.Provider>;
 }
