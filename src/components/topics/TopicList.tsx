@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Topic } from "@/types";
 import { topicIcon } from "./topic-icons";
@@ -76,7 +75,7 @@ function FeaturedCard({ topic, count, onOpen }: { topic: Topic; count: number; o
     <button
       type="button"
       onClick={() => onOpen(topic)}
-      className="flex w-full cursor-pointer items-center gap-3.5 rounded-lg bg-soft p-3.5 text-left transition hover:bg-soft-strong active:scale-[0.99] sm:gap-4 sm:p-4"
+      className="lift-card relative flex w-full cursor-pointer items-center gap-3.5 rounded-lg border border-transparent bg-soft p-3.5 hover:border-brand/40 text-left [--lift:1.01] sm:gap-4 sm:p-4"
     >
       <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-brand text-white sm:h-16 sm:w-16">
         <Icon size={30} strokeWidth={1.8} />
@@ -96,7 +95,7 @@ function TopicCard({ topic, count, onOpen }: { topic: Topic; count: number; onOp
     <button
       type="button"
       onClick={() => onOpen(topic)}
-      className="flex h-full w-full cursor-pointer items-center gap-2.5 rounded-lg bg-soft p-3 text-left transition hover:bg-soft-strong active:scale-[0.98] sm:gap-3"
+      className="lift-card relative flex h-full w-full cursor-pointer items-center gap-2.5 rounded-lg border border-transparent bg-soft p-3 hover:border-brand/40 text-left sm:gap-3"
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
         <Icon size={20} />

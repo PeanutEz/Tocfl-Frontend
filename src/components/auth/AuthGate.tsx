@@ -1,11 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { TriangleAlert } from "lucide-react";
+import { toast } from "sonner";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
+import { isBlocked, isSessionGone } from "@/lib/account-status";
 import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
-import { trackUserAction } from "@/lib/tracking";
+import { countLogin, endOtherSessions } from "@/lib/usage-stats";
 import LoginScreen from "./LoginScreen";
 
 const UserContext = createContext<User | null>(null);
@@ -46,7 +48,7 @@ function useCopyProtection() {
 /**
  * Bọc một trang cần đăng nhập: chưa đăng nhập thì hiện màn hình đăng nhập,
  * đã đăng nhập thì hiện nội dung và cho phép lấy user qua useUser().
- * Kèm luôn chống sao chép và ghi nhận sự kiện "Login" như bản gốc.
+ * Kèm luôn chống sao chép và đếm lượt đăng nhập (lib/usage-stats.ts).
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   // undefined = đang kiểm tra phiên đăng nhập
@@ -64,9 +66,38 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     if (!isFirebaseConfigured) return;
     return onAuthStateChanged(firebaseAuth(), (u) => {
       setUser(u);
-      if (u) trackUserAction("Login", "Học sinh vừa truy cập vào hệ thống");
+      endOtherSessions(u?.uid ?? null);
     });
   }, []);
+
+  // Bị khoá / xoá từ app quản trị thì tự thoát: kiểm tra lúc mở, rồi mỗi lần quay lại tab
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    let last = 0;
+    const kick = () => {
+      if (!active) return;
+      active = false;
+      void signOut(firebaseAuth());
+      toast.error("Bạn đã bị đăng xuất", { description: "Tài khoản đã bị khoá, xoá hoặc đổi mật khẩu." });
+    };
+    const recheck = async () => {
+      if (document.visibilityState !== "visible" || Date.now() - last < 60_000) return;
+      last = Date.now();
+      if (await isSessionGone(user)) kick();
+    };
+    const firstCheck = recheck();
+    void isBlocked(user).then(async (blocked) => {
+      if (blocked) return kick();
+      await firstCheck;
+      if (active) countLogin(user); // vừa bị thoát ở trên thì không tính lượt đăng nhập
+    });
+    document.addEventListener("visibilitychange", recheck);
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", recheck);
+    };
+  }, [user]);
 
   if (!isFirebaseConfigured) {
     return (

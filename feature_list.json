@@ -134,6 +134,17 @@
     "passes": false
   },
   {
+    "category": "usage",
+    "description": "Đếm lượt đăng nhập và lượt vào từng tab, gộp vào một document UsageStats_TOCFL/{email}; không còn ghi nhật ký từng thao tác (cần Publish Tocfl_Admin/firestore.rules trước)",
+    "steps": [
+      "Đăng nhập, chuyển qua vài tab, chờ 30 giây: document của mình có logins và tabs tăng đúng",
+      "Tải lại trang, bấm lại tab đang mở: số không tăng",
+      "Chuyển tab rồi đăng xuất ngay: số vẫn được gửi, đăng xuất không bị treo",
+      "Rules chưa cho phép hoặc mất mạng: học viên không thấy lỗi, lần sau gửi tiếp"
+    ],
+    "passes": false
+  },
+  {
     "category": "security",
     "description": "Chống sao chép (chuột phải, bôi đen, Ctrl+C/S/U) trừ ô nhập liệu",
     "steps": [

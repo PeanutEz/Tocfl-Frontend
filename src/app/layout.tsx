@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ThemedToaster } from "@/components/ui/ThemeSwitch";
+import SideDecor from "@/components/ui/SideDecor";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen px-1.5 py-2 antialiased sm:px-5 sm:py-5">
         {children}
+        <SideDecor variant="dictionary" />
         <ThemedToaster />
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { STUDY_QUOTES, type Quote } from "@/lib/quotes";
+import SideDecor from "@/components/ui/SideDecor";
 
 /** Thời gian tối thiểu hiện màn hình chờ (khớp một vòng hiệu ứng trong globals.css). */
 export const LOADING_MIN_MS = 1750;
@@ -29,7 +30,8 @@ export default function LoadingScreen({ label = "Đang chuẩn bị bài học�
     >
       <span className="sr-only">{label}</span>
 
-      <div className="flex max-w-lg flex-col items-center text-center">
+      <SideDecor variant="dictionary" overlay />
+      <div className="relative flex max-w-lg flex-col items-center text-center">
         <svg viewBox="17 17 30 30" className="mb-6 h-20 w-20 sm:h-24 sm:w-24" aria-hidden>
           <defs>
             <clipPath id="loading-m-clip">

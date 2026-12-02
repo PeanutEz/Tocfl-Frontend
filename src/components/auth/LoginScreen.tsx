@@ -3,11 +3,23 @@
 import { useRef, useState, type FormEvent } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { FirebaseError } from "firebase/app";
-import { Eye, EyeOff, GraduationCap, Loader2, Lock, LogIn, Mail } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
 import { firebaseAuth } from "@/lib/firebase";
 import { TURNSTILE_SITE_KEY, verifyTurnstileToken } from "@/lib/turnstile";
 import TurnstileWidget, { type TurnstileHandle } from "./TurnstileWidget";
+
+/** Chữ riêng của từng app (Từ điển / Practice dùng chung bố cục màn đăng nhập). */
+const BRAND = {
+  name: "Maomi Cidian",
+  fullName: "Maomi Chinese Dictionary",
+  /** Chữ Hán cỡ lớn chìm trên khối đỏ */
+  glyph: "字",
+  motto: "學而時習之",
+  mottoVi: "Học rồi thường xuyên ôn lại.",
+  intro: "Đăng nhập để lưu lại quá trình ôn luyện TOCFL của bạn.",
+  welcome: "Chúc bạn ôn tập hiệu quả!",
+};
 
 function describeError(error: unknown): string {
   const code = error instanceof FirebaseError ? error.code : "";
@@ -56,7 +68,7 @@ export default function LoginScreen() {
         }
       }
       await signInWithEmailAndPassword(firebaseAuth(), email.trim(), password);
-      toast.success("Đăng nhập thành công", { description: "Chúc bạn ôn tập hiệu quả!" });
+      toast.success("Đăng nhập thành công", { description: BRAND.welcome });
     } catch (err) {
       const message = describeError(err);
       setError(message);
@@ -69,67 +81,96 @@ export default function LoginScreen() {
   }
 
   const inputWrap =
-    "flex items-center gap-3 rounded-md border border-line-strong bg-surface px-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/20";
+    "flex items-center gap-3 rounded-md border border-line-strong bg-surface px-3 transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20";
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center">
-      <div className="slide-down rounded-lg bg-surface px-6 py-9 text-center shadow-[0_5px_15px_rgba(0,0,0,0.1)] sm:px-8 sm:py-10">
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-lg bg-accent/10 text-accent">
-          <GraduationCap size={30} />
-        </div>
-        <h1 className="text-2xl font-bold text-accent">Maomi Cidian</h1>
-        <p className="mb-1 text-base font-medium text-ink">Maomi Chinese Dictionary</p>
-        <p className="mb-7 text-base text-muted">Đăng nhập để lưu lại quá trình ôn luyện TOCFL của bạn.</p>
-
-        <form onSubmit={handleSubmit} className="space-y-3 text-left text-base" noValidate>
-          <label className={inputWrap}>
-            <Mail size={18} className="text-muted" />
-            <input
-              type="email"
-              autoComplete="username"
-              placeholder="Email học viên"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-transparent py-2.5 outline-none"
-            />
-          </label>
-          <label className={inputWrap}>
-            <Lock size={18} className="text-muted" />
-            <input
-              type={showPassword ? "text" : "password"}
-              autoComplete="current-password"
-              placeholder="Mật khẩu"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-transparent py-2.5 outline-none [&::-ms-reveal]:hidden"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword((v) => !v)}
-              aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-              aria-pressed={showPassword}
-              title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-              className="-mr-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-page hover:text-ink"
-            >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </label>
-
-          {needCaptcha && <TurnstileWidget ref={turnstileRef} onToken={setCaptchaToken} />}
-
-          {error && <p className="text-sm text-danger">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-accent py-2.5 font-bold text-white transition hover:brightness-95 disabled:cursor-wait disabled:opacity-70"
+    <div className="mx-auto flex min-h-[calc(100dvh-1rem)] w-full max-w-4xl items-center justify-center sm:min-h-[calc(100dvh-2.5rem)]">
+      <div className="slide-down grid w-full overflow-hidden rounded-xl bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.15)] md:grid-cols-[1.05fr_1fr]">
+        {/* Khối thương hiệu: màn hình nhỏ là dải đỏ phía trên, từ md là nửa trái */}
+        <aside className="relative overflow-hidden bg-brand px-6 py-6 text-white sm:px-8 md:flex md:min-h-[540px] md:flex-col md:justify-between md:p-10">
+          <span
+            aria-hidden
+            lang="zh-Hant"
+            className="pointer-events-none absolute -right-4 -bottom-8 select-none font-kai text-[150px] leading-none text-white/12 md:-right-12 md:-bottom-20 md:text-[400px]"
           >
-            {submitting ? <Loader2 size={18} className="animate-spin" /> : <LogIn size={18} />}
-            {submitting ? "Đang đăng nhập…" : "Đăng nhập"}
-          </button>
-        </form>
+            {BRAND.glyph}
+          </span>
+          <p className="relative text-xs font-semibold text-white/80 sm:text-sm">國立臺南大學 NUTN</p>
+          <div className="relative mt-5 md:mt-0">
+            <h1 className="text-2xl font-bold text-balance sm:text-3xl md:text-4xl">{BRAND.name}</h1>
+            <p className="mt-1 text-[15px] text-white/85">{BRAND.fullName}</p>
+            <div className="mt-8 hidden md:block">
+              <p lang="zh-Hant" className="font-kai text-3xl">
+                {BRAND.motto}
+              </p>
+              <p className="mt-1.5 text-sm text-white/75">{BRAND.mottoVi}</p>
+            </div>
+          </div>
+        </aside>
+
+        <section className="flex flex-col justify-center px-6 py-8 sm:px-10 md:py-10" aria-labelledby="login-title">
+          <h2 id="login-title" className="text-xl font-bold text-ink sm:text-2xl">
+            Đăng nhập
+          </h2>
+          <p className="mt-1 mb-6 text-[15px] text-pretty text-muted">{BRAND.intro}</p>
+
+          <form onSubmit={handleSubmit} className="space-y-3 text-left text-base" noValidate>
+            <label className={inputWrap}>
+              <Mail size={18} className="text-muted" />
+              <input
+                type="email"
+                autoComplete="username"
+                placeholder="Email học viên"
+                aria-label="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full bg-transparent py-2.5 outline-none"
+              />
+            </label>
+            <label className={inputWrap}>
+              <Lock size={18} className="text-muted" />
+              <input
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder="Mật khẩu"
+                aria-label="Mật khẩu"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full bg-transparent py-2.5 outline-none [&::-ms-reveal]:hidden"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                aria-pressed={showPassword}
+                title={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                className="-mr-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-page hover:text-ink"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </label>
+
+            {needCaptcha && <TurnstileWidget ref={turnstileRef} onToken={setCaptchaToken} />}
+
+            {error && (
+              <p role="alert" className="text-sm text-danger">
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-brand py-2.5 font-bold text-white transition hover:bg-brand-dark active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+            >
+              {submitting ? <Loader2 size={18} className="animate-spin" /> : <LogIn size={18} />}
+              {submitting ? "Đang đăng nhập…" : "Đăng nhập"}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-xs text-muted md:text-left">國立臺南大學 · National University of Tainan</p>
+        </section>
       </div>
-      <p className="mt-5 text-center text-sm text-muted">國立臺南大學 · National University of Tainan</p>
     </div>
   );
 }

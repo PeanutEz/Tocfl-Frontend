@@ -2,7 +2,7 @@
 import { spawn, spawnSync } from "node:child_process";
 
 const procs = [
-  { name: "next", color: 36, cmd: "npx next dev" },
+  { name: "next", color: 36, cmd: "npx next dev --hostname localhost" },
   { name: "worker", color: 35, cmd: "npm run dev:worker --silent" },
 ];
 

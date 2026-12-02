@@ -1,6 +1,5 @@
 import { getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
-import { getFirestore, type Firestore } from "firebase/firestore";
 
 // Giá trị lấy từ .env.local (danh sách biến xem AGENTS.md). Next.js chỉ nhúng biến NEXT_PUBLIC_* khi được
 // gọi đúng tên đầy đủ, nên không thể đọc động qua process.env[key].
@@ -30,8 +29,4 @@ function getApp(): FirebaseApp {
 
 export function firebaseAuth(): Auth {
   return getAuth(getApp());
-}
-
-export function firestore(): Firestore {
-  return getFirestore(getApp());
 }

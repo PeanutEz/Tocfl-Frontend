@@ -32,9 +32,9 @@ Web học tiếng Hoa và luyện thi **TOCFL** cho sinh viên Việt Nam tại 
 
 Đã chuyển sang trang Practice (cùng địa chỉ ở trên).
 
-### Theo dõi học tập (phục vụ luận văn)
+### Đếm lượt sử dụng
 
-Học viên đăng nhập bằng Firebase Authentication. Các thao tác chính (đăng nhập, tra từ, chuyển tab, nộp bài, rời trang, không hoạt động 30 phút) được ghi vào Firestore, collection `StudentActivity_TOCFL`.
+Học viên đăng nhập bằng Firebase Authentication. Site chỉ đếm số lần đăng nhập và số lần vào từng tab, gộp vào một document mỗi học viên trong Firestore: `UsageStats_TOCFL/{email}` (khoảng 1–3 lượt ghi mỗi phiên). Không lưu từ khoá hay thời gian. Nhật ký từng thao tác trước đây (`StudentActivity_TOCFL`) không còn ghi nữa, dữ liệu cũ vẫn giữ trên Firestore.
 
 ## Công nghệ
 
@@ -83,7 +83,7 @@ src/
   app/          route (layout, trang chủ), theme màu
   components/   ui/ (dùng chung), layout/, auth/, dictionary/, dialogue/, topics/, grammar/, radicals/, translate/
   hooks/        custom hook
-  lib/          Firebase, tracking, phát âm, tải dữ liệu, tìm kiếm
+  lib/          Firebase, đếm lượt sử dụng, phát âm, tải dữ liệu, tìm kiếm
   types/        kiểu dữ liệu
 public/
   data/         từ vựng, hội thoại, chủ đề, ngữ pháp, bộ thủ (JSON)
@@ -100,6 +100,7 @@ Site được deploy lên **Cloudflare Workers** ở https://tocfl.honghbvn.work
 - Deploy command: `npx wrangler deploy` (dùng [`wrangler.jsonc`](wrangler.jsonc), phục vụ thư mục `out/`)
 - Biến `NEXT_PUBLIC_FIREBASE_*` khai báo ở **Settings → Build → Variables and secrets** của Worker.
 - Domain của site phải có trong Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì đăng nhập sẽ lỗi.
+- Firestore Rules (`firestore.rules` ở repo `Tocfl_Admin`) không tự deploy: dán vào Firebase Console → Firestore Database → Rules → Publish **trước khi** deploy site, nếu không số đếm lượt sử dụng bị từ chối.
 
 ## Phiên bản cũ
 
