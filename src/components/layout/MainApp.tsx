@@ -9,6 +9,7 @@ import { firebaseAuth } from "@/lib/firebase";
 import { requestSessionCheck } from "@/lib/account-status";
 import { countOpeningTab, countTab, flushUsage, TAB_IDS, type TabId } from "@/lib/usage-stats";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
+import { clearMyProfile, useMyProfile } from "@/lib/my-profile";
 import { consumeCacheClearedFlag, loadDialogues, loadDictionary, loadGrammar, loadRadicals, loadTopics } from "@/lib/data";
 import { levelOf, searchDialogues } from "@/lib/dialogues";
 import { useAsync } from "@/hooks/use-async";
@@ -32,6 +33,7 @@ import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueT
 import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import PracticeButton from "@/components/ui/PracticeButton";
+import InstallAppButton from "@/components/ui/InstallAppButton";
 import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
 const TABS: { id: TabId; label: string; short?: string; icon: LucideIcon }[] = [
@@ -54,6 +56,9 @@ function tabFromUrl(): TabId {
 
 export default function MainApp() {
   const user = useUser();
+  const me = useMyProfile(user);
+  // Tên hiện trên menu tài khoản: họ tên trong hồ sơ, chưa có thì email
+  const displayName = me.profile?.name || user.email || "";
   const [tab, setTab] = useState<TabId>("dict");
   const [signingOut, setSigningOut] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -202,6 +207,7 @@ export default function MainApp() {
     await Promise.race([flushUsage(user), new Promise((resolve) => setTimeout(resolve, LOGOUT_FLUSH_MAX_MS))]);
     try {
       await signOut(firebaseAuth());
+      clearMyProfile();
       toast("Bạn đã đăng xuất", { description: "Hẹn gặp lại ở buổi ôn tập tới!" });
     } catch {
       setSigningOut(false);
@@ -310,9 +316,11 @@ export default function MainApp() {
           {/* Màn hình nhỏ dùng menu hamburger nên chỉ hiện từ sm trở lên */}
           <div className="hidden min-w-0 items-center gap-2 sm:flex">
             <PracticeButton />
+            <InstallAppButton variant="header" />
             <FullscreenToggle />
             <ThemeToggle />
             <AccountMenu
+              name={displayName}
               email={user.email ?? ""}
               signingOut={signingOut}
               onLogout={handleLogout}
@@ -390,6 +398,7 @@ export default function MainApp() {
           switchTab(id as TabId);
           window.scrollTo({ top: 0 });
         }}
+        name={displayName}
         email={user.email ?? ""}
         signingOut={signingOut}
         onLogout={handleLogout}
@@ -399,7 +408,7 @@ export default function MainApp() {
         }}
       />
 
-      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} email={user.email ?? ""} me={me} />
 
       <main className="mt-4 sm:mt-5">
         <div hidden={tab !== "dict"} className="tab-enter">
@@ -436,7 +445,7 @@ export default function MainApp() {
         </div>
       </main>
 
-      <Footer />
+      <Footer onSelectTab={switchTab} />
 
       <FeedbackPanda />
 

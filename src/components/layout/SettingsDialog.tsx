@@ -1,17 +1,32 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { DatabaseZap, Loader2, X } from "lucide-react";
+import { Cake, CalendarPlus, DatabaseZap, Loader2, Mail, ShieldCheck, UserRound, X, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
 import { clearAppCache } from "@/lib/data";
+import { formatBirthday, ROLE_LABELS, type useMyProfile } from "@/lib/my-profile";
 
 type Props = {
   open: boolean;
   onClose: () => void;
+  email: string;
+  me: ReturnType<typeof useMyProfile>;
 };
 
+function InfoRow({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 px-3 py-2.5">
+      <Icon size={17} className="shrink-0 text-muted" aria-hidden />
+      <dt className="w-24 shrink-0 text-[15px] text-subtle">{label}</dt>
+      <dd className="min-w-0 text-[15px] font-semibold text-ink [overflow-wrap:anywhere]">{children}</dd>
+    </div>
+  );
+}
+
+const dateFmt = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short" });
+
 /** Hộp thoại Cài đặt mở từ menu tài khoản. */
-export default function SettingsDialog({ open, onClose }: Props) {
+export default function SettingsDialog({ open, onClose, email, me }: Props) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -49,7 +64,7 @@ export default function SettingsDialog({ open, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="slide-down relative mt-10 w-full max-w-md overflow-hidden rounded-lg bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.25)] sm:mt-0"
+        className="slide-down relative mt-10 max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-lg bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.25)] sm:mt-0"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
           <h2 id={titleId} className="text-lg font-bold text-ink">
@@ -65,6 +80,49 @@ export default function SettingsDialog({ open, onClose }: Props) {
             <X size={20} />
           </button>
         </div>
+
+        <section className="border-b border-line p-4 sm:p-5" aria-labelledby={`${titleId}-me`}>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
+              <UserRound size={20} />
+            </span>
+            <h3 id={`${titleId}-me`} className="text-base font-bold text-ink">
+              Thông tin cá nhân
+            </h3>
+          </div>
+          {me.loading ? (
+            <div className="flex flex-col gap-2" aria-busy="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <div key={i} className="h-9 animate-pulse rounded-md bg-soft-strong" />
+              ))}
+            </div>
+          ) : (
+            <>
+              <dl className="divide-y divide-line rounded-md border border-line">
+                <InfoRow icon={UserRound} label="Họ tên">
+                  {me.profile?.name || <span className="font-normal text-muted">Chưa cập nhật</span>}
+                </InfoRow>
+                <InfoRow icon={Mail} label="Email">
+                  {email}
+                </InfoRow>
+                <InfoRow icon={Cake} label="Ngày sinh">
+                  {formatBirthday(me.profile?.birthday ?? null)}
+                </InfoRow>
+                <InfoRow icon={ShieldCheck} label="Vai trò">
+                  {ROLE_LABELS[me.profile?.role ?? "student"]}
+                </InfoRow>
+                <InfoRow icon={CalendarPlus} label="Ngày tạo">
+                  {me.profile?.createdAt ? dateFmt.format(new Date(me.profile.createdAt)) : "—"}
+                </InfoRow>
+              </dl>
+              <p className="mt-2 text-[14px] text-muted">
+                {me.error && !me.profile
+                  ? "Chưa tải được thông tin, vui lòng thử lại sau."
+                  : "Thông tin sai thì báo giáo viên để sửa."}
+              </p>
+            </>
+          )}
+        </section>
 
         <section className="p-4 sm:p-5" aria-labelledby={`${titleId}-cache`}>
           <div className="flex gap-3">
