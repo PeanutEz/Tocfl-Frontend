@@ -16,7 +16,7 @@ export const SPEEDS = [
   { rate: 1.5, label: "Nhanh" },
 ];
 
-export function isSpeechSupported(): boolean {
+function isSpeechSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 

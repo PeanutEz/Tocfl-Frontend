@@ -20,7 +20,7 @@ export type Radical = { index: number; char: string; strokes: number; variant?: 
 let radicals: Radical[] | null = null;
 let codePoints: number[] = [];
 
-export function allRadicals(): Radical[] {
+function allRadicals(): Radical[] {
   if (radicals) return radicals;
   radicals = Array.from({ length: 214 }, (_, i) => {
     const char = String.fromCodePoint(0x2f00 + i).normalize("NFKC");
@@ -33,7 +33,7 @@ export function allRadicals(): Radical[] {
 }
 
 /** Bộ thủ của một chữ Hán, hoặc null nếu chữ nằm ngoài khối CJK cơ bản. */
-export function radicalOf(char: string): Radical | null {
+function radicalOf(char: string): Radical | null {
   const list = allRadicals();
   const cp = char.codePointAt(0) ?? 0;
   if (cp < 0x4e00 || cp > 0x9fa5) return null;

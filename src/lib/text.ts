@@ -147,7 +147,7 @@ function scoreWord(
  * Tìm theo chữ Hán, pinyin (có/không dấu), âm Hán Việt hoặc nghĩa tiếng Việt (có/không dấu).
  * Có `direction` thì chỉ tìm một chiều: "zh-vi" = chữ Hán + pinyin, "vi-zh" = nghĩa + âm Hán Việt.
  */
-export function matchWords(all: Word[], input: string, limit?: number, direction?: SearchDirection): WordMatch[] {
+function matchWords(all: Word[], input: string, limit?: number, direction?: SearchDirection): WordMatch[] {
   const raw = lowerVi(input);
   if (!raw) return [];
   const viQuery = direction === "zh-vi" ? "" : normalizeVi(raw);

@@ -53,9 +53,10 @@ Yêu cầu Node.js 22 trở lên.
 
 ```bash
 npm install
-# tạo .env.local với các biến ở mục "Biến môi trường" bên dưới
 npm run dev   # http://localhost:3000
 ```
+
+Tạo file `.env.local` với cấu hình cần thiết (liên hệ người quản lý dự án). Không commit file này.
 
 | Lệnh | Việc làm |
 |---|---|
@@ -64,17 +65,6 @@ npm run dev   # http://localhost:3000
 | `npm run typecheck` | Kiểm tra kiểu TypeScript |
 | `npm run build` | Build site tĩnh ra thư mục `out/` |
 | `npm run generate-audio` | Tạo MP3 cho toàn bộ từ, từ ghép, ví dụ và thành ngữ trong dữ liệu từ điển |
-
-### Biến môi trường
-
-Tạo file `.env.local` ở thư mục gốc. Lấy giá trị ở Firebase Console → Project settings → Your apps → Web app.
-
-| Biến | Bắt buộc |
-|---|---|
-| `NEXT_PUBLIC_FIREBASE_API_KEY`, `_AUTH_DOMAIN`, `_PROJECT_ID`, `_STORAGE_BUCKET`, `_MESSAGING_SENDER_ID`, `_APP_ID`, `_MEASUREMENT_ID` | Có |
-| `NEXT_PUBLIC_BASE_PATH` | Không. Chỉ đặt khi site chạy dưới đường dẫn con (vd `/Tocfl`) |
-
-Các biến `NEXT_PUBLIC_*` được nhúng vào mã chạy trên trình duyệt. Đó là cách Firebase web hoạt động; dữ liệu được bảo vệ bằng Firestore Security Rules và giới hạn API key theo domain. Không commit `.env.local`.
 
 ## Cấu trúc thư mục
 
@@ -98,7 +88,7 @@ Site được deploy lên **Cloudflare Workers** ở https://tocfl.honghbvn.work
 
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy` (dùng [`wrangler.jsonc`](wrangler.jsonc), phục vụ thư mục `out/`)
-- Biến `NEXT_PUBLIC_FIREBASE_*` khai báo ở **Settings → Build → Variables and secrets** của Worker.
+- Cấu hình build khai báo ở **Settings → Build → Variables and secrets** của Worker (liên hệ người quản lý dự án).
 - Domain của site phải có trong Firebase Console → Authentication → Settings → **Authorized domains**, nếu không thì đăng nhập sẽ lỗi.
 - Firestore Rules (`firestore.rules` ở repo `Tocfl_Admin`) không tự deploy: dán vào Firebase Console → Firestore Database → Rules → Publish **trước khi** deploy site, nếu không số đếm lượt sử dụng bị từ chối.
 
