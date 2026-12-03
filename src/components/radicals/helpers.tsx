@@ -2,7 +2,7 @@ import { asset } from "@/lib/data";
 import SmartImage from "@/components/ui/SmartImage";
 
 /** Đường dẫn hình minh họa bộ thủ (public/images/radicals/001.svg … 214.svg). */
-export function radicalImagePath(id: number): string {
+function radicalImagePath(id: number): string {
   return asset(`images/radicals/${String(id).padStart(3, "0")}.svg`);
 }
 

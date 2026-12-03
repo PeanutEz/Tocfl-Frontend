@@ -105,7 +105,7 @@ public/
 
 - **Đếm lượt sử dụng:** cấu trúc `UsageStats_TOCFL/{email viết thường}` = `{ email, logins, tabs: { dict, topic, grammar, speak, radicals, translate } }` dùng chung với `Tocfl_Admin`, không đổi tên hay thêm trường (thời gian, từ khoá…) nếu chưa sửa cả bên đó và `Tocfl_Admin/firestore.rules`. Chỉ ghi qua `countLogin()` / `countTab()` / `flushUsage()`: số đếm cộng dồn trong localStorage theo uid, gửi gộp bằng `increment()` khoảng 30 giây sau khi mở trang, sau đó tối đa 10 phút một lần, và lúc đăng xuất; không ghi lúc đóng tab. Tải lại trang không đếm thêm; bấm lại tab đang mở không đếm. Không ghi thêm vào `StudentActivity_TOCFL`.
 - **Firestore Rules:** file nằm ở repo Admin (`Tocfl_Admin/firestore.rules`), sửa xong phải dán tay vào Firebase Console → Firestore Database → Rules → Publish **trước khi** deploy site, nếu không số đếm bị từ chối (`permission-denied`; học viên không thấy lỗi, số chưa gửi nằm lại trong trình duyệt).
-- **Bí mật:** cấu hình Firebase đọc từ `.env.local` (danh sách biến ở README, mục "Biến môi trường"). Không hardcode key trong code, không commit `.env*`. Biến `NEXT_PUBLIC_*` vẫn bị nhúng vào bundle trình duyệt, đó là bình thường với Firebase web config. Bảo mật thật nằm ở Firestore Security Rules và giới hạn API key theo domain.
+- **Bí mật:** cấu hình Firebase đọc từ `.env.local` (hỏi người quản lý dự án). Không hardcode key trong code, không commit `.env*`. Biến public phía client vẫn bị nhúng vào bundle trình duyệt, đó là bình thường với Firebase web config. Bảo mật thật nằm ở Firestore Security Rules và giới hạn API key theo domain.
 - Không bao giờ dùng Firebase Admin SDK hay service account trong repo này, vì site chạy hoàn toàn phía client.
 - Static export không hỗ trợ API route, middleware, `next/image` optimization hay SSR động. Đừng thêm chúng.
 - Giữ nguyên tính năng chống sao chép (chuột phải, bôi đen, Ctrl+C/S/U) trong `AuthGate.tsx`. Tính năng này đã chừa ô nhập liệu ra.
@@ -143,21 +143,21 @@ Giao diện phải trông như sản phẩm do người làm, phong cách doanh 
 
 ## Deploy
 
-`npm run build` sinh thư mục `out/`. Site được deploy bằng **Cloudflare Workers** tại https://tocfl.honghbvn.workers.dev/. GitHub Actions chỉ kiểm tra (CI), không deploy. Nếu sau này deploy dưới đường dẫn con (vd `https://<user>.github.io/Tocfl/`), đặt `NEXT_PUBLIC_BASE_PATH=/Tocfl` lúc build.
+`npm run build` sinh thư mục `out/`. Site được deploy bằng **Cloudflare Workers** tại https://tocfl.honghbvn.workers.dev/. GitHub Actions chỉ kiểm tra (CI), không deploy. Nếu sau này deploy dưới đường dẫn con (vd `https://<user>.github.io/Tocfl/`), đặt biến base path (xem `next.config.ts`) lúc build.
 
 ### Cloudflare Workers
 
-`wrangler.jsonc` cấu hình Worker phục vụ file tĩnh từ `./out`; riêng `/api/translate` chạy `worker/index.ts` (xác thực Firebase ID token rồi gọi Azure Translator). Key Azure **không** được có tiền tố `NEXT_PUBLIC_`. Thiếu file này thì `wrangler deploy` sẽ tự cấu hình Next.js theo kiểu có server (OpenNext) và báo lỗi.
+`wrangler.jsonc` cấu hình Worker phục vụ file tĩnh từ `./out`; riêng `/api/translate` chạy `worker/index.ts` (xác thực Firebase ID token rồi gọi Azure Translator). Key Azure **không** được là biến public phía client. Thiếu file này thì `wrangler deploy` sẽ tự cấu hình Next.js theo kiểu có server (OpenNext) và báo lỗi.
 
 - **Build command:** `npm run build`. **Deploy command:** `npx wrangler deploy`.
 - Trường `name` trong `wrangler.jsonc` phải trùng tên Worker trên Dashboard.
 - **Giới hạn file của Cloudflare (gói miễn phí): tối đa 20.000 file và mỗi file tối đa 25 MiB cho một lần deploy.** Ngày 02/12/2026, `out/` có khoảng 7.900 file (phần lớn là audio, khoảng 300 MB), file lớn nhất khoảng 1 MB. Mỗi khi thêm nhiều audio hoặc ảnh, agent phải đếm lại (`find out -type f | wc -l` sau `npm run build`) và **nhắc người dùng** con số mới so với 20.000. Khi vượt khoảng 16.000 file (80%) thì cảnh báo rõ và đề xuất cách giảm: gộp hoặc nén audio, chuyển audio sang R2, hoặc bỏ file không dùng.
-- Biến `NEXT_PUBLIC_FIREBASE_*` đặt ở **Settings → Build → Variables and secrets** (biến lúc build), không phải biến runtime của Worker.
-- Không đặt `NEXT_PUBLIC_BASE_PATH`, vì site chạy ở domain gốc.
-- `AZURE_TRANSLATOR_KEY`, `AZURE_TRANSLATOR_REGION`, `AZURE_TRANSLATOR_ENDPOINT`, `FIREBASE_PROJECT_ID` đặt ở **Settings → Variables and secrets** của Worker (biến runtime, loại Secret). Không đặt `NEXT_PUBLIC_TRANSLATE_API` khi build production.
-- Chạy thử tab Dịch ở local: `npm run dev` đã chạy kèm Worker (`scripts/dev.mjs`; Wrangler đọc `.env.local`). Khi dev, Worker dùng thư mục tĩnh rỗng `.wrangler/dev-assets` thay cho `out/`: `out/` có hàng nghìn file audio làm Wrangler treo lúc khởi động. Cần đặt `NEXT_PUBLIC_TRANSLATE_API=http://127.0.0.1:8787/api/translate` trong `.env.local`.
+- Cấu hình Firebase phía client đặt ở **Settings → Build → Variables and secrets** (biến lúc build), không phải biến runtime của Worker.
+- Không đặt base path, vì site chạy ở domain gốc.
+- Key và cấu hình Azure Translator, project ID Firebase cho Worker đặt ở **Settings → Variables and secrets** của Worker (biến runtime, loại Secret). Không đặt địa chỉ API dịch local khi build production.
+- Chạy thử tab Dịch ở local: `npm run dev` đã chạy kèm Worker (`scripts/dev.mjs`; Wrangler đọc `.env.local`). Khi dev, Worker dùng thư mục tĩnh rỗng `.wrangler/dev-assets` thay cho `out/`: `out/` có hàng nghìn file audio làm Wrangler treo lúc khởi động. `.env.local` cần trỏ API dịch tới `http://127.0.0.1:8787/api/translate`.
 - Thêm domain `*.workers.dev` (hoặc domain riêng) vào Firebase Authorized domains.
-- **Turnstile (màn đăng nhập):** `TURNSTILE_SITE_KEY` là biến lúc build (`next.config.ts` ánh xạ sang `NEXT_PUBLIC_TURNSTILE_SITE_KEY`), `TURNSTILE_SECRET_KEY` là Secret runtime của Worker (`/api/turnstile` gọi siteverify). Widget trên Cloudflare phải có hostname `localhost` và domain deploy, nếu không sẽ báo lỗi 110200. Bỏ trống site key thì màn đăng nhập bỏ qua bước xác minh.
+- **Turnstile (màn đăng nhập):** site key là biến lúc build (`next.config.ts` đưa nó ra phía client), secret key là Secret runtime của Worker (`/api/turnstile` gọi siteverify). Widget trên Cloudflare phải có hostname `localhost` và domain deploy, nếu không sẽ báo lỗi 110200. Bỏ trống site key thì màn đăng nhập bỏ qua bước xác minh.
 
 Bản HTML/JS tĩnh trước khi chuyển sang Next.js được giữ ở tag git `backup/static-site-2026-11-24`.
 
