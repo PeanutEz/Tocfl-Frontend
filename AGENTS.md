@@ -58,7 +58,8 @@ src/
       MainApp.tsx      header, thanh dính, tab, đếm lượt vào tab, lưu trạng thái lên URL
                        (ô tra từ điển hiện ở MỌI tab trừ Hội thoại; tra từ tab khác thì tự chuyển sang tab Từ điển. Thêm tab mới thì thêm id vào TAB_IDS trong lib/usage-stats.ts và Tocfl_Admin/firestore.rules)
       TabBar.tsx       hàng tab (từ sm), luôn một hàng: đủ chỗ hiện label, hẹp hiện short, hẹp nữa chỉ tab đang chọn có chữ (TABS trong MainApp); viên nền trắng trượt theo tab đang chọn; nội dung tab hiện dần bằng class .tab-enter
-      AccountMenu.tsx  menu tài khoản (desktop)
+      AccountMenu.tsx  menu tài khoản (desktop): hiện họ tên (lib/my-profile.ts), chưa có thì email
+      SettingsDialog.tsx hộp Cài đặt: Thông tin cá nhân (họ tên, email, ngày sinh, vai trò, ngày tạo; chỉ xem) và Xoá bộ nhớ đệm
       MobileMenu.tsx   menu hamburger (mobile)
     auth/
       AuthGate.tsx     bọc trang cần đăng nhập, useUser(), chống sao chép, đếm lượt đăng nhập
@@ -75,6 +76,7 @@ src/
   lib/                 hàm thuần / service, không chứa JSX
     firebase.ts        khởi tạo Firebase từ biến môi trường
     account-status.ts  kiểm tra tài khoản bị khoá / xoá
+    my-profile.ts      useMyProfile(): đọc hồ sơ AdminAccounts_TOCFL/{email} của chính mình (1 lượt đọc mỗi lần mở trang, nhớ trong localStorage `my-profile`, xoá khi đăng xuất)
     usage-stats.ts     đếm lượt đăng nhập / vào tab, gộp trong localStorage rồi gửi lên UsageStats_TOCFL
     speech.ts          phát âm từ (MP3 dựng sẵn, dự phòng Web Speech zh-TW), đọc hội thoại giọng nam/nữ
     dialogues.ts       cấp độ / bài học / tìm hội thoại

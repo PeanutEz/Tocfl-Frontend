@@ -5,6 +5,8 @@ import { ChevronDown, Loader2, LogOut, Settings, UserRound } from "lucide-react"
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
 
 type Props = {
+  /** Họ tên (chưa có thì là email). */
+  name: string;
   email: string;
   signingOut: boolean;
   onLogout: () => void;
@@ -12,7 +14,7 @@ type Props = {
 };
 
 /** Nút tài khoản trên header (màn hình lớn): bấm để mở menu thả xuống. */
-export default function AccountMenu({ email, signingOut, onLogout, onOpenSettings }: Props) {
+export default function AccountMenu({ name, email, signingOut, onLogout, onOpenSettings }: Props) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -56,7 +58,7 @@ export default function AccountMenu({ email, signingOut, onLogout, onOpenSetting
           <UserRound size={18} />
         </span>
         <span className="max-w-[110px] truncate font-medium md:max-w-[180px] lg:max-w-[240px]" title={email}>
-          {email}
+          {name}
         </span>
         <ChevronDown size={16} className={`opacity-80 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
@@ -75,9 +77,14 @@ export default function AccountMenu({ email, signingOut, onLogout, onOpenSetting
             <UserRound size={20} />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold" title={email}>
-              {email}
+            <p className="truncate text-sm font-semibold" title={name}>
+              {name}
             </p>
+            {name !== email && (
+              <p className="truncate text-sm text-subtle" title={email}>
+                {email}
+              </p>
+            )}
             <p className="text-xs text-muted">Đang đăng nhập</p>
           </div>
         </div>

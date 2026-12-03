@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronRight, ExternalLink, GraduationCap, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
+import InstallAppButton from "@/components/ui/InstallAppButton";
 import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
 
 type Props = {
@@ -11,6 +12,8 @@ type Props = {
   tabs: { id: string; label: string; icon: LucideIcon }[];
   current: string;
   onSelect: (id: string) => void;
+  /** Họ tên (chưa có thì là email). */
+  name: string;
   email: string;
   signingOut: boolean;
   onLogout: () => void;
@@ -18,7 +21,7 @@ type Props = {
 };
 
 /** Menu trượt từ trái cho màn hình nhỏ: chuyển tab, xem tài khoản, đăng xuất. */
-export default function MobileMenu({ open, onClose, tabs, current, onSelect, email, signingOut, onLogout, onOpenSettings }: Props) {
+export default function MobileMenu({ open, onClose, tabs, current, onSelect, name, email, signingOut, onLogout, onOpenSettings }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -105,6 +108,7 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, ema
             <span className="flex-1">Practice</span>
             <ExternalLink size={16} className="text-faint" aria-hidden />
           </a>
+          <InstallAppButton variant="menu" onDone={onClose} />
         </nav>
 
         <div className="border-t border-line px-1 py-1">
@@ -116,8 +120,9 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, ema
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-page text-muted">
               <UserRound size={18} />
             </span>
-            <span className="min-w-0 truncate" title={email}>
-              {email}
+            <span className="min-w-0" title={email}>
+              <span className="block truncate font-semibold text-ink">{name}</span>
+              {name !== email && <span className="block truncate">{email}</span>}
             </span>
           </div>
           <a
