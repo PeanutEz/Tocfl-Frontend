@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { ChevronRight, ExternalLink, GraduationCap, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
 import InstallAppButton from "@/components/ui/InstallAppButton";
+import BrandLogo from "@/components/ui/BrandLogo";
 import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
 
 type Props = {
@@ -56,9 +57,12 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, nam
         }`}
       >
         <div className="flex items-center justify-between bg-brand px-4 py-4 text-white">
-          <div>
-            <p className="text-lg font-bold leading-tight">Maomi Dictionary</p>
-            <p className="text-xs text-white/75">國立臺南大學 NUTN</p>
+          <div className="flex items-center gap-2.5">
+            <BrandLogo tone="plain" size={40} />
+            <div>
+              <p className="text-lg font-bold leading-tight">Maomi Dictionary</p>
+              <p className="text-xs text-white/75">國立臺南大學 NUTN</p>
+            </div>
           </div>
           <button
             ref={closeRef}

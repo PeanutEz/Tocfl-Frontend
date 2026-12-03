@@ -59,7 +59,7 @@ src/
                        (ô tra từ điển hiện ở MỌI tab trừ Hội thoại; tra từ tab khác thì tự chuyển sang tab Từ điển. Thêm tab mới thì thêm id vào TAB_IDS trong lib/usage-stats.ts và Tocfl_Admin/firestore.rules)
       TabBar.tsx       hàng tab (từ sm), luôn một hàng: đủ chỗ hiện label, hẹp hiện short, hẹp nữa chỉ tab đang chọn có chữ (TABS trong MainApp); viên nền trắng trượt theo tab đang chọn; nội dung tab hiện dần bằng class .tab-enter
       AccountMenu.tsx  menu tài khoản (desktop): hiện họ tên (lib/my-profile.ts), chưa có thì email
-      SettingsDialog.tsx hộp Cài đặt: Thông tin cá nhân (họ tên, email, ngày sinh, vai trò, ngày tạo; chỉ xem) và Xoá bộ nhớ đệm
+      SettingsDialog.tsx hộp Cài đặt: Thông tin cá nhân (họ tên, email, ngày sinh, vai trò, ngày tạo; chỉ xem), Kiểu chữ (mặc định Viết tay = Mali; Tiêu chuẩn = font hệ thống / Dễ thương = Baloo 2; lib/font-style.ts, hooks/use-font-style.ts, localStorage `font-style`, gắn `data-font` lên <html>) và Xoá bộ nhớ đệm
       MobileMenu.tsx   menu hamburger (mobile)
     auth/
       AuthGate.tsx     bọc trang cần đăng nhập, useUser(), chống sao chép, đếm lượt đăng nhập

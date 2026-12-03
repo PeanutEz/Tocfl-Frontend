@@ -33,6 +33,7 @@ import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueT
 import FullscreenToggle from "@/components/ui/FullscreenToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import PracticeButton from "@/components/ui/PracticeButton";
+import BrandLogo from "@/components/ui/BrandLogo";
 import InstallAppButton from "@/components/ui/InstallAppButton";
 import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
@@ -329,7 +330,10 @@ export default function MainApp() {
           </div>
         </div>
 
-        <h1 className="text-[22px] font-bold leading-tight sm:text-[28px]">Maomi Chinese Dictionary</h1>
+        <h1 className="flex items-center justify-center gap-2 text-[22px] font-bold leading-tight sm:gap-2.5 sm:text-[28px]">
+          <BrandLogo tone="plain" size={34} className="sm:h-11 sm:w-11" />
+          Maomi Chinese Dictionary
+        </h1>
       </header>
 
       {/* Thanh tìm kiếm + tab: dính lên đầu màn hình khi cuộn xuống.

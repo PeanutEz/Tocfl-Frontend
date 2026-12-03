@@ -129,6 +129,21 @@
   color: #48c9b0;
 }
 
+/* Kiểu chữ (Cài đặt > Kiểu chữ, lib/font-style.ts). Script trong <head> gắn data-font lên <html>.
+   Chỉ đổi chữ Latin / tiếng Việt / pinyin: font Baloo 2, Mali không có chữ Hán nên chữ Hán vẫn rơi xuống
+   font CJK phía sau như mặc định. --font-baloo, --font-mali do next/font khai báo (layout.tsx). */
+:root {
+  --font-stack-default: "Segoe UI", system-ui, -apple-system, "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
+  --font-stack-cute: var(--font-baloo), var(--font-stack-default);
+  --font-stack-hand: var(--font-mali), var(--font-stack-default);
+}
+html[data-font="cute"] {
+  --font-sans: var(--font-stack-cute);
+}
+html[data-font="hand"] {
+  --font-sans: var(--font-stack-hand);
+}
+
 html {
   scroll-behavior: smooth;
   /* Thanh cuộn cùng màu header */
