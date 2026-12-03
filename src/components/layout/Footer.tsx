@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
 import type { TabId } from "@/lib/usage-stats";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590669837074";
 
@@ -134,9 +135,7 @@ export default function Footer({ onSelectTab }: { onSelectTab: (t: TabId) => voi
         {/* Thương hiệu */}
         <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand font-serif-tc text-xl text-white">
-              貓
-            </span>
+            <BrandLogo size={40} />
             <div className="leading-tight">
               <p className="font-semibold text-ink">Maomi Chinese Dictionary</p>
               <p className="text-sm text-muted">國立臺南大學 NUTN</p>

@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { firebaseAuth } from "@/lib/firebase";
 import { TURNSTILE_SITE_KEY, verifyTurnstileToken } from "@/lib/turnstile";
 import TurnstileWidget, { type TurnstileHandle } from "./TurnstileWidget";
+import BrandLogo from "@/components/ui/BrandLogo";
 
 /** Chữ riêng của từng app (Từ điển / Practice dùng chung bố cục màn đăng nhập). */
 const BRAND = {
@@ -97,6 +98,7 @@ export default function LoginScreen() {
           </span>
           <p className="relative text-xs font-semibold text-white/80 sm:text-sm">國立臺南大學 NUTN</p>
           <div className="relative mt-5 md:mt-0">
+            <BrandLogo tone="plain" size={56} className="mb-2 md:mb-3 md:h-[72px] md:w-[72px]" />
             <h1 className="text-2xl font-bold text-balance sm:text-3xl md:text-4xl">{BRAND.name}</h1>
             <p className="mt-1 text-[15px] text-white/85">{BRAND.fullName}</p>
             <div className="mt-8 hidden md:block">

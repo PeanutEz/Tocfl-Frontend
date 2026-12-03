@@ -1,6 +1,7 @@
 /**
  * Hình mèo vẽ nét mảnh màu đỏ thương hiệu, rất mờ ở hai bên lề trang (Maomi = 貓咪, mèo con).
  * - Hiện từ sm (640px): cột rộng đúng bằng lề ngoài khung chính, hình co theo bề rộng lề (lề hẹp thì mèo nhỏ) nên không che nội dung.
+ * - Màn hình chờ (overlay) hiện cả trên điện thoại: dưới sm hai cột đổi thành hai dải ngang ở trên và dưới màn hình.
  * - Nằm dưới mọi nội dung (-z-10), không nhận chuột, trình đọc màn hình bỏ qua.
  * - Dùng chung cho Từ điển và Practice: `variant` đổi tư thế mèo bên trái và đồ vật bên phải.
  * File này giống hệt nhau ở ba dự án (Từ điển, Practice, Admin); sửa bên nào thì chép sang hai bên kia.
@@ -178,15 +179,16 @@ export default function SideDecor({
 }) {
   const dict = variant === "dictionary";
   const root = overlay
-    ? "absolute inset-0 hidden sm:block"
+    ? "absolute inset-0"
     : "fixed inset-0 -z-10 hidden sm:block";
+  // Màn hình chờ trên điện thoại: mỗi cột thành một dải ngang (trái ở trên, phải ở dưới), hình nhỏ lại để không đè chữ
   const col = overlay
-    ? `${COLUMN} w-[clamp(80px,14vw,240px)] px-3`
+    ? `absolute flex h-[24vh] flex-row items-center justify-evenly px-4 [&>svg]:max-h-[17vh] [&>svg]:w-[26%] sm:h-auto sm:w-[clamp(80px,14vw,240px)] sm:flex-col sm:px-3 sm:py-8 sm:[&>svg]:max-h-[24vh] sm:[&>svg]:w-full`
     : // Đúng bằng lề thật: body đệm 20px mỗi bên (sm:px-5), khung chính rộng 96% phần còn lại, tối đa 1400px
       `${COLUMN} w-[max(calc(20px+(100%-40px)*0.02),calc((100%-1400px)/2))] px-1 min-[1800px]:px-6`;
   return (
     <div aria-hidden className={`pointer-events-none text-brand opacity-[0.2] select-none dark:opacity-[0.28] ${root}`}>
-      <div className={columns ? `${COLUMN} px-1 ${columns.left}` : `${col} left-0`}>
+      <div className={columns ? `${COLUMN} px-1 ${columns.left}` : `${col} ${overlay ? "inset-x-0 top-0 sm:right-auto sm:bottom-0" : "left-0"}`}>
         <Item viewBox="30 60 165 215" maxW={170}>
           <SittingCat prop={variant} />
         </Item>
@@ -203,7 +205,7 @@ export default function SideDecor({
           </Item>
         )}
       </div>
-      <div className={columns ? `${COLUMN} px-1 ${columns.right}` : `${col} right-0`}>
+      <div className={columns ? `${COLUMN} px-1 ${columns.right}` : `${col} ${overlay ? "inset-x-0 bottom-0 sm:top-0 sm:left-auto" : "right-0"}`}>
         {dict ? (
           <Item viewBox="26 50 148 124" maxW={140}>
             <CatFace />
