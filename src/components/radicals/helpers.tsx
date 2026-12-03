@@ -1,9 +1,9 @@
 import { asset } from "@/lib/data";
 import SmartImage from "@/components/ui/SmartImage";
 
-/** Đường dẫn hình minh họa bộ thủ (public/images/radicals/001.svg … 214.svg). */
+/** Đường dẫn hình minh họa bộ thủ (public/images/radicals/001.webp … 214.webp). */
 function radicalImagePath(id: number): string {
-  return asset(`images/radicals/${String(id).padStart(3, "0")}.svg`);
+  return asset(`images/radicals/${String(id).padStart(3, "0")}.webp`);
 }
 
 const TONE_MAP: Record<string, string> = {
