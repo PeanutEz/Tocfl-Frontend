@@ -1,15 +1,20 @@
 // Đăng nhập bằng cookie cho Tocfl và Tocfl_Admin (khi NEXT_PUBLIC_DB_PROVIDER=api), dữ liệu ở Supabase
-// (bảng users / roles / user_roles / refresh_tokens / user_activities, xem supabase/auth-schema.sql, KHÔNG có FK).
-// Nhật ký hoạt động: worker/logs.ts.
+// (bảng users / roles / user_roles / user_activities, xem supabase/auth-schema.sql, KHÔNG có FK).
+// Refresh token nằm ở Redis (REDIS_URL), không còn bảng refresh_tokens. Nhật ký hoạt động: worker/logs.ts.
 //
 // Cookie (HttpOnly, Secure, trình duyệt không đọc được bằng JS):
 //   access-token   JWT HS256 ký bằng JWT_SECRET, sống 15 phút, Path=/
-//   refresh-token  chuỗi ngẫu nhiên, sống 30 ngày, Path=/api/auth; DB chỉ lưu SHA-256; mỗi lần làm mới thì xoay vòng
+//   refresh-token  chuỗi ngẫu nhiên, sống 30 ngày, Path=/api/auth; Redis chỉ lưu SHA-256; mỗi lần làm mới thì xoay vòng
 //                  (token cũ bị dùng lại = nghi bị lộ -> thu hồi mọi phiên của user đó)
+//
+// Khoá Redis (tiền tố tocfl:):
+//   tocfl:rt:<sha256>   "u:<userId>" token còn dùng được | "x:<userId>" đã xoay vòng (giữ lại để bắt dùng lại); TTL 30 ngày
+//   tocfl:urt:<userId>  SET các sha256 còn dùng được của user, để thu hồi mọi phiên
 //
 // Worker nói chuyện với Supabase bằng SUPABASE_SECRET_KEY (bỏ qua RLS); bảng đóng hoàn toàn với anon.
 import { countLegacy, deleteLegacy, insertLogs, readLegacy, usageMonthly, type ActivityRow, type Sb } from "./logs";
 import { hashPassword, randomToken, sha256Hex, signJwt, verifyJwt, verifyPassword, type AccessClaims } from "./crypto";
+import { withRedis } from "./redis";
 
 export interface AuthEnv {
   SUPABASE_URL?: string;
@@ -17,6 +22,8 @@ export interface AuthEnv {
   SUPABASE_SECRET_KEY?: string;
   /** Khoá ký access-token (Secret runtime của Worker), ít nhất 32 ký tự ngẫu nhiên. */
   JWT_SECRET?: string;
+  /** Redis lưu refresh token (Secret runtime): redis://default:<mật khẩu>@<host>:<port>, rediss:// nếu bật TLS. */
+  REDIS_URL?: string;
 }
 
 const ACCESS_TTL = 15 * 60; // giây
@@ -119,9 +126,15 @@ const clientIp = (request: Request) => request.headers.get("CF-Connecting-IP") ?
 /** PostgREST gắn sẵn env, cho worker/logs.ts. */
 const logsDb = (env: AuthEnv): Sb => (path, init) => sb(env, path, init);
 
-/** Ghi log; lỗi ghi log không được làm hỏng việc chính. */
+/** App Tocfl_Admin (desktop) gọi Worker qua proxy luôn gửi User-Agent này (Tocfl_Admin/desktop/src/session-proxy.js). */
+const fromAdminApp = (request: Request) => request.headers.get("User-Agent") === "MaomiAdmin";
+
+/**
+ * Ghi log; lỗi ghi log không được làm hỏng việc chính.
+ * user_activities chỉ ghi hoạt động trên site Tocfl: app Admin (đăng nhập, đăng xuất, thao tác quản trị) không ghi.
+ */
 async function logActivity(env: AuthEnv, request: Request, rows: ActivityRow[]): Promise<void> {
-  if (!rows.length) return;
+  if (!rows.length || fromAdminApp(request)) return;
   try {
     await insertLogs(logsDb(env), rows, clientIp(request));
   } catch (e) {
@@ -154,19 +167,83 @@ async function issueAccess(env: AuthEnv, u: AuthUserRow): Promise<string> {
   return signJwt(claims, sbConfig(env).secret);
 }
 
-async function newSession(env: AuthEnv, request: Request, u: AuthUserRow): Promise<string[]> {
+// ---------- Refresh token trong Redis ----------
+
+const RK = "tocfl:";
+
+function redisUrl(env: AuthEnv): string {
+  if (!env.REDIS_URL) throw new ApiError(503, "not_configured");
+  return env.REDIS_URL;
+}
+
+// Xoay vòng trong MỘT lệnh (Lua chạy nguyên khối, hai tab làm mới cùng lúc không lọt được cả hai).
+// Trả userId, hoặc nil nếu token không có / đã hết hạn / đã bị dùng (khi đó thu hồi mọi phiên của user).
+const ROTATE_LUA = `
+local v = redis.call('GET', KEYS[1])
+if not v then return false end
+local state, uid = string.sub(v, 1, 1), string.sub(v, 3)
+local set = ARGV[4] .. 'urt:' .. uid
+if state ~= 'u' then
+  for _, h in ipairs(redis.call('SMEMBERS', set)) do redis.call('DEL', ARGV[4] .. 'rt:' .. h) end
+  redis.call('DEL', set)
+  return false
+end
+redis.call('SET', KEYS[1], 'x:' .. uid, 'KEEPTTL')
+redis.call('SET', KEYS[2], 'u:' .. uid, 'EX', ARGV[3])
+redis.call('SREM', set, ARGV[1])
+redis.call('SADD', set, ARGV[2])
+redis.call('EXPIRE', set, ARGV[3])
+return tonumber(uid)`;
+
+// Đăng xuất một phiên.
+const DROP_LUA = `
+local v = redis.call('GET', KEYS[1])
+if not v then return 0 end
+redis.call('DEL', KEYS[1])
+redis.call('SREM', ARGV[2] .. 'urt:' .. string.sub(v, 3), ARGV[1])
+return 1`;
+
+// Thu hồi mọi phiên của một user, trả số phiên còn sống đã xoá.
+const DROP_ALL_LUA = `
+local hs = redis.call('SMEMBERS', KEYS[1])
+for _, h in ipairs(hs) do redis.call('DEL', ARGV[1] .. 'rt:' .. h) end
+redis.call('DEL', KEYS[1])
+return #hs`;
+
+async function storeRefresh(env: AuthEnv, userId: number, token: string): Promise<void> {
+  const h = await sha256Hex(token);
+  await withRedis(redisUrl(env), (r) =>
+    r.pipeline([
+      ["SET", `${RK}rt:${h}`, `u:${userId}`, "EX", REFRESH_TTL],
+      ["SADD", `${RK}urt:${userId}`, h],
+      ["EXPIRE", `${RK}urt:${userId}`, REFRESH_TTL],
+    ]),
+  );
+}
+
+async function rotateRefresh(env: AuthEnv, oldToken: string, newToken: string): Promise<number | null> {
+  const [oldH, newH] = await Promise.all([sha256Hex(oldToken), sha256Hex(newToken)]);
+  const res = await withRedis(redisUrl(env), (r) =>
+    r.cmd("EVAL", ROTATE_LUA, 2, `${RK}rt:${oldH}`, `${RK}rt:${newH}`, oldH, newH, REFRESH_TTL, RK),
+  );
+  return typeof res === "number" ? res : null;
+}
+
+async function dropRefresh(env: AuthEnv, token: string): Promise<void> {
+  const h = await sha256Hex(token);
+  await withRedis(redisUrl(env), (r) => r.cmd("EVAL", DROP_LUA, 1, `${RK}rt:${h}`, h, RK));
+}
+
+/** Thu hồi mọi phiên: tăng token_version (access-token cũ hết hiệu lực ở requireUser) và xoá refresh token trong Redis. */
+async function revokeSessions(env: AuthEnv, userId: number): Promise<number> {
+  await rpc(env, "revoke_user_sessions", { p_user_id: userId });
+  const n = await withRedis(redisUrl(env), (r) => r.cmd("EVAL", DROP_ALL_LUA, 1, `${RK}urt:${userId}`, RK));
+  return typeof n === "number" ? n : 0;
+}
+
+async function newSession(env: AuthEnv, u: AuthUserRow): Promise<string[]> {
   const refresh = randomToken();
-  await sb(env, "refresh_tokens", {
-    method: "POST",
-    body: {
-      user_id: u.id,
-      token_hash: await sha256Hex(refresh),
-      expires_at: new Date(Date.now() + REFRESH_TTL * 1000).toISOString(),
-      ip_address: clientIp(request),
-      user_agent: (request.headers.get("User-Agent") ?? "").slice(0, 512),
-    },
-    prefer: "return=minimal",
-  });
+  await storeRefresh(env, u.id, refresh);
   return [accessCookie(await issueAccess(env, u)), refreshCookie(refresh)];
 }
 
@@ -213,7 +290,7 @@ async function login(request: Request, env: AuthEnv, cors: Cors): Promise<Respon
   }
   if (u.status !== "active") throw new ApiError(403, "user_disabled");
 
-  const cookies = await newSession(env, request, u);
+  const cookies = await newSession(env, u);
   await sb(env, `users?id=eq.${u.id}`, { method: "PATCH", body: { last_login_at: new Date().toISOString() }, prefer: "return=minimal" });
   await logActivity(env, request, [{ user_id: u.id, activity: "login" }]);
   return reply(request, cors, { user: publicUser(u) }, 200, cookies);
@@ -223,28 +300,19 @@ async function refresh(request: Request, env: AuthEnv, cors: Cors): Promise<Resp
   const old = readCookie(request, REFRESH_COOKIE);
   if (!old) return reply(request, cors, { error: "unauthenticated" }, 401, clearCookies());
   const next = randomToken();
-  const userId = await rpc<number | null>(env, "rotate_refresh_token", {
-    p_old_hash: await sha256Hex(old),
-    p_new_hash: await sha256Hex(next),
-    p_expires_at: new Date(Date.now() + REFRESH_TTL * 1000).toISOString(),
-    p_ip: clientIp(request) ?? "",
-    p_user_agent: (request.headers.get("User-Agent") ?? "").slice(0, 512),
-  });
+  const userId = await rotateRefresh(env, old, next);
   const u = userId ? await loadUser(env, { id: userId }) : null;
-  if (!u || u.status !== "active") return reply(request, cors, { error: "unauthenticated" }, 401, clearCookies());
+  if (!u || u.status !== "active") {
+    if (u) await revokeSessions(env, u.id); // user đã bị khoá: không cấp tiếp, xoá luôn các phiên còn lại
+    return reply(request, cors, { error: "unauthenticated" }, 401, clearCookies());
+  }
   return reply(request, cors, { user: publicUser(u) }, 200, [accessCookie(await issueAccess(env, u)), refreshCookie(next)]);
 }
 
 async function logout(request: Request, env: AuthEnv, cors: Cors): Promise<Response> {
   const token = readCookie(request, REFRESH_COOKIE);
   const claims = await sessionFromCookie(request, env).catch(() => null);
-  if (token) {
-    await sb(env, `refresh_tokens?token_hash=eq.${await sha256Hex(token)}&revoked_at=is.null`, {
-      method: "PATCH",
-      body: { revoked_at: new Date().toISOString() },
-      prefer: "return=minimal",
-    }).catch(() => {});
-  }
+  if (token) await dropRefresh(env, token).catch((e) => console.warn("logout", e instanceof Error ? e.message : e));
   if (claims) await logActivity(env, request, [{ user_id: Number(claims.sub), activity: "logout" }]);
   return reply(request, cors, { ok: true }, 200, clearCookies());
 }
@@ -268,9 +336,9 @@ async function changePassword(request: Request, env: AuthEnv, cors: Cors): Promi
     prefer: "return=minimal",
   });
   // Đăng xuất mọi máy khác, cấp phiên mới cho máy này
-  await rpc(env, "revoke_user_sessions", { p_user_id: u.id });
+  await revokeSessions(env, u.id);
   const fresh = (await loadUser(env, { id: u.id }))!;
-  const cookies = await newSession(env, request, fresh);
+  const cookies = await newSession(env, fresh);
   await logActivity(env, request, [{ user_id: u.id, activity: "password_change" }]);
   return reply(request, cors, { user: publicUser(fresh) }, 200, cookies);
 }
@@ -322,8 +390,6 @@ async function targetUser(env: AuthEnv, body: Record<string, unknown>): Promise<
 async function adminRoute(path: string, request: Request, env: AuthEnv, cors: Cors): Promise<Response> {
   const admin = await requireUser(request, env, { admin: true });
   const ok = (body: unknown) => reply(request, cors, body);
-  const audit = (activityName: string, resource: string, details?: unknown) =>
-    logActivity(env, request, [{ user_id: admin.id, activity: `admin:${activityName}`, resource, details }]);
 
   if (request.method === "GET") {
     const url = new URL(request.url);
@@ -369,7 +435,6 @@ async function adminRoute(path: string, request: Request, env: AuthEnv, cors: Co
         prefer: "return=representation",
       });
       await rpc(env, "set_user_role", { p_user_id: row.id, p_role: role });
-      await audit("create_user", email, { id: row.id, role });
       return ok({ id: row.id });
     }
 
@@ -397,8 +462,7 @@ async function adminRoute(path: string, request: Request, env: AuthEnv, cors: Co
         await rpc(env, "set_user_role", { p_user_id: u.id, p_role: role });
         revoke = true; // vai trò nằm trong access-token: buộc cấp lại
       }
-      if (revoke) await rpc(env, "revoke_user_sessions", { p_user_id: u.id });
-      await audit("update_user", u.email, { id: u.id, fields: Object.keys(body).filter((k) => k !== "id" && k !== "email") });
+      if (revoke) await revokeSessions(env, u.id);
       return ok({ ok: true });
     }
 
@@ -410,21 +474,20 @@ async function adminRoute(path: string, request: Request, env: AuthEnv, cors: Co
         body: { password_hash: await hashPassword(body.password), modified_by: admin.id },
         prefer: "return=minimal",
       });
-      await rpc(env, "revoke_user_sessions", { p_user_id: u.id });
-      await audit("reset_password", u.email, { id: u.id });
+      await revokeSessions(env, u.id);
       return ok({ ok: true });
     }
 
     case "users/delete": {
-      // Xoá cứng user và MỌI thứ liên quan (user, user_roles, refresh_tokens, user_activities) trong một giao dịch.
+      // Xoá cứng user và MỌI thứ liên quan: phiên trong Redis, rồi user, user_roles, user_activities trong một giao dịch.
       const id = readId(body.id);
       const email = str(body.email)?.toLowerCase();
       if (!id && !email) throw new ApiError(400, "bad_request");
       const u = id ? await loadUser(env, { id }) : await loadUser(env, { email });
       if (!u) return ok({ ok: true, deleted: null });
       if (u.id === admin.id) throw new ApiError(400, "self");
-      const counts = (await rpc<Record<string, number>[]>(env, "auth_delete_user", { p_user_id: u.id }))[0];
-      await audit("delete_user", u.email, { id: u.id, ...counts });
+      const tokens = await revokeSessions(env, u.id);
+      const counts = { ...(await rpc<Record<string, number>[]>(env, "auth_delete_user", { p_user_id: u.id }))[0], deleted_tokens: tokens };
       return ok({ ok: true, deleted: counts });
     }
 
