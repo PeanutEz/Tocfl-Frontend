@@ -1,0 +1,2304 @@
+{
+  "id": "A_3",
+  "title": "Đề thi thử TOCFL Band A - Đề số 3",
+  "description": "Đề thi thử mô phỏng cấu trúc thực tế (nâng cấp độ khó), bao gồm đầy đủ 2 kỹ năng Nghe hiểu (50 câu) và Đọc hiểu (50 câu).",
+  "reading": [
+    {
+      "part_name": "第一部分：看圖辨義 (Phần 1: Nhìn hình đoán câu)",
+      "description_zh": "說明：在這個部分，你會看到一個句子和(A)(B)(C)三張圖片。請根據句子的意思，從三張圖片中選出與句子意思相符的圖片。<br><i style='color: #666;'>Hướng dẫn: Ở phần này, bạn sẽ thấy một câu và 3 bức tranh (A)(B)(C). Vui lòng chọn bức tranh phù hợp với ý nghĩa của câu.</i>",
+      "questions": [
+        {
+          "id": 1,
+          "question_zh": "1. 弟弟把房間裡的玩具都收進箱子裡了。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q1_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q1_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q1_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Từ khóa 「收進箱子裡」 (cất hết vào trong thùng). Hình B phòng sạch sẽ, đồ chơi đều nằm gọn trong thùng là đáp án đúng."
+        },
+        {
+          "id": 2,
+          "question_zh": "2. 這家書店除了賣書以外，還賣咖啡和點心。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q2_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q2_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q2_C.jpg"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Cấu trúc 「除了...以外，還...」 (ngoài sách ra, còn bán cà phê và bánh ngọt). Hình C vừa có kệ sách vừa có quầy cà phê bánh ngọt."
+        },
+        {
+          "id": 3,
+          "question_zh": "3. 雖然外面下著大雨，可是他還是堅持去跑步。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q3_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q3_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q3_C.jpg"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「雖然下著大雨，可是還是去跑步」 (tuy mưa to nhưng vẫn chạy bộ). Hình A vẽ người đang chạy bộ dưới trời mưa to."
+        },
+        {
+          "id": 4,
+          "question_zh": "4. 小華比妹妹矮，可是比弟弟高。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q4_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q4_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q4_C.jpg"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Tiểu Hoa thấp hơn em gái (妹妹 > 小華) nhưng cao hơn em trai (小華 > 弟弟) → Thứ tự chiều cao từ cao đến thấp: Em gái > Tiểu Hoa > Em trai (Hình A)."
+        },
+        {
+          "id": 5,
+          "question_zh": "5. 走到第一個紅綠燈以後左轉，就會看到郵局。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q5_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q5_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q5_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「第一個紅綠燈左轉」 (rẽ trái ở đèn xanh đèn đỏ thứ nhất). Hình B là đáp án chính xác."
+        },
+        {
+          "id": 6,
+          "question_zh": "6. 媽媽剛把衣服洗完，正準備拿到陽台去曬。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q6_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q6_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q6_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「剛洗完，準備拿到陽台去曬」 (vừa giặt xong, chuẩn bị mang ra ban công phơi). Chọn hình B."
+        },
+        {
+          "id": 7,
+          "question_zh": "7. 這雙皮鞋太小了，他穿不下。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q7_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q7_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q7_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「太小了，穿不下」 (quá nhỏ, đi không vừa). Chọn hình B."
+        },
+        {
+          "id": 8,
+          "question_zh": "8. 客廳的牆上掛著一張全家人的照片。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q8_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q8_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q8_C.jpg"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: 「牆上掛著」 (treo trên tường) + 「全家人的照片」 (ảnh gia đình). Chọn hình C."
+        },
+        {
+          "id": 9,
+          "question_zh": "9. 因為忘記帶鑰匙，他只好站在門外等家人回來。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q9_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q9_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q9_C.jpg"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「忘記帶鑰匙，只好站在門外等」 (quên chìa khóa, đành đứng ngoài cửa đợi). Chọn hình A."
+        },
+        {
+          "id": 10,
+          "question_zh": "10. 護士正在幫生病的爺爺量體溫。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q10_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q10_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q10_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「護士」 (y tá) + 「量體溫」 (đo nhiệt độ). Chọn hình B."
+        },
+        {
+          "id": 11,
+          "question_zh": "11. 老師請大家把課本打開，翻到第十頁。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q11_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q11_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q11_C.jpg"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: 「打開課本，翻到第十頁」 (mở sách giáo khoa, lật đến trang 10). Chọn hình C."
+        },
+        {
+          "id": 12,
+          "question_zh": "12. 這條路正在施工，車子不能經過。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q12_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q12_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q12_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「正在施工，車子不能經過」 (đang thi công, xe không thể đi qua). Chọn hình B."
+        },
+        {
+          "id": 13,
+          "question_zh": "13. 他一邊聽音樂，一邊在書桌前畫畫。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q13_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q13_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q13_C.jpg"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「一邊聽音樂，一邊畫畫」 (vừa nghe nhạc vừa vẽ tranh). Chọn hình A."
+        },
+        {
+          "id": 14,
+          "question_zh": "14. 爸爸不小心把咖啡打翻在電腦鍵盤上了。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q14_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q14_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q14_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「把咖啡打翻在鍵盤上」 (làm đổ cà phê lên bàn phím). Chọn hình B."
+        },
+        {
+          "id": 15,
+          "question_zh": "15. 這裡的垃圾必須分類，不可以全部丟在一起。",
+          "type": "image_choice",
+          "options": [
+            {
+              "label": "A",
+              "image": "images/Test_03/q15_A.jpg"
+            },
+            {
+              "label": "B",
+              "image": "images/Test_03/q15_B.jpg"
+            },
+            {
+              "label": "C",
+              "image": "images/Test_03/q15_C.jpg"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「垃圾必須分類」 (rác phải phân loại vào các thùng riêng). Chọn hình B."
+        }
+      ]
+    },
+    {
+      "part_name": "第二部分：看圖釋義 (Phần 2: Nhìn hình hoặc tin nhắn chọn câu)",
+      "description_zh": "說明：在這個部分，你會看到一張圖片或一段短訊。請根據內容，從 (A)(B)(C) 三個選項中選出最相符的句子。<br><i style='color: #666;'>Hướng dẫn: Ở phần này, bạn sẽ thấy một bức tranh hoặc một đoạn thông báo ngắn. Hãy chọn câu phù hợp nhất trong 3 đáp án (A)(B)(C).</i>",
+      "questions": [
+        {
+          "id": 16,
+          "type": "text_choice",
+          "question_image": "images/Test_03/q16.jpg",
+          "question_zh": "16. 請選出與圖片相符的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "她決定走樓梯上樓。"
+            },
+            {
+              "label": "B",
+              "text": "她正在等電梯開門。"
+            },
+            {
+              "label": "C",
+              "text": "她找不到樓梯在哪裡。"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Thang máy đang bảo trì (維修中), cô ấy đi về phía cầu thang bộ → 走樓梯上樓 (A)."
+        },
+        {
+          "id": 17,
+          "type": "text_choice",
+          "question_image": "images/Test_03/q17.jpg",
+          "question_zh": "17. 請選出與圖片相符的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "他們剛點完菜，還沒開始吃。"
+            },
+            {
+              "label": "B",
+              "text": "他們吃不完，正準備打包帶走。"
+            },
+            {
+              "label": "C",
+              "text": "他們覺得菜不好吃，決定不吃了。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Cho đồ ăn thừa vào hộp nhựa → 打包帶走 (gói mang về) (B)."
+        },
+        {
+          "id": 18,
+          "type": "text_choice",
+          "question_image": "images/Test_03/q18.jpg",
+          "question_zh": "18. 請選出與圖片相符的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "他對這頂帽子的顏色不滿意。"
+            },
+            {
+              "label": "B",
+              "text": "店員正拿一頂比較大的帽子給他。"
+            },
+            {
+              "label": "C",
+              "text": "他已經決定買下頭上這頂帽子了。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Đội thử thấy chật, nhân viên đưa chiếc to hơn → 拿一頂比較大的帽子給他 (B)."
+        },
+        {
+          "id": 19,
+          "type": "text_choice",
+          "question_image": "images/Test_03/q19.jpg",
+          "question_zh": "19. 請選出與圖片相符的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "他已經搭上公車了。"
+            },
+            {
+              "label": "B",
+              "text": "他正在等公車開過來。"
+            },
+            {
+              "label": "C",
+              "text": "他沒趕上這班公車。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Xe buýt đã chạy đi mất → 沒趕上這班公車 (lỡ chuyến xe buýt này) (C)."
+        },
+        {
+          "id": 20,
+          "type": "text_choice",
+          "question_image": "images/Test_03/q20.jpg",
+          "question_zh": "20. 請選出與圖片相符的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "老師因為學生上課睡覺而生氣。"
+            },
+            {
+              "label": "B",
+              "text": "學生生病了，老師很擔心他。"
+            },
+            {
+              "label": "C",
+              "text": "大家都在教室裡安靜地考試。"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Nam sinh ngủ trong lớp, giáo viên tức giận → 因為學生上課睡覺而生氣 (A)."
+        },
+        {
+          "id": 21,
+          "type": "text_choice",
+          "passage_zh": "林小姐：\n妳訂的生日蛋糕已經做好了。我們店今天晚上八點關門，請妳在七點半以前來拿喔！\n甜蜜蛋糕店",
+          "question_zh": "21. 請根據上面的便條選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "林小姐晚上八點以後才能去拿蛋糕。"
+            },
+            {
+              "label": "B",
+              "text": "這家蛋糕店晚上七點半就關門了。"
+            },
+            {
+              "label": "C",
+              "text": "林小姐必須在晚上七點半前去拿蛋糕。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Thông báo ghi rõ 「請妳在七點半以前來拿」 (lấy trước 7 giờ rưỡi) → Chọn C."
+        },
+        {
+          "id": 22,
+          "type": "text_choice",
+          "passage_zh": "【電影院注意事項】\n・電影開始後，請將手機關成靜音。\n・廳內禁止拍照、錄影。\n・請勿攜帶味道太重的食物進入。",
+          "question_zh": "22. 請根據上面的公告選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "看電影的時候可以把手機聲音開大一點。"
+            },
+            {
+              "label": "B",
+              "text": "在電影院裡面不可以拍照。"
+            },
+            {
+              "label": "C",
+              "text": "觀眾可以帶任何食物進去看電影。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Điều 2 ghi 「廳內禁止拍照、錄影」 (cấm chụp ảnh, quay phim) → 不可以拍照 (B)."
+        },
+        {
+          "id": 23,
+          "type": "text_choice",
+          "passage_zh": "【市立博物館 門票資訊】\n・一般票：150 元\n・學生票：80 元（須出示學生證）\n・65歲以上長者及6歲以下兒童：免費\n※ 每週一休館",
+          "question_zh": "23. 請根據上面的門票資訊選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "星期一去博物館不用買門票。"
+            },
+            {
+              "label": "B",
+              "text": "學生只要帶學生證就能買比較便宜的票。"
+            },
+            {
+              "label": "C",
+              "text": "所有的兒童進去參觀都不用錢。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Vé học sinh 80 tệ (rẻ hơn 150 tệ), điều kiện 「須出示學生證」 (xuất trình thẻ học sinh). Thứ Hai đóng cửa (休館) chứ không phải miễn phí."
+        },
+        {
+          "id": 24,
+          "type": "text_choice",
+          "passage_zh": "阿明：\n抱歉！路上大塞車，我可能會遲到二十分鐘。你們不用等我，先點菜開始吃吧！\n小凱 18:10",
+          "question_zh": "24. 請根據上面的簡訊選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "小凱因為塞車會晚一點到。"
+            },
+            {
+              "label": "B",
+              "text": "小凱希望阿明等他到了再點菜。"
+            },
+            {
+              "label": "C",
+              "text": "小凱今天晚上不能去吃飯了。"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「路上大塞車，我可能會遲到二十分鐘」 → Vì kẹt xe nên đến muộn một chút (A)."
+        },
+        {
+          "id": 25,
+          "type": "text_choice",
+          "passage_zh": "【感冒藥服用說明】\n・每次兩顆，一天三次。\n・請在飯後半小時內配溫開水服用。\n・吃完藥後可能會想睡覺，請勿開車。",
+          "question_zh": "25. 請根據上面的說明選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "這種藥必須在吃飯以前吃。"
+            },
+            {
+              "label": "B",
+              "text": "吃了這種藥以後不可以開車。"
+            },
+            {
+              "label": "C",
+              "text": "這包藥一天只要吃兩顆就好。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「吃完藥後可能會想睡覺，請勿開車」 → Uống thuốc xong không được lái xe (B)."
+        },
+        {
+          "id": 26,
+          "type": "text_choice",
+          "passage_zh": "【火車時刻表（台北 → 宜蘭）】\n・212 次｜08:15 出發｜09:40 到達\n・410 次｜09:00 出發｜10:15 到達\n・170 次｜10:30 出發｜12:00 到達",
+          "question_zh": "26. 請根據上面的火車時刻表選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "搭 410 次火車去宜蘭花的時間最短。"
+            },
+            {
+              "label": "B",
+              "text": "212 次火車是中午出發的。"
+            },
+            {
+              "label": "C",
+              "text": "搭 170 次火車十點半就會到達宜蘭。"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Thời gian chạy của các chuyến: 212 次 (1 giờ 25 phút), 410 次 (1 giờ 15 phút), 170 次 (1 giờ 30 phút) → Chuyến 410 nhanh nhất (A)."
+        },
+        {
+          "id": 27,
+          "type": "text_choice",
+          "passage_zh": "【徵室友（限女性）】\n地點：捷運站走路五分鐘\n租金：每月 7,000 元（含水費、網路，電費另計）\n條件：愛乾淨、不抽菸、不可養寵物。",
+          "question_zh": "27. 請根據上面的公告選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "這裡每個月的租金已經包含電費了。"
+            },
+            {
+              "label": "B",
+              "text": "住在這裡可以養一隻小貓。"
+            },
+            {
+              "label": "C",
+              "text": "這個房間只租給女生。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Tiêu đề ghi rõ 「限女性」 (chỉ dành cho nữ) → 只租給女生 (C)."
+        },
+        {
+          "id": 28,
+          "type": "text_choice",
+          "passage_zh": "【慶祝開幕！好茶買一送一】\n時間：10月1日 ～ 10月3日\n活動內容：凡購買大杯珍珠奶茶，就送中杯紅茶一杯。\n※ 每人每天限購兩組",
+          "question_zh": "28. 請根據上面的優惠活動選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "只要買任何飲料都會送紅茶。"
+            },
+            {
+              "label": "B",
+              "text": "這個優惠活動一共只有三天。"
+            },
+            {
+              "label": "C",
+              "text": "一個人一天可以買十組。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Từ 10/1 đến 10/3 → Tổng cộng có 3 ngày (一共只有三天) (B)."
+        },
+        {
+          "id": 29,
+          "type": "text_choice",
+          "passage_zh": "陳經理：\n剛剛王先生打電話來，說他明天上午十點的會議想改到下午兩點，因為他早上要帶小孩去醫院。請您回電給他確認。\n小美",
+          "question_zh": "29. 請根據上面的留言選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "王先生想取消明天的會議。"
+            },
+            {
+              "label": "B",
+              "text": "王先生明天早上沒辦法開會。"
+            },
+            {
+              "label": "C",
+              "text": "陳經理明天早上要帶小孩去醫院。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Ông Vương muốn đổi họp sang chiều vì 「早上要帶小孩去醫院」 → Sáng mai không họp được (B)."
+        },
+        {
+          "id": 30,
+          "type": "text_choice",
+          "passage_zh": "【借書須知】\n每位讀者一次最多可借 5 本書，借期為 14 天。\n如需續借，請於到期前三天上網辦理。\n逾期歸還每本書每天罰款 5 元。",
+          "question_zh": "30. 請根據上面的借書須知選出正確的句子。",
+          "options": [
+            {
+              "label": "A",
+              "text": "一本書最多只能借五天。"
+            },
+            {
+              "label": "B",
+              "text": "晚還書的話需要付罰款。"
+            },
+            {
+              "label": "C",
+              "text": "續借一定要本人到圖書館辦理。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「逾期歸還每本書每天罰款 5 元」 → Trả muộn phải nộp tiền phạt (B)."
+        }
+      ]
+    },
+    {
+      "part_name": "第三部分：填空 (Phần 3: Điền vào chỗ trống)",
+      "description_zh": "說明：在這個部分，每個題組會有一張情境圖片，圖片下面有五個句子。請根據圖片情境，選出最合適的答案。<br><i style='color: #666;'>Hướng dẫn: Ở phần này, mỗi nhóm câu hỏi có một bức tranh tình huống và một đoạn văn ngắn. Hãy chọn từ thích hợp điền vào mỗi chỗ trống.</i>",
+      "questions": [
+        {
+          "id": 31,
+          "type": "text_choice",
+          "passage_zh": "昨天晚上，小張覺得喉嚨很痛，還一直咳嗽。今天早上起床後，他發現自己發燒了，身體非常不舒服，(31) 只好跟公司請假去看醫生。診所裡看病的人很多，他等了半個小時 (32) 輪到他。醫生仔細地幫他檢查以後，說他得了重感冒。醫生開了三天的藥給他，並提醒他 (33) 按時吃藥以外，還要多喝溫水、多休息。小張拿了藥回家，吃過藥 (34) 就馬上上床睡覺了。他希望身體能 (35) 好起來，這樣下週一才能去上班。",
+          "question_image": "images/Test_03/q31_35.jpg",
+          "question_zh": "31. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "所以"
+            },
+            {
+              "label": "B",
+              "text": "雖然"
+            },
+            {
+              "label": "C",
+              "text": "可是"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「所以」 (cho nên) — cơ thể rất khó chịu, cho nên đành xin nghỉ đi khám bác sĩ."
+        },
+        {
+          "id": 32,
+          "type": "text_choice",
+          "question_zh": "32. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "就"
+            },
+            {
+              "label": "B",
+              "text": "才"
+            },
+            {
+              "label": "C",
+              "text": "已經"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「才」 — đợi tận nửa tiếng mới đến lượt (nhấn mạnh sự lâu/muộn dùng 才)."
+        },
+        {
+          "id": 33,
+          "type": "text_choice",
+          "question_zh": "33. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "因為"
+            },
+            {
+              "label": "B",
+              "text": "除了"
+            },
+            {
+              "label": "C",
+              "text": "只要"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Cấu trúc 「除了...以外，還...」 (ngoài uống thuốc đúng giờ ra, còn phải uống nhiều nước ấm và nghỉ ngơi)."
+        },
+        {
+          "id": 34,
+          "type": "text_choice",
+          "question_zh": "34. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "以前"
+            },
+            {
+              "label": "B",
+              "text": "的時候"
+            },
+            {
+              "label": "C",
+              "text": "以後"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: 「吃過藥以後」 (sau khi uống thuốc xong) thì lập tức lên giường ngủ."
+        },
+        {
+          "id": 35,
+          "type": "text_choice",
+          "question_zh": "35. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "快一點"
+            },
+            {
+              "label": "B",
+              "text": "慢一點"
+            },
+            {
+              "label": "C",
+              "text": "晚一點"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「快一點好起來」 (hy vọng cơ thể có thể khỏe lại nhanh một chút)."
+        },
+        {
+          "id": 36,
+          "type": "text_choice",
+          "passage_zh": "這個週末是連續假期，小美打算搭高鐵回南部老家看父母。因為放假的時候人一定很多，她怕現場買不到票，所以一個星期前就先上網 (36) 了。今天一下班，她就拿著行李趕到高鐵站。她先到自動售票機 (37) 車票，然後去便利商店買了一份便當，準備在車上吃。高鐵的速度非常快，(38) 台北到高雄只要一個半小時左右，比開車方便 (39) 了。一想到很快就能吃到媽媽做的飯菜，小美心裡就覺得 (40) 開心。",
+          "question_image": "images/Test_03/q36_40.jpg",
+          "question_zh": "36. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "訂票"
+            },
+            {
+              "label": "B",
+              "text": "退票"
+            },
+            {
+              "label": "C",
+              "text": "賣票"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「訂票」 (đặt vé) — sợ đến nơi không mua được vé nên lên mạng đặt vé trước một tuần."
+        },
+        {
+          "id": 37,
+          "type": "text_choice",
+          "question_zh": "37. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "寄"
+            },
+            {
+              "label": "B",
+              "text": "取"
+            },
+            {
+              "label": "C",
+              "text": "借"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「取車票」 (lấy vé tàu) tại máy bán vé tự động."
+        },
+        {
+          "id": 38,
+          "type": "text_choice",
+          "question_zh": "38. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "離"
+            },
+            {
+              "label": "B",
+              "text": "在"
+            },
+            {
+              "label": "C",
+              "text": "從"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Cấu trúc 「從 A 到 B」 (từ Đài Bắc đến Cao Hùng)."
+        },
+        {
+          "id": 39,
+          "type": "text_choice",
+          "question_zh": "39. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "很多"
+            },
+            {
+              "label": "B",
+              "text": "一點"
+            },
+            {
+              "label": "C",
+              "text": "非常"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Câu so sánh hơn 「比 + B + Tính từ + 很多/多了」 (tiện hơn lái xe rất nhiều)."
+        },
+        {
+          "id": 40,
+          "type": "text_choice",
+          "question_zh": "40. 請選擇正確的詞語：",
+          "options": [
+            {
+              "label": "A",
+              "text": "特別"
+            },
+            {
+              "label": "B",
+              "text": "幾乎"
+            },
+            {
+              "label": "C",
+              "text": "剛才"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: 「特別開心」 (cảm thấy đặc biệt vui vẻ)."
+        }
+      ]
+    },
+    {
+      "part_name": "第四部分：完成段落 (Phần 4: Hoàn thành đoạn văn)",
+      "description_zh": "說明：在這個部分，你會看到一段短文，短文中有五個空格，短文下方有六個選項。請根據短文的上下文，選出最適合該空格的答案。注意，一個選項只能用一次。<br><i style='color: #666;'>Hướng dẫn: Đọc đoạn văn có 5 chỗ trống và 6 lựa chọn. Chọn đáp án phù hợp nhất cho mỗi chỗ trống (mỗi lựa chọn chỉ dùng 1 lần).</i>",
+      "questions": [
+        {
+          "id": 41,
+          "type": "text_choice",
+          "passage_zh": "我以前從來不自己做飯，每天三餐都在外面買。可是最近外面的東西越來越貴，(41)。上個月，我決定開始學做菜。剛開始的時候，(42)，有時候菜炒得太鹹，有時候飯煮得太硬。後來，我每天上網看教學影片，(43)。現在，我已經會做十幾道家常菜了！自己做飯不但比較省錢，(44)。週末的時候，我還會邀請朋友來家裡吃飯，(45)，這讓我非常有成就感。",
+          "question_zh": "41. 請選擇最適合的句子：",
+          "options": [
+            {
+              "label": "A",
+              "text": "而且也比外面的食物健康多了"
+            },
+            {
+              "label": "B",
+              "text": "我連怎麼切菜都不太會"
+            },
+            {
+              "label": "C",
+              "text": "大家都稱讚我做菜很好吃"
+            },
+            {
+              "label": "D",
+              "text": "一個月下來花了不少錢"
+            },
+            {
+              "label": "E",
+              "text": "因為我根本不想學做菜"
+            },
+            {
+              "label": "F",
+              "text": "也常常打電話向媽媽請教"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Giải thích: Đồ ăn ngoài ngày càng đắt → tính ra một tháng tốn không ít tiền (D)."
+        },
+        {
+          "id": 42,
+          "type": "text_choice",
+          "question_zh": "42. 請選擇最適合的句子：",
+          "options": [
+            {
+              "label": "A",
+              "text": "而且也比外面的食物健康多了"
+            },
+            {
+              "label": "B",
+              "text": "我連怎麼切菜都不太會"
+            },
+            {
+              "label": "C",
+              "text": "大家都稱讚我做菜很好吃"
+            },
+            {
+              "label": "D",
+              "text": "一個月下來花了不少錢"
+            },
+            {
+              "label": "E",
+              "text": "因為我根本不想學做菜"
+            },
+            {
+              "label": "F",
+              "text": "也常常打電話向媽媽請教"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: Lúc mới bắt đầu, ngay cả cách thái rau cũng chưa biết, có lúc xào mặn, có lúc nấu cơm cứng (B)."
+        },
+        {
+          "id": 43,
+          "type": "text_choice",
+          "question_zh": "43. 請選擇最適合的句子：",
+          "options": [
+            {
+              "label": "A",
+              "text": "而且也比外面的食物健康多了"
+            },
+            {
+              "label": "B",
+              "text": "我連怎麼切菜都不太會"
+            },
+            {
+              "label": "C",
+              "text": "大家都稱讚我做菜很好吃"
+            },
+            {
+              "label": "D",
+              "text": "一個月下來花了不少錢"
+            },
+            {
+              "label": "E",
+              "text": "因為我根本不想學做菜"
+            },
+            {
+              "label": "F",
+              "text": "也常常打電話向媽媽請教"
+            }
+          ],
+          "correctAnswer": "F",
+          "explanation": "Giải thích: Xem video hướng dẫn trên mạng và cũng thường gọi điện hỏi học kinh nghiệm từ mẹ (F)."
+        },
+        {
+          "id": 44,
+          "type": "text_choice",
+          "question_zh": "44. 請選擇最適合的句子：",
+          "options": [
+            {
+              "label": "A",
+              "text": "而且也比外面的食物健康多了"
+            },
+            {
+              "label": "B",
+              "text": "我連怎麼切菜都不太會"
+            },
+            {
+              "label": "C",
+              "text": "大家都稱讚我做菜很好吃"
+            },
+            {
+              "label": "D",
+              "text": "一個月下來花了不少錢"
+            },
+            {
+              "label": "E",
+              "text": "因為我根本不想學做菜"
+            },
+            {
+              "label": "F",
+              "text": "也常常打電話向媽媽請教"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Giải thích: Cấu trúc 「不但...而且...」 (không những tiết kiệm, mà còn khỏe mạnh hơn đồ ăn ngoài nhiều) (A)."
+        },
+        {
+          "id": 45,
+          "type": "text_choice",
+          "question_zh": "45. 請選擇最適合的句子：",
+          "options": [
+            {
+              "label": "A",
+              "text": "而且也比外面的食物健康多了"
+            },
+            {
+              "label": "B",
+              "text": "我連怎麼切菜都不太會"
+            },
+            {
+              "label": "C",
+              "text": "大家都稱讚我做菜很好吃"
+            },
+            {
+              "label": "D",
+              "text": "一個月下來花了不少錢"
+            },
+            {
+              "label": "E",
+              "text": "因為我根本不想學做菜"
+            },
+            {
+              "label": "F",
+              "text": "也常常打電話向媽媽請教"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Mời bạn đến nhà ăn cơm, mọi người đều khen nấu rất ngon → cảm thấy rất có thành tựu (C)."
+        }
+      ]
+    },
+    {
+      "part_name": "第五部分：閱讀理解 (Phần 5: Đọc hiểu)",
+      "description_zh": "說明：在這個部分，你會看到幾篇短文，每一篇短文後面都有一個問題，請根據短文的內容回答問題。<br><i style='color: #666;'>Hướng dẫn: Đọc từng đoạn văn ngắn và trả lời câu hỏi bên dưới dựa vào nội dung đoạn văn.</i>",
+      "questions": [
+        {
+          "id": 46,
+          "type": "text_choice",
+          "passage_zh": "昨天下午，小文搭捷運回家的時候，不小心把錢包掉在座位上了。回到家以後，她才發現錢包不見了，裡面不但有兩千元現金，還有她的身分證和信用卡，她著急得快哭了。沒想到半小時後，她接到捷運站服務人員的電話，說有一位好心的乘客撿到了她的錢包，並交給了服務台。小文立刻趕回車站拿回錢包，裡面的東西一樣也沒少，她真的非常感謝那位乘客。",
+          "question_zh": "46. 關於小文的錢包，下面哪一個是對的？",
+          "options": [
+            {
+              "label": "A",
+              "text": "錢包裡的現金不見了。"
+            },
+            {
+              "label": "B",
+              "text": "是服務人員在車上撿到的。"
+            },
+            {
+              "label": "C",
+              "text": "最後所有的東西都找回來了。"
+            },
+            {
+              "label": "D",
+              "text": "小文在捷運站裡就發現錢包不見了。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: Đoạn văn ghi 「裡面的東西一樣也沒少」 (đồ bên trong không thiếu thứ gì) → 所有的東西都找回來了 (C)."
+        },
+        {
+          "id": 47,
+          "type": "text_choice",
+          "passage_zh": "現在越來越多人喜歡在網路上買東西，因為只要動動手指，東西就會直接送到家裡，非常方便，而且網路上的價格有時候比商店便宜。不過，網購也有缺點。比如說買衣服的時候，不能先試穿，常常會遇到尺寸不合，或是實品跟照片顏色不一樣的情況，退貨也很麻煩。所以對我來說，買書或日用品我會網購，但買衣服我還是喜歡去實體店面。",
+          "question_zh": "47. 寫文章的人為什麼不喜歡在網路上買衣服？",
+          "options": [
+            {
+              "label": "A",
+              "text": "因為網路上的衣服都太貴了。"
+            },
+            {
+              "label": "B",
+              "text": "因為沒辦法試穿，容易買到不適合的。"
+            },
+            {
+              "label": "C",
+              "text": "因為網路上的衣服種類太少了。"
+            },
+            {
+              "label": "D",
+              "text": "因為送貨的時間太慢了。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「不能先試穿，常常會遇到尺寸不合」 → Không thử được, dễ mua đồ không vừa (B)."
+        },
+        {
+          "id": 48,
+          "type": "text_choice",
+          "passage_zh": "大明最喜歡的歌手下個月要來台灣開演唱會，他好不容易才搶到兩張門票，想約女朋友小美一起去。可是小美看了日期以後，發現演唱會那天剛好是她媽媽的六十歲生日，全家人早就訂好餐廳要幫媽媽慶祝了。小美雖然很遺憾，但也只好告訴大明，她沒辦法去，請大明改約其他朋友一起去吧。",
+          "question_zh": "48. 小美為什麼不能去參加演唱會？",
+          "options": [
+            {
+              "label": "A",
+              "text": "因為她不喜歡那個歌手。"
+            },
+            {
+              "label": "B",
+              "text": "因為大明沒有搶到門票。"
+            },
+            {
+              "label": "C",
+              "text": "因為那天她要幫媽媽過生日。"
+            },
+            {
+              "label": "D",
+              "text": "因為她那天晚上必須加班。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: 「那天剛好是她媽媽的六十歲生日」 → Hôm đó cô ấy phải tổ chức sinh nhật cho mẹ (C)."
+        },
+        {
+          "id": 49,
+          "type": "text_choice",
+          "passage_zh": "王先生今年三十五歲，以前他每天下班回家就坐在沙發上看電視、吃零食，幾乎不運動。去年做健康檢查的時候，醫生說他體重太重了，身體開始出現一些小毛病，建議他改變生活習慣。從那時候開始，王先生每天晚上去公園慢跑三十分鐘，晚餐也少吃油炸的食物。堅持了一年以後，他不但瘦了八公斤，而且每天上班都覺得精神比以前好多了。",
+          "question_zh": "49. 關於王先生，下面哪一個是對的？",
+          "options": [
+            {
+              "label": "A",
+              "text": "他是因為想交新朋友才開始運動的。"
+            },
+            {
+              "label": "B",
+              "text": "他現在每天早上都會去公園慢跑。"
+            },
+            {
+              "label": "C",
+              "text": "他改變習慣後，身體變健康了。"
+            },
+            {
+              "label": "D",
+              "text": "他晚餐現在什麼都不吃。"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Giải thích: 「瘦了八公斤，而且每天上班都覺得精神比以前好多了」 → Sau khi thay đổi thói quen, cơ thể khỏe mạnh hơn (C)."
+        },
+        {
+          "id": 50,
+          "type": "text_choice",
+          "passage_zh": "小安大學畢業後，在台北找到一份薪水不錯的工作，可是台北的房租實在太貴了。為了省錢，她沒有住在市中心，而是選擇租在離公司比較遠的地方。雖然每天上班要轉兩次車，花將近一個小時的時間，但她覺得那裡的環境很安靜，附近也有傳統市場，買東西很便宜。對剛開始工作的小安來說，這樣的生活已經很不錯了。",
+          "question_zh": "50. 小安為什麼選擇住在離公司比較遠的地方？",
+          "options": [
+            {
+              "label": "A",
+              "text": "因為那裡的交通非常方便。"
+            },
+            {
+              "label": "B",
+              "text": "因為那裡的房租比較便宜。"
+            },
+            {
+              "label": "C",
+              "text": "因為她的好朋友都住在那裡。"
+            },
+            {
+              "label": "D",
+              "text": "因為市中心沒有傳統市場。"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Giải thích: 「台北的房租實在太貴了。為了省錢...選擇租在離公司比較遠的地方」 → Vì tiền thuê nhà ở đó rẻ hơn (B)."
+        }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "id": 1,
+      "part": 1,
+      "audio": "audio/Test_03/q1.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "請問，這位先生正在做什麼？\n(A) 他正在買腳踏車。\n(B) 他正在修理腳踏車。\n(C) 他正在騎腳踏車。",
+      "explanation": "(B) Từ khóa: 修理腳踏車 (sửa xe đạp).",
+      "question_image": "images/Listening/Test_03/q1.jpg"
+    },
+    {
+      "id": 2,
+      "part": 1,
+      "audio": "audio/Test_03/q2.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "請問，這些人在做什麼？\n(A) 他們在排隊買電影票。\n(B) 他們在餐廳等位子。\n(C) 他們在車站等公車。",
+      "explanation": "(A) Từ khóa: 排隊買電影票 (xếp hàng mua vé xem phim).",
+      "question_image": "images/Listening/Test_03/q2.jpg"
+    },
+    {
+      "id": 3,
+      "part": 1,
+      "audio": "audio/Test_03/q3.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "請問，這位小姐在郵局做什麼？\n(A) 她在領錢。\n(B) 她在買信封。\n(C) 她在寄包裹。",
+      "explanation": "(C) Từ khóa: 寄包裹 (gửi bưu kiện).",
+      "question_image": "images/Listening/Test_03/q3.jpg"
+    },
+    {
+      "id": 4,
+      "part": 1,
+      "audio": "audio/Test_03/q4.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "請問，路上的交通怎麼樣？\n(A) 路上塞車了。\n(B) 路上沒有車。\n(C) 車子開得很快。",
+      "explanation": "(A) Từ khóa: 塞車了 (kẹt xe rồi).",
+      "question_image": "images/Listening/Test_03/q4.jpg"
+    },
+    {
+      "id": 5,
+      "part": 1,
+      "audio": "audio/Test_03/q5.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "請問，現在是幾點幾分？\n(A) 十一點十五分。\n(B) 十一點四十五分。\n(C) 十二點四十五分。",
+      "explanation": "(B) Từ khóa: 十一點四十五分 (11 giờ 45 phút).",
+      "question_image": "images/Listening/Test_03/q5.jpg"
+    },
+    {
+      "id": 6,
+      "part": 1,
+      "audio": "audio/Test_03/q6.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "請問，她準備去哪裡？\n(A) 她準備去買菜。\n(B) 她準備去醫院。\n(C) 她準備去搭飛機。",
+      "explanation": "(C) Từ khóa: 搭飛機 (đi máy bay).",
+      "question_image": "images/Listening/Test_03/q6.jpg"
+    },
+    {
+      "id": 7,
+      "part": 1,
+      "audio": "audio/Test_03/q7.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "請問，他離開房間前做了什麼？\n(A) 他把燈關掉了。\n(B) 他把門鎖上了。\n(C) 他把窗戶打開了。",
+      "explanation": "(A) Từ khóa: 把燈關掉了 (tắt đèn).",
+      "question_image": "images/Listening/Test_03/q7.jpg"
+    },
+    {
+      "id": 8,
+      "part": 1,
+      "audio": "audio/Test_03/q8.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "請問，桌子上有什麼早餐？\n(A) 麵包和咖啡。\n(B) 包子和豆漿。\n(C) 麵條和紅茶。",
+      "explanation": "(B) Từ khóa: 包子和豆漿 (bánh bao và sữa đậu nành).",
+      "question_image": "images/Listening/Test_03/q8.jpg"
+    },
+    {
+      "id": 9,
+      "part": 1,
+      "audio": "audio/Test_03/q9.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "請問，這位先生怎麼付錢？\n(A) 他付現金。\n(B) 他用手機付錢。\n(C) 他用信用卡刷卡。",
+      "explanation": "(C) Từ khóa: 用信用卡刷卡 (quẹt thẻ tín dụng).",
+      "question_image": "images/Listening/Test_03/q9.jpg"
+    },
+    {
+      "id": 10,
+      "part": 1,
+      "audio": "audio/Test_03/q10.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "請問，他的書桌看起來怎麼樣？\n(A) 非常乾淨整齊。\n(B) 亂七八糟的。\n(C) 桌上什麼都沒有。",
+      "explanation": "(A) Từ khóa: 乾淨整齊 (sạch sẽ gọn gàng).",
+      "question_image": "images/Listening/Test_03/q10.jpg"
+    },
+    {
+      "id": 11,
+      "part": 1,
+      "audio": "audio/Test_03/q11.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "請問，這位小姐怎麼了？\n(A) 她肚子痛。\n(B) 她發燒了。\n(C) 她牙齒痛。",
+      "explanation": "(B) Từ khóa: 發燒了 (bị sốt).",
+      "question_image": "images/Listening/Test_03/q11.jpg"
+    },
+    {
+      "id": 12,
+      "part": 1,
+      "audio": "audio/Test_03/q12.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "請問，這個標誌是什麼意思？\n(A) 這裡不能拍照。\n(B) 這裡不能吃東西。\n(C) 這裡不能抽菸。",
+      "explanation": "(C) Từ khóa: 不能抽菸 (cấm hút thuốc).",
+      "question_image": "images/Listening/Test_03/q12.jpg"
+    },
+    {
+      "id": 13,
+      "part": 1,
+      "audio": "audio/Test_03/q13.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "請問，他們正在做什麼？\n(A) 他們在下棋。\n(B) 他們在打牌。\n(C) 他們在畫畫。",
+      "explanation": "(A) Từ khóa: 下棋 (chơi cờ).",
+      "question_image": "images/Listening/Test_03/q13.jpg"
+    },
+    {
+      "id": 14,
+      "part": 1,
+      "audio": "audio/Test_03/q14.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "請問，媽媽正在做什麼家事？\n(A) 她在洗衣服。\n(B) 她在摺衣服。\n(C) 她在曬衣服。",
+      "explanation": "(B) Từ khóa: 摺衣服 (gấp quần áo).",
+      "question_image": "images/Listening/Test_03/q14.jpg"
+    },
+    {
+      "id": 15,
+      "part": 1,
+      "audio": "audio/Test_03/q15.mp3",
+      "options": [
+        {
+          "label": "A"
+        },
+        {
+          "label": "B"
+        },
+        {
+          "label": "C"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "請問，他為什麼進不去家門？\n(A) 因為門壞了。\n(B) 因為家裡停電了。\n(C) 因為他找不到鑰匙。",
+      "explanation": "(C) Từ khóa: 找不到鑰匙 (không tìm thấy chìa khóa).",
+      "question_image": "images/Listening/Test_03/q15.jpg"
+    },
+    {
+      "id": 16,
+      "part": 2,
+      "audio": "audio/Test_03/q16.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q16_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q16_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q16_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "男：請問捷運站怎麼走？\n女：一直往前走，到第一個路口右轉就到了。",
+      "explanation": "(A) 第一個路口右轉 (rẽ phải ở ngã tư thứ nhất)."
+    },
+    {
+      "id": 17,
+      "part": 2,
+      "audio": "audio/Test_03/q17.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q17_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q17_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q17_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：你頭髮這麼長了，不去理髮店嗎？\n男：我昨天已經去剪短了啊！",
+      "explanation": "(A) 去剪短了 (đã đi cắt ngắn rồi) → Cắt tóc."
+    },
+    {
+      "id": 18,
+      "part": 2,
+      "audio": "audio/Test_03/q18.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q18_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q18_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q18_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：這家店的衣服平常很貴，怎麼今天這麼多人？\n女：因為換季大拍賣，全部打七折。",
+      "explanation": "(B) 打七折 (giảm 30%, còn 70% giá gốc)."
+    },
+    {
+      "id": 19,
+      "part": 2,
+      "audio": "audio/Test_03/q19.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q19_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q19_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q19_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：明天五月十六號，我們要交報告對嗎？\n男：不對，老師說改到後天交。",
+      "explanation": "(C) Mai là 16/5, đổi sang ngày kia (後天) → 17/5."
+    },
+    {
+      "id": 20,
+      "part": 2,
+      "audio": "audio/Test_03/q20.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q20_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q20_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q20_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：外面下大雨了，你沒帶雨傘怎麼辦？\n女：沒關係，我車廂裡有雨衣。",
+      "explanation": "(B) 車廂裡有雨衣 (trong cốp xe có áo mưa)."
+    },
+    {
+      "id": 21,
+      "part": 2,
+      "audio": "audio/Test_03/q21.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q21_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q21_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q21_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：你新租的房間怎麼樣？\n男：雖然不大，但是有個大窗戶，陽光很好。",
+      "explanation": "(A) 有個大窗戶，陽光很好 (có cửa sổ lớn, ánh nắng tốt)."
+    },
+    {
+      "id": 22,
+      "part": 2,
+      "audio": "audio/Test_03/q22.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q22_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q22_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q22_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：這碗麵看起來紅紅的，會不會很辣？\n女：有一點辣，可是非常香。",
+      "explanation": "(B) 這碗麵...有一點辣 (bát mì này hơi cay)."
+    },
+    {
+      "id": 23,
+      "part": 2,
+      "audio": "audio/Test_03/q23.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q23_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q23_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q23_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：你跟你妹妹誰比較高？\n男：以前我比她高，現在我們一樣高了。",
+      "explanation": "(C) 現在我們一樣高了 (bây giờ hai anh em cao bằng nhau)."
+    },
+    {
+      "id": 24,
+      "part": 2,
+      "audio": "audio/Test_03/q24.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q24_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q24_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q24_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：我們搭電梯上五樓吧。\n女：電梯正在維修，只好走樓梯了。",
+      "explanation": "(B) 電梯正在維修，只好走樓梯 (thang máy đang sửa, đành đi thang bộ)."
+    },
+    {
+      "id": 25,
+      "part": 2,
+      "audio": "audio/Test_03/q25.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q25_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q25_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q25_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：你昨晚沒睡好嗎？看起來沒什麼精神。\n男：對啊，我熬夜寫報告，現在好想睡覺。",
+      "explanation": "(A) 熬夜寫報告，好想睡覺 (thức đêm viết báo cáo, rất buồn ngủ)."
+    },
+    {
+      "id": 26,
+      "part": 2,
+      "audio": "audio/Test_03/q26.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q26_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q26_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q26_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "男：今天天氣這麼冷，晚上吃什麼好？\n女：這麼冷的天氣，吃火鍋最適合了！",
+      "explanation": "(A) 吃火鍋最適合了 (ăn lẩu là hợp nhất)."
+    },
+    {
+      "id": 27,
+      "part": 2,
+      "audio": "audio/Test_03/q27.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q27_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q27_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q27_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：老闆，這杯飲料四十五元，給你一百元。\n男：好，找您五十五元。",
+      "explanation": "(A) 給你一百元 (đưa 100 tệ)."
+    },
+    {
+      "id": 28,
+      "part": 2,
+      "audio": "audio/Test_03/q28.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q28_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q28_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q28_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "男：你平常怎麼練習中文聽力？\n女：我每天都在電腦上看中文影片。",
+      "explanation": "(A) 在電腦上看中文影片 (xem video tiếng Trung trên máy tính)."
+    },
+    {
+      "id": 29,
+      "part": 2,
+      "audio": "audio/Test_03/q29.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q29_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q29_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q29_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：小華，你去哪裡了？怎麼這麼久才回來？\n男：我剛才帶小狗去公園散步。",
+      "explanation": "(C) 帶小狗去公園散步 (dắt chó đi dạo công viên)."
+    },
+    {
+      "id": 30,
+      "part": 2,
+      "audio": "audio/Test_03/q30.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q30_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q30_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q30_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：請問去夜市要搭幾號公車？\n女：搭五十號，就在對面站牌等車。",
+      "explanation": "(B) 搭五十號 (đi xe buýt số 50)."
+    },
+    {
+      "id": 31,
+      "part": 3,
+      "audio": "audio/Test_03/q31.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q31_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q31_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q31_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "女：明天早上的火車是幾點？\n男：是七點半出發的。\n女：那我們幾點要在車站集合？\n男：提早半個小時，七點在售票口見吧。\n問：他們約好明天幾點在車站見面？",
+      "explanation": "(B) Tàu chạy 7:30, hẹn sớm nửa tiếng → 7:00 (七點)."
+    },
+    {
+      "id": 32,
+      "part": 3,
+      "audio": "audio/Test_03/q32.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q32_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q32_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q32_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "男：這件白色的外套真好看，你覺得呢？\n女：白色很容易髒，黑色比較好搭配。\n男：可是我已經有兩件黑色的了，那藍色的呢？\n女：藍色也不錯，就買藍色吧。\n問：這位先生最後決定買什麼顏色的外套？",
+      "explanation": "(A) Trắng dễ bẩn, đen có rồi → quyết định mua màu xanh dương (藍色)."
+    },
+    {
+      "id": 33,
+      "part": 3,
+      "audio": "audio/Test_03/q33.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q33_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q33_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q33_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：老闆，蘋果一個多少錢？\n男：一個三十元，柳丁一個二十元。\n女：那我要兩個蘋果，還要一個柳丁。\n男：好的，一共是八十元。\n問：這位小姐買了哪些水果？",
+      "explanation": "(C) 兩個蘋果，一個柳丁 (2 quả táo, 1 quả cam)."
+    },
+    {
+      "id": 34,
+      "part": 3,
+      "audio": "audio/Test_03/q34.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q34_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q34_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q34_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：你最近每天下班都去游泳嗎？\n女：以前是，但最近天氣變冷了，水太冰。\n男：那你現在做什麼運動？\n女：我買了墊子，每天在家裡做瑜伽。\n問：這位小姐現在每天做什麼運動？",
+      "explanation": "(B) Bây giờ tập yoga ở nhà (在家裡做瑜伽)."
+    },
+    {
+      "id": 35,
+      "part": 3,
+      "audio": "audio/Test_03/q35.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q35_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q35_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q35_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "女：奇怪，我的中文字典怎麼不見了？\n男：你是不是忘在書桌上了？\n女：我剛看過了，桌上沒有，書架上也沒有。\n男：啊！會不會還在你的書包裡？你昨天帶去學校了。\n問：這位先生覺得字典可能在哪裡？",
+      "explanation": "(B) Nam đoán ở trong cặp sách (在你的書包裡)."
+    },
+    {
+      "id": 36,
+      "part": 3,
+      "audio": "audio/Test_03/q36.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q36_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q36_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q36_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "男：你覺得這間公寓怎麼樣？\n女：客廳很大，廚房也很乾淨。\n男：那你最滿意哪裡？\n女：我最喜歡它的陽台，可以種花，曬衣服也很方便。\n問：這位小姐最滿意公寓的哪個地方？",
+      "explanation": "(C) Nữ thích nhất là ban công (最喜歡它的陽台)."
+    },
+    {
+      "id": 37,
+      "part": 3,
+      "audio": "audio/Test_03/q37.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q37_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q37_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q37_C.jpg"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：請問去台南的客運票多少錢？\n男：單程三百元，來回票比較便宜，只要五百五十元。\n女：可是我只買單程，我要買兩張。\n男：沒問題，這樣一共六百元。\n問：這位小姐買車票一共花了多少錢？",
+      "explanation": "(C) Vé 1 chiều 300 tệ, mua 2 vé → 600 元 (六百元)."
+    },
+    {
+      "id": 38,
+      "part": 3,
+      "audio": "audio/Test_03/q38.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q38_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q38_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q38_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：中午你想吃什麼？我們叫外送吧。\n女：我想吃義大利麵，可是那家店今天公休。\n男：那吃雞腿便當好不好？又便宜又飽。\n女：好啊，我也滿想吃便當的。\n問：他們中午決定吃什麼？",
+      "explanation": "(B) Quán mì Ý nghỉ, quyết định ăn cơm hộp đùi gà (雞腿便當)."
+    },
+    {
+      "id": 39,
+      "part": 3,
+      "audio": "audio/Test_03/q39.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q39_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q39_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q39_C.jpg"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "女：聽說這個週末有颱風要來。\n男：真的嗎？新聞不是說颱風轉彎了嗎？\n女：剛剛最新消息說，颱風不會進來，只是風會比較大，陰陰的。\n男：太好了，不用擔心下大雨了。\n問：這個週末的天氣最可能是什麼樣子？",
+      "explanation": "(B) Bão không vào, chỉ có gió lớn và trời âm u (風比較大，陰陰的)."
+    },
+    {
+      "id": 40,
+      "part": 3,
+      "audio": "audio/Test_03/q40.mp3",
+      "options": [
+        {
+          "label": "A",
+          "image": "images/Listening/Test_03/q40_A.jpg"
+        },
+        {
+          "label": "B",
+          "image": "images/Listening/Test_03/q40_B.jpg"
+        },
+        {
+          "label": "C",
+          "image": "images/Listening/Test_03/q40_C.jpg"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "男：陳小姐的電話一直打不通，怎麼辦？\n女：她可能正在開會，手機關靜音了。\n男：可是這份資料很急，今天一定要給她。\n女：那你先寄電子郵件給她吧，她開完會就會看到。\n問：這位小姐建議先生怎麼聯絡陳小姐？",
+      "explanation": "(A) Nữ khuyên gửi email trước (寄電子郵件)."
+    },
+    {
+      "id": 41,
+      "part": 4,
+      "audio": "audio/Test_03/q41.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "她想換大一點的尺寸"
+        },
+        {
+          "label": "B",
+          "text": "她覺得價錢太貴了"
+        },
+        {
+          "label": "C",
+          "text": "她不喜歡這件衣服的顏色"
+        },
+        {
+          "label": "D",
+          "text": "衣服上面有破洞"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：不好意思，我昨天在這裡買了一件襯衫，回家試穿發現太緊了，請問可以換嗎？\n男：沒問題，只要吊牌還沒剪掉，發票也有帶來就可以換。\n女：我都帶來了，我想換大一號的。\n男：好的，請您稍等一下，我去倉庫幫您拿。\n問：這位小姐為什麼要換衣服？",
+      "explanation": "(A) Áo mặc bị chật (太緊了), muốn đổi cỡ lớn hơn → 換大一點的尺寸."
+    },
+    {
+      "id": 42,
+      "part": 4,
+      "audio": "audio/Test_03/q42.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "星期三"
+        },
+        {
+          "label": "B",
+          "text": "星期四"
+        },
+        {
+          "label": "C",
+          "text": "星期五"
+        },
+        {
+          "label": "D",
+          "text": "星期六"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "男：小美，你不是說星期四要跟我們去唱歌嗎？\n女：抱歉，我突然想起星期四晚上要補習英文。\n男：那改到星期五晚上好不好？隔天放假，大家比較有空。\n女：星期五太棒了，我一定參加！\n問：他們最後決定星期幾去唱歌？",
+      "explanation": "(C) Thứ Năm bận học thêm, đổi sang thứ Sáu → 星期五."
+    },
+    {
+      "id": 43,
+      "part": 4,
+      "audio": "audio/Test_03/q43.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "在餐廳"
+        },
+        {
+          "label": "B",
+          "text": "在銀行"
+        },
+        {
+          "label": "C",
+          "text": "在圖書館"
+        },
+        {
+          "label": "D",
+          "text": "在診所"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：請問，這本書我借的時間快到了，可是還沒看完，可以多借幾天嗎？\n男：可以，只要沒有其他讀者預約，您可以再續借兩個星期。\n女：太好了，麻煩您幫我辦一下。\n男：好的，請把您的借書證給我。\n問：這段對話最可能發生在哪裡？",
+      "explanation": "(C) Gia hạn mượn sách (續借), đưa thẻ thư viện (借書證) → 在圖書館."
+    },
+    {
+      "id": 44,
+      "part": 4,
+      "audio": "audio/Test_03/q44.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "他忘記帶錢包了"
+        },
+        {
+          "label": "B",
+          "text": "他剛吃飽不餓"
+        },
+        {
+          "label": "C",
+          "text": "他正在減肥"
+        },
+        {
+          "label": "D",
+          "text": "他不喜歡吃甜食"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：我買了很有名的巧克力蛋糕，你快來吃一塊！\n男：看起來好好吃喔，可是我最近不能吃。\n女：為什麼？你平常不是最愛吃甜點嗎？\n男：我胖了五公斤，醫生叫我少吃甜的，我正在減肥呢。\n問：這位先生為什麼不吃蛋糕？",
+      "explanation": "(C) Béo lên 5kg, đang giảm cân (正在減肥)."
+    },
+    {
+      "id": 45,
+      "part": 4,
+      "audio": "audio/Test_03/q45.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "坐公車去"
+        },
+        {
+          "label": "B",
+          "text": "坐捷運去"
+        },
+        {
+          "label": "C",
+          "text": "搭計程車去"
+        },
+        {
+          "label": "D",
+          "text": "走路去"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "男：糟糕，現在已經七點五十了，電影八點就開始了！\n女：我們搭捷運過去還要二十分鐘，一定會遲到。\n男：那怎麼辦？走路更慢。\n女：別猶豫了，我們趕快在路邊攔一輛計程車吧，十分鐘就到了。\n問：他們最後決定怎麼去電影院？",
+      "explanation": "(C) Sợ trễ giờ chiếu phim, gọi taxi (攔計程車) → 搭計程車去."
+    },
+    {
+      "id": 46,
+      "part": 4,
+      "audio": "audio/Test_03/q46.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "房間太吵了"
+        },
+        {
+          "label": "B",
+          "text": "離捷運站太遠"
+        },
+        {
+          "label": "C",
+          "text": "房租太貴了"
+        },
+        {
+          "label": "D",
+          "text": "房間沒有冷氣"
+        }
+      ],
+      "correctAnswer": "A",
+      "transcript": "女：你昨天去看的那間套房，最後決定租了嗎？\n男：沒有，雖然那裡離捷運站很近，家具也都是新的。\n女：那你為什麼不租？\n男：因為它就在大馬路旁邊，晚上車子經過的聲音太大了，我怕睡不著。\n問：這位先生為什麼不租那間套房？",
+      "explanation": "(A) Gần đường lớn, tiếng xe quá ồn sợ không ngủ được → 房間太吵了."
+    },
+    {
+      "id": 47,
+      "part": 4,
+      "audio": "audio/Test_03/q47.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "忘記帶護照"
+        },
+        {
+          "label": "B",
+          "text": "飛機延誤了"
+        },
+        {
+          "label": "C",
+          "text": "走錯登機門"
+        },
+        {
+          "label": "D",
+          "text": "行李太重了"
+        }
+      ],
+      "correctAnswer": "D",
+      "transcript": "男：小姐，不好意思，您的行李箱超過二十公斤了。\n女：啊？超重了嗎？那怎麼辦？\n男：您可以把一些比較重的東西拿出來放在隨身背包裡，不然就得付超重費。\n女：好，我馬上把這幾本書拿出來。\n問：這位小姐在機場遇到了什麼問題？",
+      "explanation": "(D) Vali vượt quá 20kg (超過二十公斤 / 超重了) → 行李太重了."
+    },
+    {
+      "id": 48,
+      "part": 4,
+      "audio": "audio/Test_03/q48.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "兩個人"
+        },
+        {
+          "label": "B",
+          "text": "三個人"
+        },
+        {
+          "label": "C",
+          "text": "四個人"
+        },
+        {
+          "label": "D",
+          "text": "五個人"
+        }
+      ],
+      "correctAnswer": "C",
+      "transcript": "女：你好，請問還有位子嗎？\n男：請問幾位呢？\n女：目前只有我跟朋友兩個人，但等一下還有另外兩位同事會過來。\n男：沒問題，那我幫您安排一張四人桌，這邊請。\n問：他們總共有幾個人要吃飯？",
+      "explanation": "(C) Hiện có 2 người, lát nữa thêm 2 đồng nghiệp → 四個人."
+    },
+    {
+      "id": 49,
+      "part": 4,
+      "audio": "audio/Test_03/q49.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "考試考得不好"
+        },
+        {
+          "label": "B",
+          "text": "沒找到好工作"
+        },
+        {
+          "label": "C",
+          "text": "找不到實習機會"
+        },
+        {
+          "label": "D",
+          "text": "還沒寫完論文"
+        }
+      ],
+      "correctAnswer": "D",
+      "transcript": "男：你快畢業了，最近都在忙什麼？\n女：我每天都在圖書館查資料、寫論文，快累死了。\n男：工作找好了嗎？\n女：工作已經錄取了，但論文沒寫完就沒辦法畢業啊！\n問：這位小姐現在最擔心什麼事？",
+      "explanation": "(D) Có việc rồi nhưng chưa viết xong luận văn (論文沒寫完) thì không tốt nghiệp được."
+    },
+    {
+      "id": 50,
+      "part": 4,
+      "audio": "audio/Test_03/q50.mp3",
+      "options": [
+        {
+          "label": "A",
+          "text": "去醫院看病"
+        },
+        {
+          "label": "B",
+          "text": "去拿包裹"
+        },
+        {
+          "label": "C",
+          "text": "去買菜"
+        },
+        {
+          "label": "D",
+          "text": "去接小孩"
+        }
+      ],
+      "correctAnswer": "B",
+      "transcript": "男：老婆，我等一下要去超市買菜，家裡還缺什麼嗎？\n女：牛奶快喝完了，你順便買兩瓶。對了，你經過便利商店時，幫我領一下網購的包裹好嗎？\n男：好，那我先去領包裹，再去買菜。\n女：謝謝你，路上騎車小心喔！\n問：這位先生出門後最先要做什麼事？",
+      "explanation": "(B) Nam nói: 先去領包裹，再去買菜 (lấy bưu kiện trước, mua rau sau) → 去拿包裹."
+    }
+  ]
+}
