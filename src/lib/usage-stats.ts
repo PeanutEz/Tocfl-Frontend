@@ -1,23 +1,28 @@
-import type { User } from "firebase/auth";
-import { firebaseAuth } from "./firebase";
+import { db, type SessionUser as User } from "@/lib/db";
 
 // Đếm số lần đăng nhập và số lần vào từng tab của mỗi học viên, gộp vào MỘT document UsageStats_TOCFL/{email}:
-//   { email, logins, tabs: { dict, topic, grammar, speak, radicals, translate } }
-// App quản trị (Tocfl_Admin) đọc đúng cấu trúc này. Không ghi thời gian, từ khoá hay nhật ký từng thao tác.
+//   { email, logins, tabs: { dict, topic, grammar, speak, radicals, translate },
+//     months: { "YYYY-MM": { logins, tabs: { ... } } }, lastMonth: "YYYY-MM" }
+// logins / tabs là tổng từ trước tới nay; months tách cùng số đó theo tháng (giờ máy học viên) để Admin lọc theo tháng / năm.
+// Mỗi lần ghi chỉ đụng MỘT tháng và ghi tháng đó vào lastMonth: Rules dùng lastMonth để kiểm tra tháng được ghi.
+// App quản trị (Tocfl_Admin) đọc đúng cấu trúc này, Rules (Tocfl_Admin/firestore.rules) kiểm tra nó.
+// Không ghi mốc giờ, từ khoá hay nhật ký từng thao tác.
 //
-// Số đếm cộng dồn trong localStorage (theo uid) rồi gửi gộp một lần, nên mỗi phiên chỉ tốn khoảng 1–3 lượt ghi Firestore.
+// Số đếm cộng dồn trong localStorage (theo uid) rồi gửi gộp một lần, nên mỗi phiên chỉ tốn khoảng 1–3 lượt ghi.
+// Ghi qua db.usage.increment() (lib/db): Firestore setDoc merge + increment(), hoặc hàm RPC usage_stats_increment của Supabase.
 // Không ghi gì lúc đóng tab: phần chưa gửi nằm lại trong localStorage, lần mở sau gửi tiếp.
-const USAGE_COLLECTION = "UsageStats_TOCFL";
-
 export const TAB_IDS = ["dict", "topic", "grammar", "speak", "radicals", "translate"] as const;
 export type TabId = (typeof TAB_IDS)[number];
 
 type Counts = { logins: number; tabs: Partial<Record<TabId, number>> };
+/** Số đếm chưa gửi, tách theo tháng: "YYYY-MM" -> số đếm. */
+type Pending = Record<string, Counts>;
 
 const FIRST_FLUSH_MS = 30_000; // lần gửi đầu sau khi mở trang; cũng là khoảng gom tối thiểu
 const FLUSH_INTERVAL_MS = 10 * 60_000;
 
-// Giữ dưới trần của Tocfl_Admin/firestore.rules (logins +50, mỗi tab +500 trong một lần ghi). Phần dư để lần gửi sau.
+// Giữ dưới trần của Tocfl_Admin/firestore.rules (logins +50, mỗi tab +500 trong một lần ghi, tính cho tổng của mọi tháng
+// gửi trong lần đó nên từng tháng cũng dưới trần). Phần dư để lần gửi sau.
 const MAX_LOGINS_PER_FLUSH = 40;
 const MAX_TAB_PER_FLUSH = 400;
 // localStorage sửa được bằng tay: số vô lý thì cắt bớt
@@ -30,11 +35,46 @@ const PENDING_PREFIX = "usagePending:";
 const memoryPending = new Map<string, string>();
 
 const isEmpty = (c: Counts) => !c.logins && TAB_IDS.every((id) => !c.tabs[id]);
+const isEmptyPending = (p: Pending) => Object.values(p).every(isEmpty);
 
 const toCount = (v: unknown) =>
   typeof v === "number" && Number.isFinite(v) && v >= 1 ? Math.min(Math.floor(v), MAX_PENDING) : 0;
 
-function loadPending(uid: string): Counts {
+const MONTH_RE = /^20\d{2}-(0[1-9]|1[0-2])$/;
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+/** Tháng theo giờ máy học viên, dạng "YYYY-MM". `offset`: lùi / tiến bao nhiêu tháng. */
+function monthKey(offset = 0, now = new Date()): string {
+  const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+}
+
+function toCounts(data: unknown): Counts {
+  const raw = (data ?? {}) as { logins?: unknown; tabs?: Record<string, unknown> };
+  const counts: Counts = { logins: toCount(raw.logins), tabs: {} };
+  for (const id of TAB_IDS) {
+    const n = toCount(raw.tabs?.[id]);
+    if (n) counts.tabs[id] = n;
+  }
+  return counts;
+}
+
+function addCounts(into: Counts, delta: Counts): void {
+  into.logins += delta.logins;
+  for (const id of TAB_IDS) {
+    const n = delta.tabs[id];
+    if (n) into.tabs[id] = (into.tabs[id] ?? 0) + n;
+  }
+}
+
+function mergePending(into: Pending, delta: Pending): void {
+  for (const [month, counts] of Object.entries(delta)) {
+    if (isEmpty(counts)) continue;
+    addCounts((into[month] ??= { logins: 0, tabs: {} }), counts);
+  }
+}
+
+function loadPending(uid: string): Pending {
   const key = PENDING_PREFIX + uid;
   let raw: string | null = null;
   try {
@@ -42,23 +82,27 @@ function loadPending(uid: string): Counts {
   } catch {
     // localStorage bị chặn: dùng bản trong bộ nhớ
   }
-  const counts: Counts = { logins: 0, tabs: {} };
+  const pending: Pending = {};
   try {
     const data = JSON.parse(raw ?? memoryPending.get(key) ?? "null");
-    counts.logins = toCount(data?.logins);
-    for (const id of TAB_IDS) {
-      const n = toCount(data?.tabs?.[id]);
-      if (n) counts.tabs[id] = n;
+    if (data && typeof data === "object" && data.months && typeof data.months === "object") {
+      for (const [month, counts] of Object.entries(data.months as Record<string, unknown>)) {
+        if (MONTH_RE.test(month)) mergePending(pending, { [month]: toCounts(counts) });
+      }
+    } else if (data) {
+      // Bản cũ chưa tách tháng ({ logins, tabs }): tính vào tháng này
+      mergePending(pending, { [monthKey()]: toCounts(data) });
     }
   } catch {
     // Nội dung hỏng: coi như chưa có gì, lần ghi sau sẽ thay bằng dữ liệu đúng
   }
-  return counts;
+  return pending;
 }
 
-function savePending(uid: string, counts: Counts): void {
+function savePending(uid: string, pending: Pending): void {
   const key = PENDING_PREFIX + uid;
-  const raw = isEmpty(counts) ? null : JSON.stringify(counts);
+  const months = Object.fromEntries(Object.entries(pending).filter(([, c]) => !isEmpty(c)));
+  const raw = Object.keys(months).length ? JSON.stringify({ months }) : null;
   memoryPending.delete(key);
   try {
     if (raw === null) localStorage.removeItem(key);
@@ -74,30 +118,42 @@ function savePending(uid: string, counts: Counts): void {
   }
 }
 
-function addPending(uid: string, delta: Counts): void {
-  const counts = loadPending(uid);
-  counts.logins += delta.logins;
-  for (const id of TAB_IDS) {
-    const n = delta.tabs[id];
-    if (n) counts.tabs[id] = (counts.tabs[id] ?? 0) + n;
-  }
-  savePending(uid, counts);
+/** Cộng thêm vào số chưa gửi; không ghi rõ tháng thì tính vào tháng hiện tại. */
+function addPending(uid: string, delta: Counts | Pending): void {
+  const pending = loadPending(uid);
+  mergePending(pending, "logins" in delta ? { [monthKey()]: delta as Counts } : (delta as Pending));
+  savePending(uid, pending);
 }
 
-/** Lấy ra phần sẽ gửi (đồng bộ, để hai tab trình duyệt không gửi trùng), phần vượt trần để lại. */
-function takePending(uid: string): Counts {
+/**
+ * Lấy ra phần sẽ gửi (đồng bộ, để hai tab trình duyệt không gửi trùng): MỘT tháng, cũ nhất trước; phần vượt trần
+ * và các tháng khác để lần gửi sau. Rules chỉ nhận tháng trước, tháng này và tháng sau: tháng cũ hơn (học viên lâu
+ * không mở trang) gộp vào tháng trước.
+ */
+function takePending(uid: string): { month: string; counts: Counts } | null {
   const rest = loadPending(uid);
-  const taken: Counts = { logins: Math.min(rest.logins, MAX_LOGINS_PER_FLUSH), tabs: {} };
-  rest.logins -= taken.logins;
-  for (const id of TAB_IDS) {
-    const have = rest.tabs[id] ?? 0;
-    const n = Math.min(have, MAX_TAB_PER_FLUSH);
-    if (!n) continue;
-    taken.tabs[id] = n;
-    rest.tabs[id] = have - n;
+  const oldest = monthKey(-1);
+  for (const month of Object.keys(rest)) {
+    if (month >= oldest) continue;
+    mergePending(rest, { [oldest]: rest[month] });
+    delete rest[month];
   }
-  if (!isEmpty(taken)) savePending(uid, rest);
-  return taken;
+
+  const month = Object.keys(rest)
+    .filter((m) => !isEmpty(rest[m]))
+    .sort()[0];
+  if (!month) return null;
+  const have = rest[month];
+  const counts: Counts = { logins: Math.min(have.logins, MAX_LOGINS_PER_FLUSH), tabs: {} };
+  have.logins -= counts.logins;
+  for (const id of TAB_IDS) {
+    const n = Math.min(have.tabs[id] ?? 0, MAX_TAB_PER_FLUSH);
+    if (!n) continue;
+    counts.tabs[id] = n;
+    have.tabs[id] = (have.tabs[id] ?? 0) - n;
+  }
+  savePending(uid, rest);
+  return { month, counts };
 }
 
 // --- Cờ "đã đếm trong phiên này" (sessionStorage, theo uid): tải lại trang không đếm thêm ---
@@ -126,7 +182,7 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 let lastFlush: number | null = null;
 let queue: Promise<void> = Promise.resolve();
 
-const isCurrent = (user: User) => firebaseAuth().currentUser?.uid === user.uid;
+const isCurrent = (user: User) => db.auth.currentUser()?.uid === user.uid;
 
 function clearTimer(): void {
   if (timer !== null) clearTimeout(timer);
@@ -134,7 +190,7 @@ function clearTimer(): void {
 }
 
 function scheduleFlush(user: User): void {
-  if (timer !== null || isEmpty(loadPending(user.uid))) return;
+  if (timer !== null || isEmptyPending(loadPending(user.uid))) return;
   const wait = lastFlush === null ? 0 : lastFlush + FLUSH_INTERVAL_MS - Date.now();
   timer = setTimeout(() => {
     timer = null;
@@ -144,30 +200,20 @@ function scheduleFlush(user: User): void {
 
 async function sendPending(user: User): Promise<void> {
   // Đã đăng xuất hoặc đổi tài khoản thì không gửi: số đếm vẫn nằm trong localStorage của đúng uid này
-  if (!user.email || !isCurrent(user) || isEmpty(loadPending(user.uid))) return;
+  if (!user.email || !isCurrent(user) || isEmptyPending(loadPending(user.uid))) return;
   lastFlush = Date.now();
-  let taken: Counts | null = null;
+  let taken: { month: string; counts: Counts } | null = null;
   try {
-    const { doc, getFirestore, increment, setDoc } = await import("firebase/firestore/lite");
+    await db.usage.prepare();
     if (!isCurrent(user)) return;
-    taken = takePending(user.uid); // từ đây tới setDoc() không được có await
-    if (isEmpty(taken)) return; // tab khác vừa gửi xong
+    taken = takePending(user.uid); // từ đây tới lúc gửi (increment) không được có await
+    if (!taken) return; // tab khác vừa gửi xong
 
-    const email = user.email.toLowerCase();
-    const tabs = Object.fromEntries(Object.entries(taken.tabs).map(([id, n]) => [id, increment(n)]));
-    // merge + increment lồng trong `tabs` chỉ đụng tới đúng các tab có mặt, số của tab khác giữ nguyên
-    await setDoc(
-      doc(getFirestore(), USAGE_COLLECTION, email),
-      {
-        email,
-        ...(taken.logins ? { logins: increment(taken.logins) } : {}),
-        ...(Object.keys(tabs).length ? { tabs } : {}),
-      },
-      { merge: true },
-    );
+    // Cùng số cộng vào tổng và vào tháng; chỉ đụng đúng tab / tháng có mặt
+    await db.usage.increment(user.email.toLowerCase(), taken.month, taken.counts);
   } catch (e) {
     // Hết hạn mức, mất mạng, Rules từ chối: trả số đếm lại, đợi lượt sau (không báo học viên)
-    if (taken) addPending(user.uid, taken);
+    if (taken) addPending(user.uid, { [taken.month]: taken.counts });
     console.warn("Chưa gửi được số lượt sử dụng, sẽ thử lại sau:", e);
   }
 }

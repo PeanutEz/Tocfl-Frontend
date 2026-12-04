@@ -469,3 +469,14 @@ img {
     linear-gradient(45deg, transparent calc(50% - 0.5px), var(--color-sand-light) 50%, transparent calc(50% + 0.5px)),
     linear-gradient(-45deg, transparent calc(50% - 0.5px), var(--color-sand-light) 50%, transparent calc(50% + 0.5px));
 }
+
+/* ---------- Điều hướng (components/layout/AppHeader, TabBar, MobileMenu) ----------
+   Viền focus khi dùng bàn phím: mặc định màu brand; trên nền đỏ (class .on-brand: header, thanh dính) thì viền trắng.
+   :where() giữ độ ưu tiên thấp để component tự đặt focus-visible:outline-none vẫn thắng. */
+:where(a, button, [role="menuitem"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+:where(.on-brand) :where(a, button):focus-visible {
+  outline-color: #fff;
+}

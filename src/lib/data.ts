@@ -46,7 +46,17 @@ const CACHE_CLEARED_FLAG = "cache-cleared";
  * Không đụng tới localStorage (lựa chọn giao diện) và IndexedDB (phiên đăng nhập Firebase).
  */
 export async function clearAppCache(): Promise<void> {
-  const files = new Set(["dictionary-a1.json", "dictionary-a2.json", "dialogues.json", ...cache.keys()]);
+  // Kèm dữ liệu khu Luyện tập (lib/practice/vocab.ts, lib/practice/exams.ts) có cache riêng
+  const files = new Set([
+    "dictionary-a1.json",
+    "dictionary-a2.json",
+    "dialogues.json",
+    "vocab-a1.json",
+    "vocab-a2.json",
+    "exams/A_1.json",
+    "exams/A_2.json",
+    ...cache.keys(),
+  ]);
   cache.clear();
 
   if (typeof caches !== "undefined") {

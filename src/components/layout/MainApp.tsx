@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { signOut } from "firebase/auth";
 import { useUser } from "@/components/auth/AuthGate";
-import { ArrowUp, BookOpen, Grid3x3, Languages, LayoutGrid, Menu, MessagesSquare, Puzzle, type LucideIcon } from "lucide-react";
+import { ArrowUp, Menu } from "lucide-react";
 import { toast } from "sonner";
-import { firebaseAuth } from "@/lib/firebase";
+import { db } from "@/lib/db";
 import { requestSessionCheck } from "@/lib/account-status";
 import { countOpeningTab, countTab, flushUsage, TAB_IDS, type TabId } from "@/lib/usage-stats";
 import { restoreLastPage, saveLastPage } from "@/lib/last-page";
@@ -20,7 +19,7 @@ import { stopSpeaking } from "@/lib/speech";
 import type { Word } from "@/types";
 import SearchBox, { type Suggestion } from "@/components/ui/SearchBox";
 import MobileMenu from "./MobileMenu";
-import AccountMenu from "./AccountMenu";
+import AppHeader from "./AppHeader";
 import SettingsDialog from "./SettingsDialog";
 import TabBar from "./TabBar";
 import Footer from "./Footer";
@@ -30,21 +29,8 @@ import TopicTab, { pageOfTopic } from "@/components/topics/TopicTab";
 import GrammarTab from "@/components/grammar/GrammarTab";
 import RadicalsTab from "@/components/radicals/RadicalsTab";
 import DialogueTab, { type DialogueFocus } from "@/components/dialogue/DialogueTab";
-import FullscreenToggle from "@/components/ui/FullscreenToggle";
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import PracticeButton from "@/components/ui/PracticeButton";
-import BrandLogo from "@/components/ui/BrandLogo";
-import InstallAppButton from "@/components/ui/InstallAppButton";
-import FeedbackPanda from "@/components/ui/FeedbackPanda";
 
-const TABS: { id: TabId; label: string; short?: string; icon: LucideIcon }[] = [
-  { id: "dict", label: "Từ điển", icon: BookOpen },
-  { id: "topic", label: "Từ vựng theo chủ đề", short: "Chủ đề", icon: LayoutGrid },
-  { id: "grammar", label: "Ngữ pháp", icon: Puzzle },
-  { id: "speak", label: "Hội thoại & đoạn văn", short: "Hội thoại", icon: MessagesSquare },
-  { id: "radicals", label: "214 Bộ thủ", short: "Bộ thủ", icon: Grid3x3 },
-  { id: "translate", label: "Dịch", icon: Languages },
-];
+import { DICT_TABS } from "./nav";
 
 /** Lúc đăng xuất, chờ gửi số đếm lượt sử dụng tối đa chừng này. */
 const LOGOUT_FLUSH_MAX_MS = 1500;
@@ -207,7 +193,7 @@ export default function MainApp() {
     // Gửi số đếm còn lại khi vẫn còn quyền ghi, nhưng không để học viên chờ lâu
     await Promise.race([flushUsage(user), new Promise((resolve) => setTimeout(resolve, LOGOUT_FLUSH_MAX_MS))]);
     try {
-      await signOut(firebaseAuth());
+      await db.auth.signOut();
       clearMyProfile();
       toast("Bạn đã đăng xuất", { description: "Hẹn gặp lại ở buổi ôn tập tới!" });
     } catch {
@@ -311,36 +297,20 @@ export default function MainApp() {
   }
   return (
     <div className="mx-auto w-full max-w-[1400px] rounded-lg bg-surface p-2 shadow-[0_5px_15px_rgba(0,0,0,0.1)] sm:w-[96%] sm:p-5">
-      <header className="rounded-t-lg bg-brand px-4 pt-3 text-center text-white sm:px-5 sm:pt-4">
-        <div className="mb-1 flex items-center justify-center gap-3 sm:justify-between">
-          <span className="shrink-0 whitespace-nowrap rounded bg-white/15 px-2.5 py-1 text-xs font-semibold tracking-wide lg:text-sm">國立臺南大學 NUTN</span>
-          {/* Màn hình nhỏ dùng menu hamburger nên chỉ hiện từ sm trở lên */}
-          <div className="hidden min-w-0 items-center gap-2 sm:flex">
-            <PracticeButton />
-            <InstallAppButton variant="header" />
-            <FullscreenToggle />
-            <ThemeToggle />
-            <AccountMenu
-              name={displayName}
-              email={user.email ?? ""}
-              signingOut={signingOut}
-              onLogout={handleLogout}
-              onOpenSettings={() => setSettingsOpen(true)}
-            />
-          </div>
-        </div>
-
-        <h1 className="flex items-center justify-center gap-2 text-[22px] font-bold leading-tight sm:gap-2.5 sm:text-[28px]">
-          <BrandLogo tone="plain" size={34} className="sm:h-11 sm:w-11" />
-          Maomi Chinese Dictionary
-        </h1>
-      </header>
+      <AppHeader
+        section="dict"
+        name={displayName}
+        email={user.email ?? ""}
+        signingOut={signingOut}
+        onLogout={handleLogout}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
 
       {/* Thanh tìm kiếm + tab: dính lên đầu màn hình khi cuộn xuống.
           Màn hình nhỏ: một hàng gồm nút menu + ô tìm kiếm, các tab nằm trong menu trượt. */}
       <div
         ref={stickyRef}
-        className={`sticky top-0 z-40 rounded-b-lg bg-brand px-2.5 pb-2.5 pt-2.5 text-center text-white transition-shadow sm:px-4 sm:py-2.5 ${
+        className={`on-brand sticky top-0 z-40 rounded-b-lg bg-brand/95 px-2.5 py-2.5 text-center text-white backdrop-blur-md backdrop-saturate-150 transition-shadow sm:px-4 ${
           scrolled ? "shadow-[0_8px_24px_rgba(0,0,0,0.25)]" : ""
         }`}
       >
@@ -389,13 +359,14 @@ export default function MainApp() {
           </div>
         </div>
 
-        <TabBar tabs={TABS} current={tab} onSelect={switchTab} />
+        <TabBar tabs={DICT_TABS} current={tab} onSelect={switchTab} />
       </div>
 
       <MobileMenu
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
-        tabs={TABS}
+        section="dict"
+        tabs={DICT_TABS}
         current={tab}
         onSelect={(id) => {
           setMenuOpen(false);
@@ -449,9 +420,7 @@ export default function MainApp() {
         </div>
       </main>
 
-      <Footer onSelectTab={switchTab} />
-
-      <FeedbackPanda />
+      <Footer section="dict" onSelectTab={(id) => switchTab(id as TabId)} />
 
       <button
         type="button"

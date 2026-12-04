@@ -1,8 +1,10 @@
-import { firebaseAuth } from "./firebase";
+import { apiBase, db, DB_PROVIDER } from "@/lib/db";
 
 // Gọi API dịch của Worker (`worker/index.ts`). Key Azure nằm ở Worker, không nằm trong bundle.
 // Khi chạy `next dev`, đặt NEXT_PUBLIC_TRANSLATE_API=http://127.0.0.1:8787/api/translate và chạy `npm run dev:worker`.
 const API_URL = process.env.NEXT_PUBLIC_TRANSLATE_API || "/api/translate";
+/** Bản "api": Worker đọc cookie access-token, không cần header Authorization. */
+const COOKIE_AUTH = DB_PROVIDER === "api";
 
 export const MAX_TRANSLATE_CHARS = 100;
 
@@ -33,15 +35,15 @@ export class TranslateError extends Error {
 }
 
 export async function translateText(text: string, from: SourceLang, to: TargetLang, signal?: AbortSignal): Promise<TranslateResult> {
-  const user = firebaseAuth().currentUser;
-  if (!user) throw new TranslateError("unauthorized");
-  const token = await user.getIdToken();
+  const token = await db.auth.getIdToken();
+  if (!token) throw new TranslateError("unauthorized");
 
   let res: Response;
   try {
-    res = await fetch(API_URL, {
+    res = await fetch(COOKIE_AUTH ? `${apiBase()}/api/translate` : API_URL, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: COOKIE_AUTH ? { "Content-Type": "application/json" } : { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      credentials: COOKIE_AUTH ? "include" : "same-origin",
       body: JSON.stringify({ text, from, to }),
       signal,
     });

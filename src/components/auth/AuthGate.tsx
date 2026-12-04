@@ -1,12 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import { onAuthStateChanged, signOut, type User } from "firebase/auth";
 import { TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import LoadingScreen, { LOADING_MIN_MS } from "@/components/ui/LoadingScreen";
 import { isBlocked, isSessionGone, onSessionCheckRequest } from "@/lib/account-status";
-import { firebaseAuth, isFirebaseConfigured } from "@/lib/firebase";
+import { db, type SessionUser as User } from "@/lib/db";
 import { countLogin, endOtherSessions } from "@/lib/usage-stats";
 import LoginScreen from "./LoginScreen";
 
@@ -55,7 +54,7 @@ function useCopyProtection() {
  */
 export default function AuthGate({ children }: { children: React.ReactNode }) {
   // undefined = đang kiểm tra phiên đăng nhập
-  const [user, setUser] = useState<User | null | undefined>(isFirebaseConfigured ? undefined : null);
+  const [user, setUser] = useState<User | null | undefined>(db.auth.configured ? undefined : null);
   // Giữ màn hình chờ ít nhất LOADING_MIN_MS để hiệu ứng chữ M chạy trọn, không bị chớp
   const [minDelayDone, setMinDelayDone] = useState(false);
   useCopyProtection();
@@ -66,15 +65,15 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!isFirebaseConfigured) return;
-    return onAuthStateChanged(firebaseAuth(), (u) => {
+    if (!db.auth.configured) return;
+    return db.auth.onUserChanged((u) => {
       setUser(u);
       endOtherSessions(u?.uid ?? null);
     });
   }, []);
 
   // Bị khoá / xoá từ app quản trị thì tự thoát: kiểm tra lúc mở, mỗi lần quay lại tab trình duyệt
-  // và mỗi lần chuyển tab trong app (requestSessionCheck). user.reload() không tốn lượt đọc Firestore.
+  // và mỗi lần chuyển tab trong app (requestSessionCheck). Hỏi lại máy chủ đăng nhập không tốn lượt đọc cơ sở dữ liệu.
   useEffect(() => {
     if (!user) return;
     let active = true;
@@ -82,7 +81,7 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     const kick = () => {
       if (!active) return;
       active = false;
-      void signOut(firebaseAuth());
+      void db.auth.signOut();
       toast.error("Bạn đã bị đăng xuất", { description: "Tài khoản đã bị khoá, xoá hoặc đổi mật khẩu." });
     };
     const recheck = async () => {
@@ -105,15 +104,15 @@ export default function AuthGate({ children }: { children: React.ReactNode }) {
     };
   }, [user]);
 
-  if (!isFirebaseConfigured) {
+  if (!db.auth.configured) {
     return (
       <div className="mx-auto mt-24 max-w-xl rounded-lg bg-surface p-8 text-base shadow">
         <div className="mb-3 flex items-center gap-2 text-lg font-semibold text-danger">
-          <TriangleAlert size={22} /> Thiếu cấu hình Firebase
+          <TriangleAlert size={22} /> Thiếu cấu hình {db.label}
         </div>
         <p>
           Tạo file <code className="rounded bg-page px-1">.env.local</code> với các biến{" "}
-          <code className="rounded bg-page px-1">NEXT_PUBLIC_FIREBASE_*</code> rồi khởi động lại server.
+          <code className="rounded bg-page px-1">{db.auth.envHint}</code> rồi khởi động lại server.
         </p>
       </div>
     );

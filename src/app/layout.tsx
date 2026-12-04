@@ -25,7 +25,7 @@ const mali = Mali({
 
 export const metadata: Metadata = {
   title: "Maomi Dictionary · NUTN",
-  description: "Từ điển Hoa – Việt và luyện thi TOCFL cho sinh viên Đại học Quốc gia Đài Nam (NUTN).",
+  description: "Từ điển Hoa – Việt, luyện gõ, luyện đọc và luyện thi TOCFL cho sinh viên Đại học Quốc gia Đài Nam (NUTN).",
   appleWebApp: { capable: true, title: "Maomi Từ điển", statusBarStyle: "default" },
 };
 

@@ -1,16 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ChevronRight, ExternalLink, GraduationCap, LogOut, MessageSquareHeart, Settings, UserRound, X, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ChevronRight, LogOut, MessageSquareHeart, Settings, UserRound, X } from "lucide-react";
 import ThemeSwitch from "@/components/ui/ThemeSwitch";
 import InstallAppButton from "@/components/ui/InstallAppButton";
 import BrandLogo from "@/components/ui/BrandLogo";
-import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
+import { FEEDBACK_FORM_URL } from "@/lib/links";
+import { DICT_TABS, PRACTICE_TABS, SECTIONS, tabHref, type NavTab, type SectionId } from "./nav";
 
 type Props = {
   open: boolean;
   onClose: () => void;
-  tabs: { id: string; label: string; icon: LucideIcon }[];
+  /** Khu đang mở (Từ điển / Luyện tập). */
+  section: SectionId;
+  /** Tab con của khu đang mở. */
+  tabs: readonly NavTab[];
   current: string;
   onSelect: (id: string) => void;
   /** Họ tên (chưa có thì là email). */
@@ -21,11 +26,17 @@ type Props = {
   onOpenSettings: () => void;
 };
 
-/** Menu trượt từ trái cho màn hình nhỏ: chuyển tab, xem tài khoản, đăng xuất. */
-export default function MobileMenu({ open, onClose, tabs, current, onSelect, name, email, signingOut, onLogout, onOpenSettings }: Props) {
+/** Menu trượt từ trái cho màn hình nhỏ: chuyển khu, chuyển tab, xem tài khoản, đăng xuất. */
+export default function MobileMenu({ open, onClose, section, tabs, current, onSelect, name, email, signingOut, onLogout, onOpenSettings }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  // Khu đang xem trong menu (có thể khác khu đang mở); mỗi lần mở menu quay về khu hiện tại
+  const [viewing, setViewing] = useState<SectionId>(section);
+  useEffect(() => {
+    if (open) setViewing(section);
+  }, [open, section]);
+  const viewTabs: readonly NavTab[] = viewing === section ? tabs : viewing === "dict" ? DICT_TABS : PRACTICE_TABS;
 
   useEffect(() => {
     if (!open) return;
@@ -60,7 +71,7 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, nam
           <div className="flex items-center gap-2.5">
             <BrandLogo tone="plain" size={40} />
             <div>
-              <p className="text-lg font-bold leading-tight">Maomi Dictionary</p>
+              <p className="text-lg font-bold leading-tight">Maomi Chinese</p>
               <p className="text-xs text-white/75">國立臺南大學 NUTN</p>
             </div>
           </div>
@@ -69,26 +80,47 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, nam
             type="button"
             onClick={onClose}
             aria-label="Đóng menu"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full hover:bg-white/15"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
           >
             <X size={22} />
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto p-3" aria-label="Chức năng">
-          <p className="px-2 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-muted">Chức năng</p>
-          {tabs.map(({ id, label, icon: Icon }) => {
-            const active = id === current;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onSelect(id)}
-                aria-current={active ? "page" : undefined}
-                className={`mb-1 flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-3 text-left text-base font-semibold transition ${
-                  active ? "bg-brand/10 text-brand" : "text-ink hover:bg-page"
-                }`}
-              >
+        <nav className="flex-1 overflow-y-auto p-3" aria-label="Điều hướng">
+          {/* Hai khu chính: bấm chỉ đổi danh sách tab bên dưới, menu vẫn mở; bấm tab mới chuyển trang */}
+          <div role="tablist" aria-label="Khu" className="mb-3 grid grid-cols-2 gap-2">
+            {SECTIONS.map(({ id, label, hint, icon: Icon }) => {
+              const active = id === viewing;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setViewing(id)}
+                  className={`flex h-full min-h-11 cursor-pointer flex-col gap-1 rounded-lg border px-3 py-2.5 text-left transition ${
+                    active ? "border-brand bg-brand text-white" : "border-line bg-surface text-ink hover:border-brand/40 hover:bg-page"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 text-base font-semibold">
+                    <Icon size={18} aria-hidden />
+                    {label}
+                  </span>
+                  <span className={`text-xs leading-snug ${active ? "text-white/80" : "text-muted"}`}>{hint}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="px-2 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-muted">
+            {SECTIONS.find((s) => s.id === viewing)!.label}
+          </p>
+          {viewTabs.map(({ id, label, icon: Icon }) => {
+            const active = viewing === section && id === current;
+            const className = `mb-1 flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-base font-semibold transition ${
+              active ? "bg-brand/10 text-brand" : "text-ink hover:bg-page"
+            }`;
+            const inner = (
+              <>
                 <span
                   className={`flex h-9 w-9 items-center justify-center rounded-md ${active ? "bg-brand text-white" : "bg-page text-muted"}`}
                 >
@@ -96,22 +128,19 @@ export default function MobileMenu({ open, onClose, tabs, current, onSelect, nam
                 </span>
                 <span className="flex-1">{label}</span>
                 <ChevronRight size={18} className={active ? "text-brand" : "text-faint"} />
+              </>
+            );
+            // Tab cùng khu: chuyển tại chỗ. Tab khu kia: sang trang đó, mở thẳng tab đã chọn.
+            return viewing === section ? (
+              <button key={id} type="button" onClick={() => onSelect(id)} aria-current={active ? "page" : undefined} className={className}>
+                {inner}
               </button>
+            ) : (
+              <Link key={id} href={tabHref(viewing, id)} onClick={onClose} className={className}>
+                {inner}
+              </Link>
             );
           })}
-          <a
-            href={TOCFL_PRACTICE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-3 text-left text-base font-semibold text-ink transition hover:bg-page"
-          >
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-page text-muted">
-              <GraduationCap size={18} />
-            </span>
-            <span className="flex-1">Practice</span>
-            <ExternalLink size={16} className="text-faint" aria-hidden />
-          </a>
           <InstallAppButton variant="menu" onDone={onClose} />
         </nav>
 

@@ -14,9 +14,9 @@ const OPTIONS: { id: ThemeChoice; label: string; icon: LucideIcon }[] = [
 export default function ThemeSwitch() {
   const { choice, setTheme } = useTheme();
   return (
-    <div className="px-3 py-2">
-      <p className="mb-1.5 text-xs font-semibold text-muted">Giao diện</p>
-      <div role="radiogroup" aria-label="Giao diện" className="grid grid-cols-3 gap-1 rounded-md bg-soft p-1">
+    <div className="px-2 py-1.5 sm:px-3 sm:py-2">
+      <p className="mb-1 text-[11px] font-semibold text-muted sm:mb-1.5 sm:text-xs">Giao diện</p>
+      <div role="radiogroup" aria-label="Giao diện" className="grid grid-cols-3 gap-0.5 rounded-md bg-soft p-0.5 sm:gap-1 sm:p-1">
         {OPTIONS.map(({ id, label, icon: Icon }) => {
           const active = choice === id;
           return (
@@ -26,11 +26,11 @@ export default function ThemeSwitch() {
               role="radio"
               aria-checked={active}
               onClick={(e) => setTheme(id, originOf(e.currentTarget))}
-              className={`flex cursor-pointer items-center justify-center gap-1.5 rounded px-2 py-1.5 text-[13px] font-semibold transition ${
+              className={`flex min-w-0 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded px-1 py-1 text-[12px] font-semibold transition sm:gap-1.5 sm:px-2 sm:py-1.5 sm:text-[13px] ${
                 active ? "bg-surface text-brand shadow-sm" : "text-subtle hover:text-ink"
               }`}
             >
-              <Icon size={15} />
+              <Icon className="h-3.5 w-3.5 shrink-0 sm:h-[15px] sm:w-[15px]" />
               {label}
             </button>
           );

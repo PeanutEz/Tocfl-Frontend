@@ -1,19 +1,8 @@
-import {
-  BookOpen,
-  ClipboardCheck,
-  ExternalLink,
-  Grid3x3,
-  Keyboard,
-  Languages,
-  LayoutGrid,
-  MessageSquareText,
-  MessagesSquare,
-  Puzzle,
-  type LucideIcon,
-} from "lucide-react";
-import { FEEDBACK_FORM_URL, TOCFL_PRACTICE_URL } from "@/lib/links";
-import type { TabId } from "@/lib/usage-stats";
+import Link from "next/link";
+import { ExternalLink, MessageSquareText } from "lucide-react";
+import { FEEDBACK_FORM_URL } from "@/lib/links";
 import BrandLogo from "@/components/ui/BrandLogo";
+import { DICT_TABS, PRACTICE_TABS, tabHref, type NavTab, type SectionId } from "./nav";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61590669837074";
 
@@ -72,60 +61,65 @@ function FooterCats() {
   );
 }
 
-type FooterLink = { label: string; icon: LucideIcon; tab?: TabId; href?: string };
-
-const STUDY_LINKS: FooterLink[] = [
-  { label: "Từ điển", icon: BookOpen, tab: "dict" },
-  { label: "Từ vựng theo chủ đề", icon: LayoutGrid, tab: "topic" },
-  { label: "Ngữ pháp", icon: Puzzle, tab: "grammar" },
-  { label: "Hội thoại & đoạn văn", icon: MessagesSquare, tab: "speak" },
-  { label: "214 Bộ thủ", icon: Grid3x3, tab: "radicals" },
-  { label: "Dịch", icon: Languages, tab: "translate" },
-];
-
-const PRACTICE_LINKS: FooterLink[] = [
-  { label: "Luyện gõ Pinyin", icon: Keyboard, href: `${TOCFL_PRACTICE_URL}?tab=typing` },
-  { label: "Luyện đọc", icon: BookOpen, href: `${TOCFL_PRACTICE_URL}?tab=reading` },
-  { label: "Luyện thi TOCFL", icon: ClipboardCheck, href: `${TOCFL_PRACTICE_URL}?tab=exam` },
-];
-
 const LINK_CLASS =
   "group inline-flex cursor-pointer items-center gap-2 rounded py-1 text-left text-sm text-subtle transition hover:text-brand focus-visible:text-brand focus-visible:outline-none";
 
-function LinkColumn({ title, links, onSelectTab }: { title: string; links: FooterLink[]; onSelectTab: (t: TabId) => void }) {
+/**
+ * Cột link tới các tab của một khu. Khu đang mở: chuyển tab tại chỗ (onSelectTab).
+ * Khu kia: chuyển trang bằng <Link> (vd "/practice/?tab=exam").
+ */
+function LinkColumn({
+  title,
+  section,
+  links,
+  currentSection,
+  onSelectTab,
+}: {
+  title: string;
+  section: SectionId;
+  links: readonly NavTab[];
+  currentSection: SectionId;
+  onSelectTab: (id: string) => void;
+}) {
   return (
     <nav aria-label={title}>
       <h3 className="mb-2 text-xs font-semibold tracking-wider text-ink uppercase">{title}</h3>
       <ul className="flex flex-col">
-        {links.map(({ label, icon: Icon, tab, href }) => (
-          <li key={label}>
-            {tab ? (
-              <button
-                type="button"
-                className={LINK_CLASS}
-                onClick={() => {
-                  onSelectTab(tab);
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-              >
-                <Icon size={16} className="shrink-0 text-faint transition group-hover:text-brand" />
-                {label}
-              </button>
-            ) : (
-              <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
-                <Icon size={16} className="shrink-0 text-faint transition group-hover:text-brand" />
-                {label}
-                <ExternalLink size={12} className="opacity-50" aria-hidden />
-              </a>
-            )}
-          </li>
-        ))}
+        {links.map(({ id, label, icon: Icon }) => {
+          const content = (
+            <>
+              <Icon size={16} className="shrink-0 text-faint transition group-hover:text-brand" />
+              {label}
+            </>
+          );
+          return (
+            <li key={id}>
+              {section === currentSection ? (
+                <button
+                  type="button"
+                  className={LINK_CLASS}
+                  onClick={() => {
+                    onSelectTab(id);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                >
+                  {content}
+                </button>
+              ) : (
+                <Link href={tabHref(section, id)} className={LINK_CLASS}>
+                  {content}
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );
 }
 
-export default function Footer({ onSelectTab }: { onSelectTab: (t: TabId) => void }) {
+/** Footer chung của cả app. section: khu đang mở; onSelectTab: chuyển tab trong khu đó. */
+export default function Footer({ section, onSelectTab }: { section: SectionId; onSelectTab: (id: string) => void }) {
   const year = new Date().getFullYear();
   return (
     <footer className="relative mt-6 overflow-hidden border-t border-line pt-5 sm:mt-8 sm:pt-6">
@@ -137,17 +131,17 @@ export default function Footer({ onSelectTab }: { onSelectTab: (t: TabId) => voi
           <div className="flex items-center gap-2.5">
             <BrandLogo size={40} />
             <div className="leading-tight">
-              <p className="font-semibold text-ink">Maomi Chinese Dictionary</p>
+              <p className="font-semibold text-ink">Maomi Chinese</p>
               <p className="text-sm text-muted">國立臺南大學 NUTN</p>
             </div>
           </div>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-subtle">
-            Từ điển TOCFL A1–A2 cho sinh viên NUTN: tra từ, nghe phát âm, xem thứ tự nét và in mẫu luyện viết.
+            Từ điển và luyện thi TOCFL A1–A2 cho sinh viên NUTN: tra từ, nghe phát âm, luyện gõ, luyện đọc và làm đề thi thử.
           </p>
         </div>
 
-        <LinkColumn title="Học tập" links={STUDY_LINKS} onSelectTab={onSelectTab} />
-        <LinkColumn title="Luyện tập" links={PRACTICE_LINKS} onSelectTab={onSelectTab} />
+        <LinkColumn title="Từ điển" section="dict" links={DICT_TABS} currentSection={section} onSelectTab={onSelectTab} />
+        <LinkColumn title="Luyện tập" section="practice" links={PRACTICE_TABS} currentSection={section} onSelectTab={onSelectTab} />
 
         <nav aria-label="Kết nối" className="col-span-2 sm:col-span-1">
           <h3 className="mb-2 text-xs font-semibold tracking-wider text-ink uppercase">Kết nối</h3>

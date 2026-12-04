@@ -27,3 +27,6 @@ npm-debug.log*
 .wrangler/
 
 __pycache__/
+
+# Thư mục tạm của scripts/generate-listening-audio.mjs
+.tmp-listening-tts/

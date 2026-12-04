@@ -34,7 +34,7 @@ Web học tiếng Hoa và luyện thi **TOCFL** cho sinh viên Việt Nam tại 
 
 ### Đếm lượt sử dụng
 
-Học viên đăng nhập bằng Firebase Authentication. Site chỉ đếm số lần đăng nhập và số lần vào từng tab, gộp vào một document mỗi học viên trong Firestore: `UsageStats_TOCFL/{email}` (khoảng 1–3 lượt ghi mỗi phiên). Không lưu từ khoá hay thời gian. Nhật ký từng thao tác trước đây (`StudentActivity_TOCFL`) không còn ghi nữa, dữ liệu cũ vẫn giữ trên Firestore.
+Học viên đăng nhập bằng Firebase Authentication. Site chỉ đếm số lần đăng nhập và số lần vào từng tab, gộp vào một document mỗi học viên trong Firestore: `UsageStats_TOCFL/{email}` (khoảng 1–3 lượt ghi mỗi phiên), gồm số tổng và số tách theo tháng để trang quản trị lọc theo tháng / năm. Không lưu từ khoá hay ngày giờ cụ thể. Nhật ký từng thao tác trước đây (`StudentActivity_TOCFL`) không còn ghi nữa, dữ liệu cũ vẫn giữ trên Firestore.
 
 ## Công nghệ
 

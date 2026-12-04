@@ -1,8 +1,12 @@
 // Cloudflare Worker: phục vụ site tĩnh trong `out/` và một API duy nhất `/api/translate`.
 // Key Azure Translator chỉ nằm ở đây (biến bí mật của Worker), không bao giờ vào bundle trình duyệt.
-// Mọi yêu cầu dịch phải kèm Firebase ID token của học viên đã đăng nhập.
+// Mọi yêu cầu dịch phải kèm token đăng nhập của học viên: Firebase ID token (mặc định) hoặc access token Supabase
+// khi DB_PROVIDER / NEXT_PUBLIC_DB_PROVIDER = "supabase" (cùng lựa chọn với src/lib/db).
+// Với "api": đăng nhập bằng cookie access-token / refresh-token do chính Worker này cấp (worker/auth.ts:
+// /api/auth/*, /api/activity, /api/admin/*), dịch đọc cookie access-token.
+import { handleAuthApi, sessionFromCookie, type AuthEnv } from "./auth";
 
-interface Env {
+interface Env extends AuthEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   AZURE_TRANSLATOR_KEY?: string;
   AZURE_TRANSLATOR_REGION?: string;
@@ -10,6 +14,16 @@ interface Env {
   FIREBASE_PROJECT_ID?: string;
   /** Lúc chạy `wrangler dev`, Wrangler đọc `.env.local` nên có sẵn biến này. */
   NEXT_PUBLIC_FIREBASE_PROJECT_ID?: string;
+  /** "firebase" (mặc định) | "supabase". Biến runtime của Worker; lúc `wrangler dev` đọc NEXT_PUBLIC_DB_PROVIDER trong `.env.local`. */
+  DB_PROVIDER?: string;
+  NEXT_PUBLIC_DB_PROVIDER?: string;
+  /** Supabase: URL dự án (runtime; lúc dev lấy NEXT_PUBLIC_SUPABASE_URL). */
+  SUPABASE_URL?: string;
+  NEXT_PUBLIC_SUPABASE_URL?: string;
+  /** Secret key Supabase (Secret runtime của Worker, không bao giờ NEXT_PUBLIC_), dùng làm apikey khi hỏi lại token. */
+  SUPABASE_SECRET_KEY?: string;
+  /** Dự phòng khi chưa đặt secret key: anon key công khai cũng hỏi được /auth/v1/user. */
+  NEXT_PUBLIC_SUPABASE_ANON_KEY?: string;
   /** Secret key Cloudflare Turnstile, dùng cho `/api/turnstile` (màn đăng nhập). */
   TURNSTILE_SECRET_KEY?: string;
 }
@@ -23,6 +37,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/translate") return handleTranslate(request, env);
     if (url.pathname === "/api/turnstile") return handleTurnstile(request, env);
+    const auth = await handleAuthApi(request, env, corsHeaders);
+    if (auth) return auth;
     return env.ASSETS.fetch(request);
   },
 };
@@ -34,8 +50,10 @@ function corsHeaders(request: Request): Record<string, string> {
   if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return {};
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    // cookie access-token / refresh-token đi kèm khi next dev (localhost:3000) gọi wrangler dev (localhost:8787)
+    "Access-Control-Allow-Credentials": "true",
     Vary: "Origin",
   };
 }
@@ -128,17 +146,46 @@ async function pinyinOf(env: Env, text: string, lang: string): Promise<string | 
   }
 }
 
+// ---------- Chọn cách xác thực theo nhà cung cấp ----------
+
+/** Hàm kiểm tra token của nhà cung cấp đang dùng; thiếu cấu hình thì null. */
+function tokenVerifier(env: Env): ((token: string) => Promise<boolean>) | null {
+  const provider = env.DB_PROVIDER || env.NEXT_PUBLIC_DB_PROVIDER;
+  if (provider === "supabase") {
+    const url = env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL;
+    const apiKey = env.SUPABASE_SECRET_KEY || env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    return url && apiKey ? (token) => verifySupabaseToken(token, url, apiKey) : null;
+  }
+  const projectId = env.FIREBASE_PROJECT_ID || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  return projectId ? (token) => verifyIdToken(token, projectId) : null;
+}
+
+/** Hỏi Supabase Auth: token còn hiệu lực (chưa hết hạn, tài khoản chưa bị xoá / khoá) thì 200. */
+async function verifySupabaseToken(token: string, url: string, apiKey: string): Promise<boolean> {
+  if (token.length > 4096) return false;
+  const res = await fetch(`${url.replace(/\/+$/, "")}/auth/v1/user`, {
+    headers: { apikey: apiKey, Authorization: `Bearer ${token}` },
+  });
+  return res.ok;
+}
+
 async function handleTranslate(request: Request, env: Env): Promise<Response> {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request) });
   if (request.method !== "POST") return json(request, { error: "method" }, 405);
 
-  const projectId = env.FIREBASE_PROJECT_ID || env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
-  if (!env.AZURE_TRANSLATOR_KEY || !projectId) return json(request, { error: "not_configured" }, 503);
+  const cookieAuth = (env.DB_PROVIDER || env.NEXT_PUBLIC_DB_PROVIDER) === "api";
+  const verify = cookieAuth ? null : tokenVerifier(env);
+  if (!env.AZURE_TRANSLATOR_KEY || (!cookieAuth && !verify)) return json(request, { error: "not_configured" }, 503);
 
-  const token = /^Bearer (.+)$/.exec(request.headers.get("Authorization") ?? "")?.[1];
   let authed = false;
   try {
-    authed = !!token && (await verifyIdToken(token, projectId));
+    if (cookieAuth) {
+      const claims = await sessionFromCookie(request, env);
+      authed = !!claims;
+    } else {
+      const token = /^Bearer (.+)$/.exec(request.headers.get("Authorization") ?? "")?.[1];
+      authed = !!token && (await verify!(token));
+    }
   } catch {
     authed = false;
   }

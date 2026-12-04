@@ -1,20 +1,10 @@
-import { FirebaseError } from "firebase/app";
-import type { User } from "firebase/auth";
+import { db, type SessionUser } from "@/lib/db";
 
 // App quản trị (Tocfl_Admin) ghi UserControl_TOCFL/{email}: disabled (khoá) hoặc deleted (đã xoá).
-// Chỉ đọc một lần mỗi khi mở trang (1 lượt đọc Firestore), không theo dõi liên tục để tiết kiệm hạn mức.
-const CONTROL_COLLECTION = "UserControl_TOCFL";
-
-const GONE = new Set(["auth/user-token-expired", "auth/user-disabled", "auth/user-not-found", "auth/invalid-user-token"]);
-
-/** Hỏi lại Firebase Auth (không tốn lượt đọc Firestore): tài khoản bị xoá, vô hiệu hoá hoặc đổi mật khẩu thì trả true. */
-export async function isSessionGone(user: User): Promise<boolean> {
-  try {
-    await user.reload();
-    return false;
-  } catch (e) {
-    return e instanceof FirebaseError && GONE.has(e.code); // lỗi mạng: giữ nguyên phiên
-  }
+// Chỉ đọc một lần mỗi khi mở trang (1 lượt đọc), không theo dõi liên tục để tiết kiệm hạn mức.
+/** Hỏi lại máy chủ đăng nhập (không tốn lượt đọc cơ sở dữ liệu): tài khoản bị xoá, vô hiệu hoá hoặc đổi mật khẩu thì trả true. */
+export function isSessionGone(user: SessionUser): Promise<boolean> {
+  return db.auth.isSessionGone(user);
 }
 
 const RECHECK_EVENT = "session-recheck";
@@ -31,11 +21,10 @@ export function onSessionCheckRequest(handler: () => void): () => void {
 }
 
 /** Tài khoản bị khoá hoặc xoá từ app quản trị. Lỗi đọc (mạng, hết hạn mức, Rules) thì coi như bình thường. */
-export async function isBlocked(user: User): Promise<boolean> {
+export async function isBlocked(user: SessionUser): Promise<boolean> {
   if (!user.email) return false;
   try {
-    const { doc, getDoc, getFirestore } = await import("firebase/firestore/lite");
-    const data = (await getDoc(doc(getFirestore(), CONTROL_COLLECTION, user.email.toLowerCase()))).data();
+    const data = await db.users.getControl(user.email.toLowerCase());
     return data?.disabled === true || data?.deleted === true;
   } catch (e) {
     console.warn("Không đọc được trạng thái tài khoản:", e);

@@ -1,11 +1,6 @@
-import AuthGate from "@/components/auth/AuthGate";
 import MainApp from "@/components/layout/MainApp";
 
-/** Trang chủ "/": từ điển, hội thoại, luyện thi. */
+/** Trang chủ "/": khu Từ điển (tra từ, chủ đề, ngữ pháp, hội thoại, bộ thủ, dịch). AuthGate nằm ở (main)/layout.tsx. */
 export default function HomePage() {
-  return (
-    <AuthGate>
-      <MainApp />
-    </AuthGate>
-  );
+  return <MainApp />;
 }

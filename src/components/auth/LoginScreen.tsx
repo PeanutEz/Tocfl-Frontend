@@ -1,11 +1,9 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { FirebaseError } from "firebase/app";
 import { Eye, EyeOff, Loader2, Lock, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
-import { firebaseAuth } from "@/lib/firebase";
+import { db } from "@/lib/db";
 import { TURNSTILE_SITE_KEY, verifyTurnstileToken } from "@/lib/turnstile";
 import TurnstileWidget, { type TurnstileHandle } from "./TurnstileWidget";
 import BrandLogo from "@/components/ui/BrandLogo";
@@ -23,7 +21,7 @@ const BRAND = {
 };
 
 function describeError(error: unknown): string {
-  const code = error instanceof FirebaseError ? error.code : "";
+  const code = db.errorCode(error);
   switch (code) {
     case "auth/invalid-email":
       return "Email chưa đúng định dạng.";
@@ -68,7 +66,7 @@ export default function LoginScreen() {
           return;
         }
       }
-      await signInWithEmailAndPassword(firebaseAuth(), email.trim(), password);
+      await db.auth.signIn(email.trim(), password);
       toast.success("Đăng nhập thành công", { description: BRAND.welcome });
     } catch (err) {
       const message = describeError(err);

@@ -1,8 +1,20 @@
-// `npm run dev`: chạy cùng lúc Next.js (cổng 3000) và Worker dịch (cổng 8787).
+// `npm run dev`: chạy cùng lúc Next.js (cổng PORT trong .env.local, mặc định 3000) và Worker dịch (cổng 8787).
 import { spawn, spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+
+// Next.js không đọc PORT từ .env.local (server khởi động trước khi nạp file env), nên tự đọc ở đây
+function readPort() {
+  if (process.env.PORT) return process.env.PORT;
+  try {
+    const m = readFileSync(new URL("../.env.local", import.meta.url), "utf8").match(/^PORT=(\d+)\s*$/m);
+    if (m) return m[1];
+  } catch {}
+  return "3000";
+}
+const port = readPort();
 
 const procs = [
-  { name: "next", color: 36, cmd: "npx next dev --hostname localhost" },
+  { name: "next", color: 36, cmd: `npx next dev --hostname localhost -p ${port}` },
   { name: "worker", color: 35, cmd: "npm run dev:worker --silent" },
 ];
 

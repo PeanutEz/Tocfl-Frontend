@@ -9,9 +9,12 @@
     "build": "next build",
     "typecheck": "tsc --noEmit",
     "generate-audio": "node scripts/generate-word-audio.mjs",
-    "generate-dialogue-audio": "node scripts/generate-dialogue-audio.mjs"
+    "generate-dialogue-audio": "node scripts/generate-dialogue-audio.mjs",
+    "generate-practice-audio": "node scripts/generate-practice-audio.mjs",
+    "generate-listening-audio": "node scripts/generate-listening-audio.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "firebase": "^13.4.0",
     "hanzi-writer": "^3.7.3",
     "js-sha1": "^0.9.0",
